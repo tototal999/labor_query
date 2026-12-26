@@ -1,0 +1,402 @@
+{
+  "B-0001": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-007",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0002": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-003",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0003": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0004": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-005",
+    "type": "contrast",
+    "conflict_detected": true
+  },
+  "B-0005": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-002",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0006": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-008",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0007": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0008": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-010",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0009": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0010": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-003",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0011": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-009",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0012": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-001",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0013": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-009",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0014": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-004",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0015": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-007",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0016": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-004",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0017": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-008",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0018": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-008",
+    "type": "cross_doc",
+    "conflict_detected": true
+  },
+  "B-0019": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-004",
+    "type": "contrast",
+    "conflict_detected": true
+  },
+  "B-0020": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-007",
+    "type": "cross_doc",
+    "conflict_detected": true
+  },
+  "B-0021": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-001",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0022": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-003",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0023": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0024": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-003",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0025": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-009",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0026": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-002",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0027": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-010",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0028": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-009",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0029": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-008",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0030": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-010",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0031": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-002",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0032": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-004",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0033": {
+    "source_file": "g6_retire_10_r2b.jsonl",
+    "run_tag": "g6_retire_10_r2b",
+    "group_id": 6,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0034": {
+    "source_file": "g4_retire_10_r2b.jsonl",
+    "run_tag": "g4_retire_10_r2b",
+    "group_id": 4,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-002",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0035": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-006",
+    "type": "contrast",
+    "conflict_detected": true
+  },
+  "B-0036": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-001",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0037": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-001",
+    "type": "article",
+    "conflict_detected": false
+  },
+  "B-0038": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0039": {
+    "source_file": "g5_retire_10_r2b.jsonl",
+    "run_tag": "g5_retire_10_r2b",
+    "group_id": 5,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v3/planB_r16_lr2e-04_len512_full_mps/checkpoint-189",
+    "id": "R-010",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0040": {
+    "source_file": "g1_retire_10_r2b.jsonl",
+    "run_tag": "g1_retire_10_r2b",
+    "group_id": 1,
+    "model_name": "deepseek-flash",
+    "checkpoint": null,
+    "id": "R-007",
+    "type": "cross_doc",
+    "conflict_detected": false
+  }
+}

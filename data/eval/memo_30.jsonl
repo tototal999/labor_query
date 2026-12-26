@@ -1,0 +1,30 @@
+{"id": "P-01", "type": "colloquial", "question": "家裡臨時有事要請事假，一整年加起來最多能請幾天？", "expected": "14 日（勞工請假規則第 7 條第 1 項）", "rule": 0}
+{"id": "P-02", "type": "colloquial", "question": "我請事假去辦私事，那天公司不付錢可以嗎？", "expected": "可以，事假不給工資（勞工請假規則第 7 條第 1 項）", "rule": 0}
+{"id": "P-03", "type": "colloquial", "question": "今年已經請了十天事假，還剩幾天可以用？", "expected": "4 日（一年合計上限 14 日）（勞工請假規則第 7 條第 1 項）", "rule": 0}
+{"id": "P-04", "type": "colloquial", "question": "月經來痛到沒辦法上班，生理假一個月能請幾天？", "expected": "1 日（性別平等工作法第 14 條第 1 項）", "rule": 1}
+{"id": "P-05", "type": "colloquial", "question": "生理假一年請到第幾天開始會算成病假？", "expected": "第 4 日起（全年未逾 3 日不併入）（性別平等工作法第 14 條第 1 項）", "rule": 1}
+{"id": "P-06", "type": "colloquial", "question": "我今年只請過兩次生理假，會吃掉我的病假額度嗎？", "expected": "不會，全年未逾 3 日不併入病假（性別平等工作法第 14 條第 1 項）", "rule": 1}
+{"id": "P-07", "type": "colloquial", "question": "平常上班日做滿八小時後多做一個小時，那一小時的時薪要多加多少？", "expected": "加給三分之一以上（勞動基準法第 24 條第 1 項）", "rule": 2}
+{"id": "P-08", "type": "colloquial", "question": "平日晚上加班，第三個小時那一小時的時薪要多加多少？", "expected": "加給三分之二以上（勞動基準法第 24 條第 1 項）", "rule": 2}
+{"id": "P-09", "type": "colloquial", "question": "星期三下班後連續加班四小時，前兩小時和後兩小時的算法一樣嗎？", "expected": "不一樣，前 2 小時加給三分之一以上，後 2 小時加給三分之二以上（勞動基準法第 24 條第 1 項）", "rule": 2}
+{"id": "P-10", "type": "colloquial", "question": "我待了五年要被資遣，公司最少要提早多久講？", "expected": "30 日前（勞動基準法第 16 條第 1 項）", "rule": 3}
+{"id": "P-11", "type": "colloquial", "question": "才做半年就要被資遣，老闆要幾天前告知？", "expected": "10 日前（勞動基準法第 16 條第 1 項）", "rule": 3}
+{"id": "P-12", "type": "colloquial", "question": "做滿兩年的員工被資遣，預告期是多長？", "expected": "20 日（勞動基準法第 16 條第 1 項）", "rule": 3}
+{"id": "P-13", "type": "colloquial", "question": "沒有特別經過工會或勞資會議同意，公司一個月最多能叫我加幾個鐘頭的班？", "expected": "46 小時（勞動基準法第 32 條第 2 項）", "rule": 4}
+{"id": "P-14", "type": "colloquial", "question": "正常上班加上加班，一天的工作時間總共不能超過多久？", "expected": "12 小時（勞動基準法第 32 條第 2 項）", "rule": 4}
+{"id": "P-15", "type": "colloquial", "question": "公司沒有工會，勞資會議同意的話，單月加班可以拉到多少小時？", "expected": "54 小時（每 3 個月不得超過 138 小時）（勞動基準法第 32 條第 2 項）", "rule": 4}
+{"id": "P-16", "type": "colloquial", "question": "我勞保年資夠了，老年年金想早點領，最早能提前幾年？", "expected": "5 年（勞工保險條例第 58-2 條第 2 項）", "rule": 5}
+{"id": "P-17", "type": "colloquial", "question": "我想提前三年領勞保年金，會被扣掉幾趴？", "expected": "12%（每提前 1 年減給 4%）（勞工保險條例第 58-2 條第 2 項）", "rule": 5}
+{"id": "P-18", "type": "colloquial", "question": "早領勞保年金，最多會被打幾折？", "expected": "最多減給 20%（打八折）（勞工保險條例第 58-2 條第 2 項）", "rule": 5}
+{"id": "P-19", "type": "colloquial", "question": "被公司裁掉之後，沒有要扶養的家人，每個月可以領平均投保薪資的幾成？", "expected": "60%（就業保險法第 16 條第 1 項）", "rule": 6}
+{"id": "P-20", "type": "colloquial", "question": "我三十歲被裁員，沒有身心障礙證明，這筆失業的錢最久能領多久？", "expected": "6 個月（就業保險法第 16 條第 1 項）", "rule": 6}
+{"id": "P-21", "type": "colloquial", "question": "五十歲被裁員，失業給付最久能領的時間會比三十歲、沒有身心障礙證明的人長嗎？", "expected": "會，年滿 45 歲最長 9 個月，一般 6 個月（就業保險法第 16 條第 1 項）", "rule": 6}
+{"id": "P-22", "type": "colloquial", "question": "勞退新制，我做四年被資遣，資遣費可以拿幾個月薪水？", "expected": "2 個月平均工資（每滿 1 年二分之一個月）（勞工退休金條例第 12 條第 1 項）", "rule": 7}
+{"id": "P-23", "type": "colloquial", "question": "新制的資遣費有沒有天花板？", "expected": "有，最高 6 個月平均工資（勞工退休金條例第 12 條第 1 項）", "rule": 7}
+{"id": "P-24", "type": "colloquial", "question": "新制下還沒做滿一年就被資遣，是不是一毛都沒有？", "expected": "不是，未滿 1 年按比例計給（勞工退休金條例第 12 條第 1 項）", "rule": 7}
+{"id": "P-25", "type": "colloquial", "question": "老闆每個月至少要幫我存多少比例到退休金專戶？", "expected": "每月工資 6%（勞工退休金條例第 14 條第 1 項、第 3 項）", "rule": 8}
+{"id": "P-26", "type": "colloquial", "question": "我自己想多存一點退休金，上限是薪水的多少？", "expected": "6%（勞工退休金條例第 14 條第 1 項、第 3 項）", "rule": 8}
+{"id": "P-27", "type": "colloquial", "question": "自己多提的勞退，當年報稅要算進薪水嗎？", "expected": "不用，自願提繳部分不計入當年度薪資所得課稅（勞工退休金條例第 14 條第 1 項、第 3 項）", "rule": 8}
+{"id": "P-28", "type": "colloquial", "question": "領失業補助期間找到工作、已經開始上班，多久內要回報？", "expected": "再就業之日起 3 日內（就業保險法第 32 條）", "rule": 9}
+{"id": "P-29", "type": "colloquial", "question": "我找到新工作開始上班了，還在領失業給付，要跟哪個單位講？", "expected": "公立就業服務機構（就業保險法第 32 條）", "rule": 9}
+{"id": "P-30", "type": "colloquial", "question": "失業給付領到一半去新公司報到，過一個禮拜再通知就服站來得及嗎？", "expected": "來不及，應於 3 日內通知（就業保險法第 32 條）", "rule": 9}

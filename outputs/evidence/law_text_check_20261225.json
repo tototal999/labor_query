@@ -1,0 +1,222 @@
+{
+ "date": "2026-12-25",
+ "source": "law.moj.gov.tw",
+ "method": "逐條比對文字，忽略標點與空白；不能整條比對時逐句比對",
+ "result": [
+  {
+   "law": "勞動基準法",
+   "article": "第11條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第12條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第15條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第16條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第17條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第21條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第24條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第2條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第30條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第32-1條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第32條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第36條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第37條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第38條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第39條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第40條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第50條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第53條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第54條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第55條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第56條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第58條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第59條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第84-1條",
+   "same": true
+  },
+  {
+   "law": "勞動基準法",
+   "article": "第84-2條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第12條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第14條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第23條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第24條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第26條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第28條",
+   "same": true
+  },
+  {
+   "law": "勞工退休金條例",
+   "article": "第6條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第2條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第3條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第4條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第5條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第6條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第7條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第9-1條",
+   "same": true
+  },
+  {
+   "law": "勞工請假規則",
+   "article": "第9條",
+   "same": true
+  },
+  {
+   "law": "性別平等工作法",
+   "article": "第14條",
+   "same": true
+  },
+  {
+   "law": "性別平等工作法",
+   "article": "第15條",
+   "same": true
+  },
+  {
+   "law": "性別平等工作法",
+   "article": "第20條",
+   "same": true
+  }
+ ]
+}

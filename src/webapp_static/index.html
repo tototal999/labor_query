@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勞保小助手</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--ink:#1c2330;--muted:#6b7787;--acc:#1f6feb;--warn:#b54708;--ok:#0a7f4b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink)}
+  header{background:#0f2a4a;color:#fff;padding:18px 16px}
+  header h1{margin:0;font-size:20px;letter-spacing:.5px}
+  header p{margin:6px 0 0;font-size:12px;color:#b8c7dc}
+  main{max-width:860px;margin:0 auto;padding:16px}
+  .search{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .search input{flex:1 1 260px;min-width:0;padding:11px 12px;font-size:15px;border:1px solid var(--line);border-radius:8px;outline:none}
+  .search input:focus{border-color:var(--acc)}
+  button{padding:11px 14px;font-size:14px;border:0;border-radius:8px;cursor:pointer;background:var(--acc);color:#fff}
+  button.ghost{background:#eef2f7;color:#27405f}
+  button:disabled{opacity:.55;cursor:default}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+  .chip{font-size:12px;background:#eaf0f8;color:#27405f;border-radius:999px;padding:6px 10px;cursor:pointer;border:1px solid #d7e2f2}
+  .meta{font-size:12px;color:var(--muted);margin:14px 0 8px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
+  .card h3{margin:0 0 8px;font-size:15px}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:#eef2f7;color:#27405f;margin-right:6px}
+  .tag.warn{background:#fef3c7;color:var(--warn)}
+  .tag.ok{background:#dcfce7;color:var(--ok)}
+  .tag.bad{background:#fee2e2;color:#b42318}
+  .text{white-space:pre-wrap;line-height:1.7;font-size:14px}
+  .muted{color:var(--muted);font-size:12px}
+  .banner{border-radius:12px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.6}
+  .banner.warn{background:#fff7e6;border:1px solid #f5d9a8;color:#8a4b00}
+  .banner.bad{background:#fdecea;border:1px solid #f5c2bd;color:#8c1d18}
+  .banner.ok{background:#e9f9f0;border:1px solid #b7e4c9;color:#0a5d3a}
+  footer{max-width:860px;margin:0 auto;padding:8px 16px 40px;font-size:12px;color:var(--muted);line-height:1.6}
+  a{color:var(--acc)}
+  .spin{display:inline-block;width:12px;height:12px;border:2px solid #c3d3ea;border-top-color:var(--acc);border-radius:50%;animation:r .8s linear infinite;vertical-align:-1px;margin-right:6px}
+  .tabs{display:flex;gap:4px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+  .tabs button{background:none;color:var(--muted);border-radius:0;border-bottom:3px solid transparent;font-size:15px;padding:10px 16px}
+  .tabs button[aria-selected=true]{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .grid label,.check{font-size:13px;color:#27405f}
+  .grid input{display:block;width:100%;margin-top:4px;padding:9px 10px;font-size:15px;border:1px solid var(--line);border-radius:8px}
+  .grid small{color:var(--muted);display:block;margin-top:2px}
+  .check{display:block;margin-top:10px}
+  fieldset{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:0 0 12px;padding:12px 14px}
+  legend{font-size:14px;font-weight:600;padding:0 6px}
+  .amt{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;margin-top:10px}
+  .amt b{font-size:20px}
+  [hidden]{display:none!important}
+  @keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>勞保小助手 <small>查規定</small></h1>
+  <p>勞保、就保、勞退與勞動條件查詢 · 全部在本機執行，不連雲端 · 依查詢日期選用當時有效的規定</p>
+  <p id="stage">測試版：尚未通過正式驗收</p>
+  <p>已收錄：工資、工時、加班、休假、請假、資遣、退休金、勞保老年給付、就業保險、育兒留停、最低工資、爭議審議<br>
+  還沒收錄：勞保的生育、傷病、失能、死亡給付，以及職災保險</p>
+</header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabAsk" aria-controls="paneAsk" aria-selected="true">查詢問答</button>
+    <button role="tab" id="tabCalc" aria-controls="paneCalc" aria-selected="false">試算</button>
+  </div>
+  <section id="paneAsk" role="tabpanel" aria-labelledby="tabAsk">
+  <div class="search">
+    <input id="q" placeholder="例如：休息日加班費怎麼算？／勞基法第 38 條／2027 年產假幾週？" autocomplete="off">
+    <button id="btnText" class="ghost">查原文</button>
+    <button id="btnAI">找相關規定</button>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="meta" id="meta"></div>
+  <div id="out"></div>
+  </section>
+
+  <section id="paneCalc" role="tabpanel" aria-labelledby="tabCalc" hidden>
+    <div class="banner warn">試算結果<b>僅供參考</b>。在本機計算，不連網，也不儲存你輸入的內容。</div>
+    <form id="formPremium">
+      <fieldset><legend>勞保費（每月）</legend>
+        <div class="grid">
+          <label>每月薪資（元）<input name="salary" inputmode="numeric" required></label>
+          <label>計算基準日<input name="as_of" type="date" min="2026-01-01" max="2027-12-31"><small>留空就用今天</small></label>
+        </div>
+        <label class="check"><input type="checkbox" name="employment_insurance" checked> 有參加就業保險（一般受僱勞工都有）</label>
+        <p><button>試算勞保費</button></p>
+      </fieldset>
+    </form>
+    <form id="formRetire">
+      <fieldset><legend>退休金：基本資料</legend>
+        <div class="grid">
+          <label>出生年（民國）<input name="born_roc" inputmode="numeric" required></label>
+          <label>退休／請領年齡（歲）<input name="age" inputmode="numeric" required></label>
+          <label>再加幾個月<input name="age_months" inputmode="numeric" placeholder="0"></label>
+          <label>計算基準日<input name="as_of" type="date" min="2026-01-01" max="2027-12-31"><small>留空就用今天</small></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>1. 勞保老年給付（勞保局給付）</legend>
+        <div class="grid">
+          <label>最高 60 個月平均投保薪資<input name="avg60" inputmode="numeric"><small>最高 45,800 元</small></label>
+          <label>60 歲前勞保年資（年）<input name="ins_years" inputmode="numeric"></label>
+          <label>60 歲前勞保年資（月）<input name="ins_months" inputmode="numeric" placeholder="0"></label>
+          <label>60 歲後勞保年資（年）<input name="ins_after_years" inputmode="numeric" placeholder="0"></label>
+          <label>60 歲後勞保年資（月）<input name="ins_after_months" inputmode="numeric" placeholder="0"></label>
+          <label>退保前 3 年平均投保薪資<input name="avg36" inputmode="numeric"><small>只有一次請領才用到</small></label>
+        </div>
+        <label class="check"><input type="checkbox" name="before_2009"> 2009-01-01 前有勞保年資（可以選一次請領）</label>
+        <label class="check"><input type="checkbox" name="female"> 女性（一次請領的年齡條件不同）</label>
+        <label class="check"><input type="checkbox" name="same_unit_25"> 在同一投保單位加保滿 25 年</label>
+      </fieldset>
+      <fieldset><legend>2. 勞基法舊制退休金（雇主給付）</legend>
+        <div class="muted" style="margin-bottom:8px">2005-07-01 以後才到這家公司的人沒有舊制年資，這一段留空。</div>
+        <div class="grid">
+          <label>到職日<input name="hire_date" type="date"></label>
+          <label>改選勞退新制的日期<input name="switch_date" type="date"><small>一直是舊制就留空</small></label>
+          <label>預計退休日<input name="retire_date" type="date"></label>
+          <label>退休時的月平均工資<input name="avg_wage" inputmode="numeric"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>3. 勞退新制個人專戶（從你的專戶發給）</legend>
+        <div class="grid">
+          <label>專戶現有金額<input name="balance" inputmode="numeric" placeholder="0"></label>
+          <label>已提繳年資（年）<input name="paid_years" inputmode="numeric" placeholder="0"></label>
+          <label>還要提繳幾年<input name="new_years" inputmode="numeric" placeholder="0"></label>
+          <label>每月薪資<input name="salary" inputmode="numeric"></label>
+          <label>自願提繳（0～6%）<input name="self_rate" inputmode="decimal" placeholder="0"></label>
+          <label>預估年收益率（%）<input name="return_rate" inputmode="decimal"><small>自己假設，不是保證</small></label>
+          <label>預估薪資年成長率（%）<input name="growth_rate" inputmode="decimal" placeholder="0"></label>
+        </div>
+      </fieldset>
+      <p><button>試算退休金</button></p>
+    </form>
+    <div id="calcOut" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer>
+  資料來源：全國法規資料庫、勞動部（語料截止 2026-12）。本工具僅供查詢與學習，<b>不構成法律意見</b>；個案請洽當地勞工局或專業人士。
+  最低工資金額依 <code>legal_amount</code> 資料表列出其施行日，未寫進法規原文。
+</footer>
+
+<script>
+const EXAMPLES = [
+  "休息日加班費怎麼算？",
+  "勞基法第 38 條",
+  "2027 年分娩產假幾週？",
+  "勞保老年年金幾歲可以領？",
+  "失業給付可以領幾個月？",
+  "育兒留職停薪津貼怎麼領？",
+  "婚假有幾天？",
+  "病假扣薪與全勤獎金",
+  "最低工資 2027",
+  "試用期被資遣要預告嗎？",
+  "生理假可以請幾天？",
+  "雇主是否違法要怎麼檢舉？",
+  "公務人員國民旅遊卡額度"
+];
+
+const el = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+el("chips").innerHTML = EXAMPLES.map(e => `<span class="chip">${esc(e)}</span>`).join("");
+el("chips").querySelectorAll(".chip").forEach(c => c.onclick = () => { el("q").value = c.textContent; search("text"); });
+
+el("btnText").onclick = () => search("text");
+el("btnAI").onclick = () => search("ai");
+el("q").addEventListener("keydown", e => { if (e.key === "Enter") search("text"); });
+
+function showTab(calc){
+  el("paneAsk").hidden = calc; el("paneCalc").hidden = !calc;
+  el("tabAsk").setAttribute("aria-selected", !calc); el("tabCalc").setAttribute("aria-selected", calc);
+}
+el("tabAsk").onclick = () => showTab(false);
+el("tabCalc").onclick = () => showTab(true);
+if (location.hash === "#calc") showTab(true);
+
+async function calc(form, kind){
+  const data = {kind};
+  for (const i of form.elements) if (i.name) data[i.name] = i.type === "checkbox" ? i.checked : i.value.trim();
+  try{
+    const r = await fetch("/api/calc", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(data)});
+    renderCalc(await r.json());
+  }catch(err){
+    el("calcOut").innerHTML = `<div class="banner bad">試算失敗：${esc(err.message)}</div>`;
+  }
+  el("calcOut").scrollIntoView({behavior: "smooth", block: "start"});
+}
+el("formPremium").onsubmit = e => { e.preventDefault(); calc(e.target, "premium"); };
+el("formRetire").onsubmit = e => { e.preventDefault(); calc(e.target, "retire"); };
+
+function renderCalc(d){
+  if (d.error){ el("calcOut").innerHTML = `<div class="banner bad">${esc(d.error)}</div>`; return; }
+  el("calcOut").innerHTML = `<div class="meta">計算基準日 <b>${esc(d.as_of)}</b>${d.blocks.length > 1 ? "，各筆由不同單位給付，請分開看，不要直接相加" : ""}</div>` + d.blocks.map(b =>
+    `<div class="card"><h3>${esc(b.title)} <span class="tag">${esc(b.payer)}</span></h3>` +
+    b.amounts.map(a => `<div class="amt"><span>${esc(a.label)}</span><b>${a.amount.toLocaleString()} ${esc(a.unit)}</b><span class="tag warn">${esc(a.note)}</span></div><div class="muted">算法：${esc(a.detail)}</div>`).join("") +
+    b.reasons.map(r => `<div class="banner warn">${esc(r)}</div>`).join("") +
+    b.notes.map(n => `<div class="muted" style="margin-top:6px">${esc(n)}</div>`).join("") +
+    (b.basis ? `<div class="muted" style="margin-top:8px">條號：${esc(b.basis)}｜資料日期：${esc(b.data_date)}｜${esc(b.authority)}</div>` : "") + `</div>`).join("");
+}
+
+let busy = false;
+const preset = new URLSearchParams(location.search);  // 網址可帶 ?q=問題&mode=ai
+if (preset.get("q")){ el("q").value = preset.get("q"); setTimeout(() => search(preset.get("mode") === "ai" ? "ai" : "text")); }
+async function search(mode){
+  const q = el("q").value.trim();
+  if (!q || busy) return;
+  busy = true;
+  el("btnText").disabled = el("btnAI").disabled = true;
+  el("meta").innerHTML = `<span class="spin"></span>查詢中…`;
+  el("out").innerHTML = "";
+  try{
+    const r = await fetch(`/api/search?mode=${mode}&q=${encodeURIComponent(q)}`);
+    const data = await r.json();
+    render(data);
+  }catch(err){
+    el("meta").innerHTML = "";
+    el("out").innerHTML = `<div class="banner bad">查詢失敗：${esc(err.message)}</div>`;
+  }finally{
+    busy = false;
+    el("btnText").disabled = el("btnAI").disabled = false;
+  }
+}
+
+function render(d){
+  if (d.error){ el("meta").innerHTML = ""; el("out").innerHTML = `<div class="banner bad">錯誤：${esc(d.error)}</div>`; return; }
+  el("meta").innerHTML = `查詢：<b>${esc(d.query)}</b> ｜ 適用日期：<b>${esc(d.as_of || "—")}</b> ｜ 模式：${d.mode === "ai" ? "找相關規定" : "查原文"}`;
+  let h = "";
+
+  if (d.intercept){
+    h += `<div class="banner warn"><b>已攔截</b>（${esc(d.intercept.reason)}）<br>${esc(d.intercept.message)}</div>`;
+  }
+  if (d.clarify){
+    h += `<div class="banner warn"><b>需要確認法規名稱</b><br>${esc(d.clarify.message)}<br>` +
+         (d.clarify.candidates || []).map(c => `<span class="tag">${esc(c)}</span>`).join("") + `</div>`;
+  }
+  if (d.mode === "ai" && d.status){
+    const found = d.status === "ANSWER", unsure = d.status === "UNSURE";
+    const label = found ? "找到規定" : unsure ? "可能不在範圍" : d.status === "INTERCEPT" ? "沒有收錄" : d.status === "OFF" ? "未啟用" : "未通過核對";
+    const body = `<div class="text">${esc(d.answer)}</div>` +
+      (d.cited_sources && d.cited_sources.length ? `<div class="muted" style="margin-top:8px">引用來源：${d.cited_sources.map(s => `[${esc(s)}]`).join(" ")}</div>` : "");
+    h += `<div class="card"><h3><span class="tag ${found ? "ok" : "warn"}">${label}</span>找相關規定</h3>` +
+      (found || unsure ? `<div class="banner warn">以下是可能相關的規定，不是針對你情況的答案，請對照原文。</div>` : "") +
+      (unsure ? `<div class="text">${esc(d.reason)}</div><details><summary>還是要看可能相關的規定</summary>${body}</details>` : body) +
+      (d.reason && !unsure ? `<div class="muted">說明：${esc(d.reason)}</div>` : "") +
+      (d.number_warnings && d.number_warnings.length ? `<div class="muted">請對照原文確認這些數字：${d.number_warnings.map(esc).join("、")}</div>` : "") + `</div>`;
+    if (d.status === "INTERCEPT" || unsure) d = {};  // 範圍外或沒把握時，下面不再列原文
+  }
+
+  if (d.notices && d.notices.length) h += `<div class="banner warn"><b>新舊規定提醒</b><br>${d.notices.map(esc).join("<br>")}</div>`;
+  if (d.missing && d.missing.length) h += `<div class="banner bad">memo 未收錄：${d.missing.map(esc).join("、")}</div>`;
+  if (d.articles && d.articles.length){
+    h += `<div class="card"><h3>條號查表</h3>` + d.articles.map(a => {
+      return `<div style="margin-bottom:10px">
+        <div><span class="tag">${esc(a.law_name)}</span><span class="tag">${esc(a.article_no)}</span>
+        <span class="tag">${a.effective_date ? "施行日 " + esc(a.effective_date) : esc(a.effective_to) + " 以前適用"}</span>${a.status === "pending" ? `<span class="tag warn">還沒施行</span>` : ""}
+        <span class="tag">主題 ${esc((a.source_ids||[]).join("、"))}</span></div>
+        <div class="text">${esc(a.article_text)}</div>${a.note ? `<div class="muted">注意：${esc(a.note)}</div>` : ""}</div>`;
+    }).join("") + `</div>`;
+  }
+
+  if (d.amounts && d.amounts.length){
+    h += `<div class="card"><h3>法定金額</h3>` + d.amounts.map(a =>
+      `<div class="text"><b>${esc(a.item)}</b>：${esc(a.amount)}（施行日 ${esc(a.effective_date)}）
+        <span class="muted"><a href="${esc(a.source_url)}" target="_blank" rel="noopener">公告來源</a></span></div>`).join("") + `</div>`;
+  }
+
+  if (d.chunks && d.chunks.length){
+    h += `<div class="card"><h3>法規文件原文（最相關段落）</h3>` + d.chunks.map(c =>
+      `<div style="margin-bottom:12px"><div><span class="tag">${esc(c.source_id)}</span><span class="tag">${esc(c.title)}</span><span class="tag">${esc(c.heading)}</span></div>
+       <div class="text">${esc(c.content)}</div></div>`).join("") + `</div>`;
+  }
+
+  if (!h) h = `<div class="banner warn">查無相關規則。</div>`;
+  el("out").innerHTML = h;
+}
+</script>
+</body>
+</html>

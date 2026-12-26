@@ -1,0 +1,12 @@
+Sat Dec 26 04:18:22 CST 2026
+-rw-------@ 1 jim  staff  62561688 Dec 26 04:18 outputs/models/b1/planB_r16_lr2e-04_len512_full_mps/checkpoint-1010/adapter_model.safetensors
+-rw-------@ 1 jim  staff  40934752 Dec 26 02:21 outputs/models/b1/planC_r16_lr2e-04_len512_full_mps/checkpoint-1010/adapter_model.safetensors
+== C
+訓練完成：1010 步，3824.5 秒，每步 3.79 秒（含存檔）
+Loss：第一次紀錄 1.5495 → 最後一次紀錄 0.0039
+記憶體峰值：mps current_allocated=1.52 GB, driver_allocated（含系統與快取）=5.61 GB, 建議上限=11.84 GB
+== B
+訓練完成：1010 步，6792.6 秒，每步 6.73 秒（含存檔）
+Loss：第一次紀錄 1.4170 → 最後一次紀錄 0.0025
+記憶體峰值：mps current_allocated=3.69 GB, driver_allocated（含系統與快取）=7.56 GB, 建議上限=11.84 GB
+004563ebee368afa13b8dd486f9085dd35cecf40e3c53f6d32171a7aa8bc6043  data/synth/b1_final.jsonl

@@ -1,0 +1,34 @@
+# 虛擬環境
+.venv/
+.venv312/
+
+# 模型權重與 checkpoint（可由 src/train.py 重訓）
+outputs/models/
+outputs/hf_home/
+outputs/models_v2/
+outputs/models_v3/
+*.safetensors
+
+# 打包產物（可由 tools/make_transfer_bundle.sh 重建）
+dist/
+
+# 快取與系統檔
+__pycache__/
+*.pyc
+.DS_Store
+
+# 金鑰
+.env
+.env.*
+*.key
+.deepseek_key
+
+# 執行日誌與暫存備份
+outputs/logs/
+outputs/backup/
+outputs/runs/*.log
+
+# 舊 DeepSeek 語料的抽查紀錄，不放 repo（Jim 2026-12-26：舊的不要了）
+outputs/runs/manual_spotcheck_50.md
+outputs/runs/roundtrip_check.jsonl
+outputs/runs/smoke/

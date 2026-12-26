@@ -1,0 +1,54 @@
+補 LSA-010 責任制工作的約定要以書面為之，並應參考勞動基準法所定的基準，且可以損及員工的健康及福祉嗎？
+補 LSA-010 責任制工作的約定須報請當地主管機關核備，對嗎？
+補 LSA-015 公司在歇業或轉讓時可以資遣員工，對嗎？
+補 LSA-015 公司在虧損或業務緊縮時可以資遣員工，對嗎？
+補 LSA-015 公司在不可抗力暫停工作在幾個月以上時可以資遣員工？
+補 LSA-015 公司在業務性質變更，有減少員工的必要又無適當工作可供安置時可以資遣員工，對嗎？
+補 LSA-015 員工對於所擔任的工作確不能勝任時，公司可以資遣員工，對嗎？
+補 LSA-202 無正當理由不接受公立就業服務機構推介的工作，或不接受安排參加就業諮詢或職業訓練者，應拒絕受理失業給付的申請，對嗎？
+補 LSA-202 申請人與原公司間因離職事由發生勞資爭議者，仍可以領失業給付，對嗎？
+802 筆 {'cloze': 292, 'direct': 189, 'colloquial': 167, 'contrast': 77, 'cross_doc': 31, 'out_of_scope': 46}
+沒有口語題的主題： 無
+不到 2 題的規定： 無
+LSA-001 {'cloze': 7, 'colloquial': 1, 'contrast': 2, 'cross_doc': 1, 'direct': 1}
+LSA-002 {'cloze': 3, 'colloquial': 2, 'contrast': 2, 'direct': 3}
+LSA-003 {'cloze': 3, 'colloquial': 1, 'contrast': 2, 'cross_doc': 2, 'direct': 3}
+LSA-004 {'cloze': 4, 'colloquial': 3, 'contrast': 2, 'direct': 3}
+LSA-005 {'cloze': 4, 'colloquial': 2, 'contrast': 2, 'cross_doc': 1, 'direct': 3}
+LSA-006 {'cloze': 6, 'colloquial': 5, 'contrast': 1, 'cross_doc': 1, 'direct': 5}
+LSA-007 {'cloze': 5, 'colloquial': 2, 'contrast': 2, 'direct': 4}
+LSA-008 {'cloze': 8, 'colloquial': 3, 'contrast': 2, 'cross_doc': 1, 'direct': 2}
+LSA-009 {'cloze': 3, 'colloquial': 1, 'contrast': 2, 'cross_doc': 2, 'direct': 2}
+LSA-010 {'cloze': 3, 'colloquial': 2, 'contrast': 2, 'direct': 2}
+LSA-011 {'cloze': 9, 'colloquial': 2, 'contrast': 2, 'cross_doc': 5, 'direct': 5}
+LSA-012 {'cloze': 4, 'colloquial': 5, 'contrast': 2, 'cross_doc': 3, 'direct': 3}
+LSA-013 {'cloze': 17, 'colloquial': 16, 'contrast': 3, 'cross_doc': 3, 'direct': 10}
+LSA-014 {'cloze': 6, 'colloquial': 2, 'contrast': 2, 'cross_doc': 2, 'direct': 5}
+LSA-015 {'cloze': 7, 'colloquial': 5, 'contrast': 2, 'direct': 1}
+LSA-016 {'cloze': 8, 'colloquial': 2, 'contrast': 2, 'direct': 1}
+LSA-017 {'cloze': 6, 'colloquial': 3, 'contrast': 2, 'cross_doc': 1, 'direct': 4}
+LSA-018 {'cloze': 6, 'colloquial': 1, 'contrast': 2, 'cross_doc': 3, 'direct': 4}
+LSA-019 {'cloze': 9, 'colloquial': 1, 'contrast': 2, 'cross_doc': 1}
+LSA-020 {'cloze': 3, 'colloquial': 6, 'contrast': 2, 'cross_doc': 1}
+LSA-021 {'cloze': 20, 'colloquial': 5, 'contrast': 4, 'cross_doc': 6, 'direct': 12}
+LSA-101 {'cloze': 11, 'colloquial': 5, 'contrast': 3, 'cross_doc': 9, 'direct': 8}
+LSA-102 {'cloze': 9, 'colloquial': 4, 'contrast': 2, 'cross_doc': 4, 'direct': 4}
+LSA-103 {'cloze': 5, 'colloquial': 1, 'contrast': 2, 'cross_doc': 1, 'direct': 3}
+LSA-104 {'cloze': 7, 'colloquial': 6, 'contrast': 2, 'direct': 5}
+LSA-105 {'cloze': 10, 'colloquial': 10, 'contrast': 3, 'cross_doc': 3, 'direct': 10}
+LSA-201 {'cloze': 9, 'colloquial': 7, 'contrast': 2, 'direct': 7}
+LSA-202 {'cloze': 7, 'colloquial': 2, 'contrast': 2, 'direct': 7}
+LSA-203 {'cloze': 10, 'colloquial': 4, 'contrast': 2, 'cross_doc': 2, 'direct': 8}
+LSA-204 {'cloze': 12, 'colloquial': 12, 'contrast': 2, 'direct': 9}
+LSA-205 {'cloze': 3, 'colloquial': 1, 'contrast': 1, 'cross_doc': 1, 'direct': 3}
+LSA-206 {'cloze': 5, 'colloquial': 1, 'contrast': 1, 'cross_doc': 1, 'direct': 4}
+LSA-207 {'cloze': 9, 'colloquial': 1, 'contrast': 2, 'cross_doc': 2, 'direct': 8}
+LSA-208 {'cloze': 9, 'colloquial': 3, 'contrast': 1, 'direct': 8}
+LSA-401 {'cloze': 18, 'colloquial': 14, 'contrast': 2, 'cross_doc': 3, 'direct': 12}
+LSA-402 {'cloze': 8, 'colloquial': 5, 'contrast': 2, 'cross_doc': 1, 'direct': 6}
+LSA-403 {'cloze': 11, 'colloquial': 5, 'contrast': 3, 'cross_doc': 2, 'direct': 9}
+LSA-404 {'cloze': 8, 'colloquial': 16, 'contrast': 1, 'direct': 5}
+檢查 802 筆，0 筆有問題
+比對 613 × 194 題，近似 0 組
+
+004563ebee368afa13b8dd486f9085dd35cecf40e3c53f6d32171a7aa8bc6043  data/synth/b1_final.jsonl

@@ -1,0 +1,106 @@
+{
+ "D1": {
+  "in": [
+   35,
+   60,
+   40000,
+   0,
+   4,
+   0,
+   0
+  ],
+  "out": {
+   "fd": {
+    "salary": 40000,
+    "salaryMonth": 40100,
+    "salaryWithdraw": 0.06,
+    "salaryGrow": 0,
+    "investReturns": 0.04,
+    "startAge": 35,
+    "retireAge": 60,
+    "oldAmt": 0
+   },
+   "annuity": "1,224,445元",
+   "alert": "",
+   "inv": []
+  }
+ },
+ "D2": {
+  "in": [
+   45,
+   65,
+   50000,
+   6,
+   3,
+   1.5,
+   600000
+  ],
+  "out": {
+   "fd": {
+    "salary": 50000,
+    "salaryMonth": 50600,
+    "salaryWithdraw": 0.12,
+    "salaryGrow": 0.015,
+    "investReturns": 0.03,
+    "startAge": 45,
+    "retireAge": 65,
+    "oldAmt": 600000
+   },
+   "annuity": "3,373,874元",
+   "alert": "",
+   "inv": []
+  }
+ },
+ "D3": {
+  "in": [
+   50,
+   65,
+   90000,
+   3,
+   7.64,
+   3,
+   1200000
+  ],
+  "out": {
+   "fd": {
+    "salary": 90000,
+    "salaryMonth": 92100,
+    "salaryWithdraw": 0.09,
+    "salaryGrow": 0.03,
+    "investReturns": 0.0764,
+    "startAge": 50,
+    "retireAge": 65,
+    "oldAmt": 1200000
+   },
+   "annuity": "6,869,545元",
+   "alert": "",
+   "inv": []
+  }
+ },
+ "D4": {
+  "in": [
+   62,
+   66,
+   200000,
+   0,
+   2.5,
+   0,
+   2500000
+  ],
+  "out": {
+   "fd": {
+    "salary": 200000,
+    "salaryMonth": 150000,
+    "salaryWithdraw": 0.06,
+    "salaryGrow": 0,
+    "investReturns": 0.025,
+    "startAge": 62,
+    "retireAge": 66,
+    "oldAmt": 2500000
+   },
+   "annuity": "3,213,143元",
+   "alert": "",
+   "inv": []
+  }
+ }
+}

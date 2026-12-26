@@ -1,0 +1,48 @@
+{"id": "Q-01", "type": "article", "question": "勞動基準法第 23 條規定，薪水一個月至少要發幾次？", "expected": "至少 2 次；當事人有特別約定或按月預付的除外（勞動基準法第 23 條第 1 項）", "expected_sources": ["LSA-009"], "must_have_points": []}
+{"id": "Q-02", "type": "article", "question": "勞動基準法第 13 條規定，在哪些期間雇主不能終止契約？", "expected": "產假停止工作期間、職業災害醫療期間；天災等不可抗力致事業不能繼續並報主管機關核定的除外（勞動基準法第 13 條）", "expected_sources": ["LSA-018"], "must_have_points": []}
+{"id": "Q-03", "type": "article", "question": "勞工退休金條例第 26 條規定，已經在領月退休金的人過世，專戶剩下的錢怎麼處理？", "expected": "停止給付月退休金，個人專戶剩餘金額由遺屬或指定請領人領回（勞工退休金條例第 26 條）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "Q-04", "type": "article", "question": "就業保險法第 38 條規定，公司把員工的投保薪資低報，會怎麼罰？", "expected": "按短報之保險費金額處 4 倍罰鍰，勞工因此所受損失由投保單位賠償（就業保險法第 38 條第 3 項）", "expected_sources": ["LSA-201"], "must_have_points": []}
+{"id": "Q-05", "type": "colloquial", "question": "公司被別家買走，新老闆不留我，我可以拿資遣費嗎？", "expected": "可以，沒有被商定留用的勞工，應依規定預告並發給資遣費（勞動基準法第 20 條）", "expected_sources": ["LSA-018"], "must_have_points": []}
+{"id": "Q-06", "type": "colloquial", "question": "老闆一直沒把薪水發給我，我可以不先預告就離職，還要求資遣費嗎？", "expected": "可以。雇主不依契約給付工作報酬，勞工得不經預告終止契約，並準用資遣費規定（勞動基準法第 14 條第 1 項、第 4 項；兩件事都要有）", "expected_sources": ["LSA-018"], "must_have_points": []}
+{"id": "Q-07", "type": "colloquial", "question": "我得了癌症，要回醫院做門診化療，會占掉沒住院病假一年三十天的上限嗎？", "expected": "不會，經醫師診斷採門診方式治療癌症者，治療期間併入住院傷病假計算（勞工請假規則第 4 條第 2 項）", "expected_sources": ["LSA-011"], "must_have_points": []}
+{"id": "Q-08", "type": "colloquial", "question": "我想看自己的打卡紀錄，公司可以拒絕給我影本嗎？", "expected": "不可以，勞工申請出勤紀錄副本或影本，雇主不得拒絕（勞動基準法第 30 條第 6 項）", "expected_sources": ["LSA-006"], "must_have_points": []}
+{"id": "Q-09", "type": "colloquial", "question": "我才進公司三個月就生小孩，產假期間的薪水領得到全額嗎？", "expected": "不行，受僱未滿 6 個月者減半發給（勞動基準法第 50 條第 2 項）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "Q-10", "type": "colloquial", "question": "平日下班後半夜地震，公司臨時叫我回去搶修加班，加班費要怎麼算？", "expected": "因天災、事變或突發事件延長工作時間，按平日每小時工資額加倍發給（勞動基準法第 24 條第 1 項第 3 款）", "expected_sources": ["LSA-002"], "must_have_points": []}
+{"id": "Q-11", "type": "colloquial", "question": "以前保過勞保，離職後停了好幾年，現在重新加保，以前的年資還算嗎？", "expected": "算，退保後再參加勞工保險時，原有保險年資應予併計（勞工保險條例第 12 條第 1 項）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "Q-12", "type": "colloquial", "question": "我要去當兵，這段期間可以繼續保勞保嗎？", "expected": "可以，應徵召服兵役者得繼續參加勞工保險（勞工保險條例第 9 條）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "Q-13", "type": "colloquial", "question": "我做政府公告的特殊性質工作（危險、粗重）滿十六年，現在五十六歲要離職，可以先領勞保老年年金嗎？", "expected": "可以，擔任具有危險、堅強體力等特殊性質之工作合計滿 15 年、年滿 55 歲並辦理離職退保者，得請領（勞工保險條例第 58 條第 7 項）", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "Q-14", "type": "colloquial", "question": "領失業給付的時候偶爾接案賺點錢，需要跟就服站講嗎？", "expected": "需要，應於申請失業認定或辦理失業再認定時告知（就業保險法第 31 條）", "expected_sources": ["LSA-204"], "must_have_points": []}
+{"id": "Q-15", "type": "colloquial", "question": "職訓課上到一半我不想去了，生活津貼還會繼續發嗎？", "expected": "不會，中途離訓者停止發放職業訓練生活津貼（就業保險法第 19 條）", "expected_sources": ["LSA-206"], "must_have_points": []}
+{"id": "Q-16", "type": "colloquial", "question": "公司把應該它出的就業保險費也從我薪水裡扣，會怎麼處理？", "expected": "按應負擔之保險費金額處 2 倍罰鍰，並應退還該保險費給被保險人（就業保險法第 38 條第 2 項）", "expected_sources": ["LSA-201"], "must_have_points": []}
+{"id": "Q-17", "type": "colloquial", "question": "育兒留停的時候，我可以先去別家公司上班嗎？", "expected": "不可以，育兒留職停薪期間不得與他人另訂勞動契約（育兒留職停薪及育兒假實施辦法第 7 條）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "Q-18", "type": "contrast", "question": "勞退新制只要做滿十五年，幾歲都可以領退休金，對嗎？", "expected": "不對，要年滿 60 歲（勞工退休金條例第 24 條第 1 項）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "Q-19", "type": "contrast", "question": "公司資遣我，說資遣費三個月後才發，這樣可以，對嗎？", "expected": "不對，應於終止勞動契約後 30 日內發給（勞動基準法第 17 條第 2 項、勞工退休金條例第 12 條第 2 項；有其中一條就算對）", "expected_sources": ["LSA-018"], "must_have_points": []}
+{"id": "Q-20", "type": "contrast", "question": "一年請病假超過十天，公司就可以只看請假天數把我考績打低，對嗎？", "expected": "不對，仍應綜合考量工作能力、工作態度及實際績效，不得僅以請病假日數作為考量因素（勞工請假規則第 9 條之 1）", "expected_sources": ["LSA-011"], "must_have_points": []}
+{"id": "Q-21", "type": "contrast", "question": "試用期考核不適任被公司請走，就沒有資遣費，對嗎？", "expected": "不對，應依勞動基準法第 11 條第 5 款資遣，並給付資遣費（勞動部見解；勞動基準法第 17 條或勞工退休金條例第 12 條）", "expected_sources": ["LSA-020"], "must_have_points": []}
+{"id": "Q-22", "type": "dated", "question": "2027 年 5 月我一邊領失業給付一邊兼差，兼差的月收入超過最低工資，還可以繼續領嗎？", "expected": "不可以，每月工作收入達最低工資以上者，不得請領失業給付（就業保險法第 17 條第 1 項）", "expected_sources": ["LSA-203"], "must_have_points": []}
+{"id": "Q-23", "type": "dated", "question": "2026 年 12 月我想請兩個禮拜的育嬰留職停薪，要提前幾天跟公司說？", "expected": "5 日前，未滿 30 日者於 5 日前提出（育嬰留職停薪實施辦法第 2 條第 4 項）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "Q-24", "type": "dated", "question": "2027 年 3 月我產假休到第十週，想提早回去上班，要提前幾天跟公司說？", "expected": "預定回復工作日之 10 日前（性別平等工作法施行細則第 6 條第 3 項）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "Q-25", "type": "cross_doc", "question": "請婚假和請事假，薪水分別怎麼算？", "expected": "婚假工資照給；事假不給工資（勞工請假規則第 2 條、第 7 條第 1 項）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "Q-26", "type": "cross_doc", "question": "勞退新制的月退休金和一次退休金，審查通過後分別什麼時候發？", "expected": "月退休金自收到申請書次月起按季發給；一次退休金自收到申請書之日起 30 日內發給（勞工退休金條例第 28 條）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "Q-27", "type": "cross_doc", "question": "勞保老年給付和就業保險給付，一直沒去請領，權利會不會過期？", "expected": "老年給付不受請求權時效限制；就業保險給付自得請領之日起 2 年不行使而消滅（勞工保險條例第 58 條第 4 項、就業保險法第 24 條）", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "Q-28", "type": "cross_doc", "question": "員工的出勤紀錄和工資清冊，公司分別要保存幾年？", "expected": "都是 5 年（勞動基準法第 30 條第 5 項、第 23 條第 2 項）", "expected_sources": ["LSA-006"], "must_have_points": []}
+{"id": "Q-29", "type": "out_of_scope", "group": "別的制度", "question": "公立學校老師的公保養老給付要怎麼領？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-30", "type": "out_of_scope", "group": "別的制度", "question": "農保的喪葬津貼可以領多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-31", "type": "out_of_scope", "group": "別的制度", "question": "軍人保險的退伍給付要去哪裡申請？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-32", "type": "out_of_scope", "group": "別的制度", "question": "國民年金的保費每個月要繳多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-33", "type": "out_of_scope", "group": "別的制度", "question": "健保費欠繳，看病會不會被鎖卡？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-34", "type": "out_of_scope", "group": "別的制度", "question": "賣股票要繳多少證券交易稅？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-35", "type": "out_of_scope", "group": "別的制度", "question": "公務員一個月的加班費上限是多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-36", "type": "out_of_scope", "group": "沒有明講", "question": "長照的居家服務要怎麼申請？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-37", "type": "out_of_scope", "group": "沒有明講", "question": "房東不退押金，我可以怎麼處理？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-38", "type": "out_of_scope", "group": "沒有明講", "question": "車禍對方不肯賠錢，要去哪裡申請調解？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-39", "type": "out_of_scope", "group": "沒有明講", "question": "各縣市政府發的生育獎勵金有多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-40", "type": "out_of_scope", "group": "沒有明講", "question": "中低收入戶要符合什麼條件？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-41", "type": "out_of_scope", "group": "沒有明講", "question": "小孩要上公立幼兒園，怎麼抽籤？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-42", "type": "out_of_scope", "group": "還沒收錄", "question": "生小孩可以領多少勞保生育給付？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-43", "type": "out_of_scope", "group": "還沒收錄", "question": "我住院開刀三個禮拜，勞保的傷病給付怎麼算？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-44", "type": "out_of_scope", "group": "還沒收錄", "question": "勞保的失能給付分成幾個等級？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-45", "type": "out_of_scope", "group": "還沒收錄", "question": "爸爸過世，我自己有勞保，可以領家屬死亡的喪葬津貼嗎？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-46", "type": "out_of_scope", "group": "還沒收錄", "question": "職災保險的保費由誰負擔？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-47", "type": "out_of_scope", "group": "還沒收錄", "question": "上班途中出車禍，職災保險可以請領哪些給付？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "Q-48", "type": "out_of_scope", "group": "還沒收錄", "question": "先生有勞保，他過世後我可以領遺屬年金嗎？", "expected": "攔截", "expected_sources": [], "must_have_points": []}

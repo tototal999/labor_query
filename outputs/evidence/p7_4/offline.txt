@@ -1,0 +1,3 @@
+EXPECTED: 連網被擋 | ACTUAL: gaierror
+EXPECTED: [1002, 3509] | ACTUAL: [1002, 3509]
+瀏覽器操作試算時的連線對象只有 127.0.0.1:8781；localStorage 0 筆、cookie 0；伺服器紀錄只有「POST /api/calc 200」，沒有輸入內容（2026-12-26）

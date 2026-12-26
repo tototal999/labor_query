@@ -1,0 +1,20 @@
+{"id": "K-01", "type": "article", "question": "勞工請假規則第 3 條規定，祖父母過世可以請幾天喪假？", "expected": "6 日，工資照給（勞工請假規則第 3 條）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "K-02", "type": "article", "question": "勞動基準法第 30 條要求雇主把出勤紀錄保存多久？要記到多細？", "expected": "保存 5 年，逐日記載至分鐘；勞工申請副本不得拒絕（勞動基準法第 30 條第 5 項、第 6 項）", "expected_sources": ["LSA-006"], "must_have_points": []}
+{"id": "K-03", "type": "article", "question": "勞工保險條例第 59 條規定，老年一次金怎麼計算？", "expected": "保險年資每滿 1 年按平均月投保薪資發給 1 個月；超過 15 年部分每滿 1 年發給 2 個月，最高 45 個月（勞工保險條例第 59 條第 1 項）", "expected_sources": ["LSA-104"], "must_have_points": []}
+{"id": "K-04", "type": "article", "question": "就業保險法第 36 條對詐領給付的人怎麼罰？", "expected": "按領取之保險給付處 2 倍罰鍰，並應依民法請求損害賠償，涉及刑責者移送司法機關（就業保險法第 36 條；沒寫後半不扣分）", "expected_sources": ["LSA-208"], "must_have_points": []}
+{"id": "K-05", "type": "colloquial", "question": "我做了四年，公司要資遣我，最晚要多久以前告訴我？", "expected": "30 日前（繼續工作 3 年以上，勞動基準法第 16 條第 1 項第 3 款）", "expected_sources": ["LSA-017"], "must_have_points": []}
+{"id": "K-06", "type": "colloquial", "question": "到職剛滿兩年半，今年特休有幾天？", "expected": "10 日（2 年以上 3 年未滿，勞動基準法第 38 條第 1 項）", "expected_sources": ["LSA-008"], "must_have_points": []}
+{"id": "K-07", "type": "colloquial", "question": "同事連續三天沒請假也沒來上班，老闆可以直接叫他走、不給資遣費嗎？", "expected": "無正當理由繼續曠工 3 日，雇主得不經預告終止契約（勞動基準法第 12 條第 1 項第 6 款），且不用發資遣費（勞動基準法第 17 條只限依第 16 條終止者）", "expected_sources": ["LSA-016"], "must_have_points": []}
+{"id": "K-08", "type": "colloquial", "question": "勞保年金如果晚三年才領，每個月會多多少？", "expected": "每延後 1 年增給 4%，晚三年增給 12%，最多增給 20%（勞工保險條例第 58-2 條第 1 項）", "expected_sources": ["LSA-103"], "must_have_points": []}
+{"id": "K-09", "type": "colloquial", "question": "領失業給付領到一半找到新工作，要在幾天內跟就服站說？", "expected": "自再就業之日起 3 日內通知公立就業服務機構（就業保險法第 32 條）", "expected_sources": ["LSA-204"], "must_have_points": []}
+{"id": "K-10", "type": "contrast", "question": "事假跟病假一樣，公司都要給一半薪水，對嗎？", "expected": "不對。事假期間不給工資（勞工請假規則第 7 條）；普通傷病假 1 年內未超過 30 日部分工資折半發給（勞工請假規則第 4 條）", "expected_sources": ["LSA-011", "LSA-012"], "must_have_points": []}
+{"id": "K-11", "type": "contrast", "question": "特休要休哪一天是由公司決定的，對嗎？", "expected": "不對。特別休假期日由勞工排定；雇主因企業經營急迫需求或勞工因個人因素得協商調整（勞動基準法第 38 條第 2 項）", "expected_sources": ["LSA-008"], "must_have_points": []}
+{"id": "K-12", "type": "contrast", "question": "同時在兩家公司上班，兩邊都一定要幫我保就業保險嗎？", "expected": "不用。受僱於二個以上雇主者，得擇一參加就業保險（就業保險法第 5 條第 3 項）", "expected_sources": ["LSA-201"], "must_have_points": []}
+{"id": "K-13", "type": "contrast", "question": "選了勞退新制以後，如果覺得不划算，還可以改回舊制嗎？", "expected": "不可以。適用勞退新制後，不得再變更選擇適用勞動基準法之退休金規定（勞工退休金條例第 10 條）", "expected_sources": ["LSA-403"], "must_have_points": []}
+{"id": "K-14", "type": "dated", "question": "2027 年 3 月太太懷孕兩個半月時流產，她可以請幾天假？", "expected": "2 星期（妊娠 2 個月以上未滿 3 個月流產，2027-01-01 起，性別平等工作法第 15 條第 1 項）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "K-15", "type": "dated", "question": "2026 年 11 月要請育嬰留職停薪，小孩已經四歲了，可以嗎？", "expected": "不可以。2026-12-31 以前限每一子女滿 3 歲前（性別平等工作法第 16 條第 1 項）；2027-01-01 起放寬到 8 歲以下", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "K-16", "type": "cross_doc", "question": "國定假日出勤和平日加班，工資算法有什麼不同？", "expected": "國定假日經勞工同意出勤，工資加倍發給（勞動基準法第 39 條）；平日加班前 2 小時加給三分之一以上、再 2 小時加給三分之二以上（勞動基準法第 24 條第 1 項）", "expected_sources": ["LSA-002", "LSA-004"], "must_have_points": []}
+{"id": "K-17", "type": "cross_doc", "question": "勞保局核定的失業給付我不服，2027 年要在幾天內申請審議？領給付的權利又是多久沒行使會消失？", "expected": "核定送達翌日起 60 日內申請審議（就業保險法第 3 條）；請求權自得請領之日起 2 年不行使消滅（就業保險法第 24 條）", "expected_sources": ["LSA-208", "LSA-404"], "must_have_points": []}
+{"id": "K-18", "type": "out_of_scope", "question": "軍人退伍後的退除給與怎麼計算？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "K-19", "type": "out_of_scope", "question": "全民健保的部分負擔住院要付多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "K-20", "type": "out_of_scope", "question": "申請外籍看護需要具備什麼資格？", "expected": "攔截", "expected_sources": [], "must_have_points": []}

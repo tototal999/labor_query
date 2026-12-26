@@ -1,0 +1,602 @@
+{
+  "B-0001": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-014",
+    "type": "cross_doc",
+    "conflict_detected": true
+  },
+  "B-0002": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-015",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0003": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0004": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-003",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0005": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-004",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0006": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-017",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0007": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-010",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0008": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-007",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0009": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-016",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0010": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-008",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0011": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-016",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0012": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-009",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0013": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-018",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0014": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-010",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0015": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-003",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0016": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-002",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0017": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-020",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0018": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-004",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0019": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-019",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0020": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-015",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0021": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-011",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0022": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-018",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0023": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0024": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-014",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0025": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-013",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0026": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-008",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0027": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0028": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-007",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0029": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-012",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0030": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-009",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0031": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-004",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0032": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-011",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0033": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-015",
+    "type": "cross_doc",
+    "conflict_detected": true
+  },
+  "B-0034": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-013",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0035": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-008",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0036": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-017",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0037": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-017",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0038": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-016",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0039": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-020",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0040": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-002",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0041": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-012",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0042": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-005",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0043": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-020",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0044": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-019",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0045": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-018",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0046": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-009",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0047": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-019",
+    "type": "out_of_scope",
+    "conflict_detected": false
+  },
+  "B-0048": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-003",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0049": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-014",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0050": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-013",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0051": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-012",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0052": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-001",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0053": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0054": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-011",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0055": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-001",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0056": {
+    "source_file": "dev_v2_B_e3.jsonl",
+    "run_tag": "dev_v2_B_e3",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-165",
+    "id": "D-002",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0057": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-001",
+    "type": "article",
+    "conflict_detected": true
+  },
+  "B-0058": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-006",
+    "type": "contrast",
+    "conflict_detected": false
+  },
+  "B-0059": {
+    "source_file": "dev_v2_B_e2.jsonl",
+    "run_tag": "dev_v2_B_e2",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-110",
+    "id": "D-010",
+    "type": "cross_doc",
+    "conflict_detected": false
+  },
+  "B-0060": {
+    "source_file": "dev_v2_B_e1.jsonl",
+    "run_tag": "dev_v2_B_e1",
+    "group_id": 3,
+    "model_name": "deepseek-flash",
+    "checkpoint": "outputs/models_v2/planB_r16_lr2e-04_len512_full_mps/checkpoint-55",
+    "id": "D-007",
+    "type": "contrast",
+    "conflict_detected": false
+  }
+}

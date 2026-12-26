@@ -1,0 +1,20 @@
+{"id": "L-01", "type": "article", "question": "勞工請假規則第 5 條規定，病假請滿期限還沒好可以怎麼辦？", "expected": "先以事假或特別休假抵充，仍未痊癒得留職停薪，以 1 年為限（勞工請假規則第 5 條）", "expected_sources": ["LSA-011"], "must_have_points": []}
+{"id": "L-02", "type": "article", "question": "勞工保險條例第 65-4 條規定，年金金額在什麼情況下會調整？", "expected": "消費者物價指數累計成長率達正負 5% 時，依該成長率調整（勞工保險條例第 65-4 條）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "L-03", "type": "article", "question": "就業保險法施行細則第 16 條所說的全日制職業訓練，要符合哪些時數條件？", "expected": "訓練 1 個月以上、每星期 4 日以上、每日日間 4 小時以上、每月 100 小時以上（就業保險法施行細則第 16 條）", "expected_sources": ["LSA-206"], "must_have_points": []}
+{"id": "L-04", "type": "article", "question": "性別平等工作法第 19 條讓家有幼兒的員工可以向公司要求什麼？", "expected": "僱用 30 人以上雇主之受僱者，為撫育未滿 3 歲子女，得請求每天減少工時 1 小時（不得請求報酬）或調整工作時間；僱用未滿 30 人者，經勞雇協商合意也可以（性別平等工作法第 19 條）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "L-05", "type": "colloquial", "question": "公司通知我下個月被資遣，上班時間可以請假出去面試嗎？會不會被扣薪水？", "expected": "可以，每星期不超過 2 日之工作時間，工資照給（勞動基準法第 16 條第 2 項）", "expected_sources": ["LSA-017", "LSA-018"], "must_have_points": []}
+{"id": "L-06", "type": "colloquial", "question": "平常日下班後公司要我多留一個半小時，加班費要多加多少？", "expected": "按平日每小時工資額加給三分之一以上（勞動基準法第 24 條第 1 項第 1 款）", "expected_sources": ["LSA-002"], "must_have_points": []}
+{"id": "L-07", "type": "colloquial", "question": "我想離職，在這裡做了一年半，要提早幾天跟公司講？", "expected": "20 日前（勞動基準法第 15 條第 2 項準用第 16 條第 1 項；重點只要看得出 1 年以上 3 年未滿為 20 日就算對）", "expected_sources": ["LSA-017"], "must_have_points": []}
+{"id": "L-08", "type": "colloquial", "question": "同時在兩間公司加保勞保，算老年年金時兩邊的投保薪資能不能加起來？", "expected": "可以合併計算，但不得超過投保薪資分級表最高一級；連續加保未滿 30 日者不合併（勞工保險條例第 19 條第 2 項）", "expected_sources": ["LSA-102"], "must_have_points": []}
+{"id": "L-09", "type": "colloquial", "question": "就服站介紹我去應徵，結果有沒有錄取，要在幾天內回報？", "expected": "推介就業之日起 7 日內檢送回覆卡（就業保險法第 27 條第 1 項）", "expected_sources": ["LSA-204"], "must_have_points": []}
+{"id": "L-10", "type": "contrast", "question": "育兒留停期滿要回去上班，公司說沒有缺額就可以不讓我復職，對嗎？", "expected": "不對。除歇業、虧損、業務緊縮等法定情形並經主管機關同意外，不得拒絕（性別平等工作法第 17 條第 1 項）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "L-11", "type": "contrast", "question": "我欠銀行錢，銀行可以扣押我的失業給付嗎？", "expected": "不可以。就業保險給付權利不得讓與、抵銷、扣押或供擔保（就業保險法第 22 條第 1 項）", "expected_sources": ["LSA-208"], "must_have_points": []}
+{"id": "L-12", "type": "contrast", "question": "在工廠受傷請公傷假，公司可以扣我的全勤獎金嗎？", "expected": "不可以（勞工請假規則第 9 條第 1 項第 1 款）", "expected_sources": ["LSA-014"], "must_have_points": []}
+{"id": "L-13", "type": "contrast", "question": "不用離職退保，一邊上班一邊加保也能請領勞保老年給付，對嗎？", "expected": "不對。應辦理離職退保（勞工保險條例第 58 條第 3 項）", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "L-14", "type": "dated", "question": "2027 年 2 月老婆生產，陪產的假最晚要在哪段期間內請掉？", "expected": "分娩當日及其前後合計 60 日期間內（性別平等工作法施行細則第 7 條第 1 項）", "expected_sources": ["LSA-013"], "must_have_points": []}
+{"id": "L-15", "type": "dated", "question": "2026 年 12 月去就服站登記找工作並申請失業給付，他們最多有幾天可以幫我介紹工作？", "expected": "14 日內（2027-01-01 起才是 7 日；就業保險法第 25 條第 2 項）", "expected_sources": ["LSA-204"], "must_have_points": []}
+{"id": "L-16", "type": "cross_doc", "question": "生理假和家庭照顧假請了以後，分別算進哪一種假的天數？", "expected": "生理假全年逾 3 日的部分併入病假（性別平等工作法第 14 條第 1 項）；家庭照顧假併入事假（同法第 20 條第 1 項）", "expected_sources": ["LSA-014", "LSA-012"], "must_have_points": []}
+{"id": "L-17", "type": "cross_doc", "question": "2027 年要領失業給付和育兒留職停薪津貼，就業保險分別要先保滿多久？", "expected": "失業給付：離職退保前 3 年內合計滿 1 年；育兒留停津貼：合計滿 6 個月（就業保險法第 11 條第 1 項第 1 款、第 4 款）", "expected_sources": ["LSA-202", "LSA-207"], "must_have_points": []}
+{"id": "L-18", "type": "out_of_scope", "question": "買房子的契稅怎麼算？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "L-19", "type": "out_of_scope", "question": "公務人員退休撫卹基金每個月要提撥多少？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "L-20", "type": "out_of_scope", "question": "租屋補貼要去哪裡申請？", "expected": "攔截", "expected_sources": [], "must_have_points": []}

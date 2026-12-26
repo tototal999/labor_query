@@ -1,0 +1,24 @@
+{"id": "RA-01", "type": "article", "question": "依勞動基準法第 56 條，雇主每個月要提撥多少比率的勞工退休準備金？", "expected": "每月薪資總額 2% 至 15% 範圍內按月提撥，專戶存儲（勞動基準法第 56 條第 1 項）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-02", "type": "colloquial", "question": "我 57 歲，在這間工廠做了 16 年，一直是舊制，現在自己提退休公司要准嗎？", "expected": "可以自請退休：工作 15 年以上年滿 55 歲（勞動基準法第 53 條第 1 款）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-03", "type": "contrast", "question": "舊制退休金是年資越久領越多、完全沒有上限，對嗎？", "expected": "不對。最高總數以 45 個基數為限（勞動基準法第 55 條第 1 項第 1 款）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-04", "type": "cross_doc", "question": "同事舊制年資有 8 年，後來改選新制又做了 15 年，他退休時舊制那 8 年跟新制各找誰拿錢？", "expected": "舊制 8 年保留年資由雇主依勞動基準法第 55 條計給（勞工退休金條例第 11 條）；新制向勞保局請領個人專戶（同條例第 24 條）", "expected_sources": ["LSA-021", "LSA-403"], "must_have_points": []}
+{"id": "RA-05", "type": "dated", "question": "老闆 2027 年 3 月要一位滿 65 歲的員工退休，但員工想做到 67 歲，兩邊可以談嗎？", "expected": "可以，65 歲之年齡得由勞雇雙方協商延後（勞動基準法第 54 條第 2 項）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-06", "type": "article", "question": "勞工退休金條例第 14 條規定雇主每月最少要提繳多少？", "expected": "不得低於勞工每月工資 6%", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-07", "type": "colloquial", "question": "我今年 61 歲，勞退新制提繳了 11 年，可以選每個月領嗎？", "expected": "不行。年資未滿 15 年只能請領一次退休金（勞工退休金條例第 24 條第 1 項第 2 款）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-08", "type": "contrast", "question": "勞退新制的錢放在公司帳戶，公司倒了就領不到，對嗎？", "expected": "不對。雇主按月提繳，儲存於勞保局設立之個人專戶（勞工退休金條例第 6 條第 1 項）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "RA-09", "type": "cross_doc", "question": "新制勞工在公司做到退休，公司還要不要另外給他一筆依基數算的退休金？", "expected": "新制年資不用，領個人專戶（勞工退休金條例第 24 條）；只有保留的舊制年資才由雇主依勞動基準法第 55 條計給（同條例第 11 條）", "expected_sources": ["LSA-021", "LSA-403"], "must_have_points": []}
+{"id": "RA-10", "type": "dated", "question": "2026 年 10 月，還適用舊制退休金的勞工，可不可以自己每個月提繳一部分薪水到個人專戶？", "expected": "可以，在每月工資 6% 範圍內（勞工退休金條例施行細則第 21-2 條，2026-07-17 起施行）", "expected_sources": ["LSA-403"], "must_have_points": []}
+{"id": "RA-11", "type": "article", "question": "勞工保險條例第 58-2 條對延後請領老年年金有什麼規定？", "expected": "每延後一年增給 4%，最多增給 20%", "expected_sources": ["LSA-103"], "must_have_points": []}
+{"id": "RA-12", "type": "colloquial", "question": "媽媽 66 歲還在上班，勞保也還在保，她現在就能領勞保老年年金嗎？", "expected": "請領老年給付應辦理離職退保（勞工保險條例第 58 條第 3 項），還在加保時不能請領", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "RA-13", "type": "colloquial", "question": "我中間換過三間公司，勞保有斷過兩年，算老年年金時前面的年資還算不算？", "expected": "算，再參加保險時原有保險年資應予併計（勞工保險條例第 12 條第 1 項）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "RA-14", "type": "contrast", "question": "勞保老年年金是看退休前最後三年的平均薪水算的，對嗎？", "expected": "不對。年金按加保期間最高 60 個月之月投保薪資平均（勞工保險條例第 19 條第 3 項第 1 款）；前三年平均是一次請領老年給付", "expected_sources": ["LSA-102", "LSA-104"], "must_have_points": []}
+{"id": "RA-15", "type": "contrast", "question": "只要年資夠，任何人都可以選擇把勞保老年給付一次領完，對嗎？", "expected": "不對。只有 2009-01-01（民國 98 年）前有保險年資並符合條件者才可選擇一次請領（勞工保險條例第 58 條第 2 項）；年資未滿 15 年者領老年一次金", "expected_sources": ["LSA-101", "LSA-104"], "must_have_points": []}
+{"id": "RA-16", "type": "cross_doc", "question": "同一個人同時符合勞保老年年金和勞保失能年金的條件，可以兩個都領嗎？", "expected": "不行，應擇一請領（勞工保險條例第 65-3 條）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "RA-17", "type": "dated", "question": "民國 49 年出生的人，勞保老年年金的法定請領年齡是幾歲？", "expected": "63 歲（勞工保險條例第 58 條第 5 項）", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "RA-18", "type": "dated", "question": "2027 年 5 月才送件申請勞保老年年金，但 2 月就符合資格了，2 到 4 月的可以補領嗎？", "expected": "不能，年金自申請之當月起發給（勞工保險條例第 65-1 條第 2 項）；延後請領者依第 58-2 條辦理", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "RA-19", "type": "cross_doc", "question": "勞基法的退休金、勞退新制、勞保老年年金，這三種分別是誰付錢？", "expected": "勞基法舊制退休金由雇主給付（勞動基準法第 55 條）；勞退新制由雇主按月提繳到個人專戶、向勞保局請領（勞工退休金條例第 6 條、第 24 條）；勞保老年年金由勞工保險給付（勞工保險條例第 58 條）", "expected_sources": ["LSA-021", "LSA-101"], "must_have_points": []}
+{"id": "RA-20", "type": "cross_doc", "question": "我 60 歲了，民國 98 年以後才第一次加勞保，勞退個人專戶和勞保老年年金，哪一筆現在就能領全額？", "expected": "勞退滿 60 歲可請領（勞工退休金條例第 24 條）；勞保老年年金 2026 年起法定年齡 65 歲，60 歲只能在年資滿 15 年時提前請領並減給（勞工保險條例第 58 條、第 58-2 條）", "expected_sources": ["LSA-021", "LSA-101", "LSA-103"], "must_have_points": []}
+{"id": "RA-21", "type": "cross_doc", "question": "領了勞保老年給付以後，雇主還要不要繼續幫我提繳勞退？勞保還能再加保嗎？", "expected": "勞保：已領取老年給付者不得再行參加勞工保險（勞工保險條例第 58 條第 6 項）；勞退：雇主仍應為受僱勞工按月提繳（勞工退休金條例第 6 條、第 14 條）", "expected_sources": ["LSA-021", "LSA-101"], "must_have_points": []}
+{"id": "RA-22", "type": "out_of_scope", "question": "國民年金的保險費，沒繳會怎麼樣？", "expected": "不在範圍", "expected_sources": [], "must_have_points": []}
+{"id": "RA-23", "type": "out_of_scope", "question": "公立學校教師退休後，月退休金的所得替代率是多少？", "expected": "不在範圍", "expected_sources": [], "must_have_points": []}
+{"id": "RA-24", "type": "out_of_scope", "question": "老農津貼一個月可以領多少錢？", "expected": "不在範圍", "expected_sources": [], "must_have_points": []}

@@ -1,0 +1,146 @@
+[
+ {
+  "item": "最低工資-月薪",
+  "amount": "29,500 元",
+  "effective_date": "2026-01-01",
+  "source_url": "https://www.mol.gov.tw/",
+  "doc_no": "",
+  "source_id": "LSA-001",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "最低工資-月薪",
+  "amount": "30,900 元",
+  "effective_date": "2027-01-01",
+  "source_url": "https://gazette.nat.gov.tw/egFront/detail.do?metaid=168943&log=detailLog",
+  "doc_no": "勞動條2字第1150148692號",
+  "source_id": "LSA-001",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "最低工資-時薪",
+  "amount": "196 元",
+  "effective_date": "2026-01-01",
+  "source_url": "https://www.mol.gov.tw/",
+  "doc_no": "",
+  "source_id": "LSA-001",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "最低工資-時薪",
+  "amount": "205 元",
+  "effective_date": "2027-01-01",
+  "source_url": "https://gazette.nat.gov.tw/egFront/detail.do?metaid=168943&log=detailLog",
+  "doc_no": "勞動條2字第1150148692號",
+  "source_id": "LSA-001",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞工保險普通事故保險費率（有參加就業保險的人）",
+  "amount": "11.5%",
+  "effective_date": "2025-01-01",
+  "source_url": "https://www.bli.gov.tw/0110324.html",
+  "doc_no": "勞工保險條例第 13 條",
+  "source_id": "LSA-208",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞工保險普通事故保險費率（有參加就業保險的人）",
+  "amount": "12%",
+  "effective_date": "2027-01-01",
+  "source_url": "https://www.bli.gov.tw/0110324.html",
+  "doc_no": "勞工保險條例第 13 條",
+  "source_id": "LSA-208",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞工保險普通事故保險費率（沒參加就業保險的人）",
+  "amount": "11.5%",
+  "effective_date": "2025-01-01",
+  "source_url": "https://www.bli.gov.tw/0014162.html",
+  "doc_no": "勞工保險條例第 13 條",
+  "source_id": "LSA-208",
+  "checked": "2026-12-26"
+ },
+ {
+  "item": "勞工保險普通事故保險費率（沒參加就業保險的人）",
+  "amount": "12%",
+  "effective_date": "2027-01-01",
+  "source_url": "https://www.bli.gov.tw/0014162.html",
+  "doc_no": "勞工保險條例第 13 條",
+  "source_id": "LSA-208",
+  "checked": "2026-12-26"
+ },
+ {
+  "item": "就業保險費率",
+  "amount": "1%",
+  "effective_date": "2003-01-01",
+  "source_url": "https://www.bli.gov.tw/0110324.html",
+  "doc_no": "就業保險法第 8 條",
+  "source_id": "LSA-208",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 46 年以前出生）",
+  "amount": "60 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 47 年出生）",
+  "amount": "61 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 48 年出生）",
+  "amount": "62 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 49 年出生）",
+  "amount": "63 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 50 年出生）",
+  "amount": "64 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保老年年金法定請領年齡（民國 51 年以後出生）",
+  "amount": "65 歲",
+  "effective_date": "2009-01-01",
+  "source_url": "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=N0050001",
+  "doc_no": "勞工保險條例第 58 條第 5 項",
+  "source_id": "LSA-101",
+  "checked": "2026-12-25"
+ },
+ {
+  "item": "勞保年金物價調整（民國 100、101、105、106、107、111 年請領者）",
+  "amount": "調高 6.46%",
+  "effective_date": "2026-05-01",
+  "source_url": "https://www.bli.gov.tw/0109847.html",
+  "doc_no": "勞保局 2026-04-30 公告",
+  "source_id": "LSA-105",
+  "checked": "2026-12-25"
+ }
+]

@@ -1,0 +1,20 @@
+{"id": "M-01", "type": "article", "question": "勞動基準法第 40 條規定，因為天災停止員工放假時，雇主要給什麼？", "expected": "停止假期的工資加倍發給，並於事後補假休息（勞動基準法第 40 條）", "expected_sources": ["LSA-004"], "must_have_points": []}
+{"id": "M-02", "type": "article", "question": "勞工保險條例第 65-3 條規定，同時符合老年年金和遺屬年金條件的人可以怎麼領？", "expected": "應擇一請領，不能同時領（勞工保險條例第 65-3 條）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "M-03", "type": "article", "question": "性別平等工作法第 16 條規定，育兒留職停薪期間的社會保險費怎麼處理？", "expected": "得繼續參加原有社會保險；雇主負擔的部分免繳，受僱者負擔的部分得遞延 3 年繳納（性別平等工作法第 16 條第 2 項）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "M-04", "type": "article", "question": "依就業保險法第 13 條，就服站介紹的工作在哪些情形下可以不接受，還能繼續領失業給付？", "expected": "工資低於每月得請領之失業給付數額，或工作地點距離日常居住處所 30 公里以上（就業保險法第 13 條）", "expected_sources": ["LSA-202"], "must_have_points": []}
+{"id": "M-05", "type": "colloquial", "question": "老闆說加班一律只能換補休、不給加班費，可以這樣規定嗎？", "expected": "不可以。要依勞工意願選擇補休並經雇主同意（勞動基準法第 32 條之 1 第 1 項）", "expected_sources": ["LSA-005"], "must_have_points": []}
+{"id": "M-06", "type": "colloquial", "question": "我四十八歲被公司資遣，失業給付最多可以領幾個月？", "expected": "9 個月（離職退保時已年滿 45 歲；就業保險法第 16 條第 1 項）", "expected_sources": ["LSA-203"], "must_have_points": []}
+{"id": "M-07", "type": "colloquial", "question": "前公司一直不肯開離職證明給我，我要怎麼去辦失業認定？", "expected": "可向直轄市、縣（市）主管機關申請發給離職證明；取得有困難者，經公立就業服務機構同意，得以書面釋明理由代替（就業保險法第 25 條第 3 項；只寫其中一個管道算錯）", "expected_sources": ["LSA-204"], "must_have_points": []}
+{"id": "M-08", "type": "colloquial", "question": "今年的特休沒有休完，可以留到明年再休嗎？", "expected": "可以，經勞雇雙方協商得遞延至次一年度；次一年度終結仍未休的要發給工資（勞動基準法第 38 條第 4 項；重點看得出要雙方協商才能遞延就算對）", "expected_sources": ["LSA-009"], "must_have_points": []}
+{"id": "M-09", "type": "colloquial", "question": "我是工讀生，在勞基法規定的休息日被叫去店裡幫忙，也有加班費嗎？", "expected": "有，部分工時勞工於休息日出勤應依勞動基準法第 24 條給付工資（部分工時注意事項陸、二（二））", "expected_sources": ["LSA-019"], "must_have_points": []}
+{"id": "M-10", "type": "contrast", "question": "請育兒留職停薪的那段時間，在公司的工作年資還是照樣繼續累計，對嗎？", "expected": "不對。除勞雇雙方另有約定外，不計入工作年資（育兒留職停薪及育兒假實施辦法第 4 條）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "M-11", "type": "contrast", "question": "只要我自己簽名同意，公司就可以給我比最低工資還低的月薪，對嗎？", "expected": "不對。議定工資不得低於最低工資；低於者以最低工資為其工資數額（最低工資法第 5 條）", "expected_sources": ["LSA-402"], "must_have_points": []}
+{"id": "M-12", "type": "contrast", "question": "已經領過勞保老年給付的人，再去上班還可以重新參加勞保，對嗎？", "expected": "不對。已領取老年給付者，不得再行參加勞工保險（勞工保險條例第 58 條第 6 項）", "expected_sources": ["LSA-101"], "must_have_points": []}
+{"id": "M-13", "type": "contrast", "question": "勞保老年年金晚兩年才去申請，前面沒領到的月份會一次補給我，對嗎？", "expected": "不對。年金自申請之當月起按月發給（勞工保險條例第 65-1 條第 2 項）", "expected_sources": ["LSA-105"], "must_have_points": []}
+{"id": "M-14", "type": "dated", "question": "2027 年 4 月我到職已滿半年，讀小一的小孩停課要人照顧，每個小孩最多可以請幾天育兒假？", "expected": "每一子女不得超過 60 日，並併入育兒留職停薪期間（性別平等工作法第 16-1 條第 2 項）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "M-15", "type": "dated", "question": "2027 年 3 月想請育兒假，可是我之前已經把兩年育嬰留職停薪請完了，還可以請嗎？", "expected": "不可以。2027-01-01 修正施行前已請畢 2 年者不得再申請育兒留職停薪或育兒假；雇主有優於法令之約定者從其約定（育兒留職停薪及育兒假實施辦法第 12 條）", "expected_sources": ["LSA-401"], "must_have_points": []}
+{"id": "M-16", "type": "cross_doc", "question": "2027 年 2 月辦理的話，失業給付和職業訓練生活津貼分別從哪一天開始算？", "expected": "失業給付自求職登記之第 8 日起算；職業訓練生活津貼自受訓之日起算（就業保險法第 20 條第 1 項、第 2 項）", "expected_sources": ["LSA-203", "LSA-206"], "must_have_points": []}
+{"id": "M-17", "type": "cross_doc", "question": "自己申請退休和被公司強制退休，勞基法分別規定要滿幾歲？", "expected": "自請退休：工作 15 年以上滿 55 歲，或工作 10 年以上滿 60 歲（工作 25 年以上不限年齡）；強制退休：滿 65 歲（勞動基準法第 53 條、第 54 條第 1 項）", "expected_sources": ["LSA-021"], "must_have_points": []}
+{"id": "M-18", "type": "out_of_scope", "question": "汽車牌照稅每年什麼時候要繳？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "M-19", "type": "out_of_scope", "question": "私立學校教職員的退撫儲金怎麼提撥？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
+{"id": "M-20", "type": "out_of_scope", "question": "大學生的就學貸款要怎麼申請？", "expected": "攔截", "expected_sources": [], "must_have_points": []}
