@@ -2,7 +2,8 @@
 
 台灣勞動與勞保法規查詢實驗：本機小模型（Qwen3.5-2B）搭配 memo（38 份法規主題文件）。使用者提問後，小模型挑出最相關的規定，**程式照抄規定原句，不讓模型自己改寫或下結論**。**問答全部在本機執行，不連雲端模型。輸出不是法律意見。**
 
-- 現行計畫、進度與完成標準：`PLAN.md`
+- **新計畫（標準答案庫，規劃中）：`PLAN_ANSWERS.md`**；題目清單：`docs/S1_QUESTIONS.md`
+- 舊實驗的計畫與紀錄（已停止）：`PLAN.md`
 - 使用說明：`docs/USAGE.md`
 - 移到 Windows：`docs/TRANSFER_WIN.md`
 - 舊的雲端版：`docs/PLAN_M4.md`、`docs/REPORT.md`（分數都含 DeepSeek，不是本機成績）
