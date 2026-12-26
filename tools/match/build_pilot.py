@@ -4,6 +4,7 @@ import os
 import random
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -13,9 +14,10 @@ import torch  # noqa: E402
 from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
 sys.path.insert(0, str(Path(__file__).parent))
-from seeds_pilot import IDS, NEG_ASK, NEG_TRAIN, SEED  # noqa: E402
+from seeds_pilot import CTX, CTX_ASK, IDS, NEG_TRAIN, SEED  # noqa: E402
 
 PER, NEG_N = 60, 250
+WRAPS = ["請問{}", "想問一下{}", "{}，謝謝", "有人知道{}", "我想知道{}", "{}？"]
 SYS = "把使用者的問題換一種說法，意思完全一樣，用台灣人聊天的口語。數字、天數、身分和情況都不能改，不要回答問題。只輸出一句問題。"
 
 
@@ -71,21 +73,46 @@ def main():
         rows.append({"id": i, "q": q, "from": how})
         return True
 
-    for i in IDS:
+    def wrap(i):
+        """每一類都把 45% 的句子加上同一批開頭或結尾，比例一樣，免得模型用「謝謝」這種字猜答案。"""
+        mine = [r for r in rows if r["id"] == i]
+        rnd.shuffle(mine)
+        for k, r in enumerate(mine[:round(len(mine) * 0.45)]):
+            t = WRAPS[k % len(WRAPS)]
+            q = re.sub("[？?，。 ]+$", "", r["q"])
+            if t.startswith(("請問", "想問", "我想知道", "有人知道")) and re.search("請問|想問|想知道|有人知道", q):
+                t = "{}，謝謝"
+            if t.startswith("有人知道"):
+                q = re.sub("嗎$", "", q)
+            r["q"] = t.format(q)
+
+    used = Counter()
+    for i in sorted(IDS, key=lambda i: -len(CTX_ASK[i][0])):
         n = sum(add(i, q, "種子") for q in SEED[i]["S"])
         n += sum(add(i, q, "2B改寫") for j, q in good if j == i)
         combo = [f"{o}{rnd.choice(['，', ' ', '，請問', '，想問'])}{t}" for o in SEED[i]["O"] for t in SEED[i]["T"]]
         rnd.shuffle(combo)
+        ban, asks = CTX_ASK[i]
+        for k in range(12):
+            o = min((c for c in CTX if c not in ban), key=lambda c: (used[c], rnd.random()))
+            used[o] += 1
+            n += add(i, f"{o}{rnd.choice(['，', ' ', '，請問', '，想問'])}{asks[k % 4]}", "組合")
         for q in combo:
             if n >= PER:
                 break
             n += add(i, q, "組合")
+        wrap(i)
     n = sum(add("NONE", q, "種子") for _, q in negs) + sum(add("NONE", q, "2B改寫") for j, q in good if j == "NONE")
-    while n < NEG_N:
-        n += add("NONE", rnd.choice(NEG_ASK).format(rnd.choice(negs)[1]), "組合")
+    # 和十題一樣用「情況＋問句」組合；情況也會提到資遣、薪水，問的事情才決定有沒有收錄
+    more = [f"{o}{rnd.choice(['，', ' ', '，請問', '，想問'])}{q}" for o in CTX for t, q in negs if t not in ("無關", "情況加沒收錄", "工資墊償")]
+    rnd.shuffle(more)
+    for q in more:
+        if n >= NEG_N:
+            break
+        n += add("NONE", q, "組合")
+    wrap("NONE")
     p = ROOT / "data/match/pilot/train.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    from collections import Counter
     print(Counter(r["id"] for r in rows), Counter(r["from"] for r in rows), "2B 改寫留用", len(good), "/", len(src))
 
 
