@@ -1,6 +1,7 @@
 """10 題小試：鎖定考題、去重、訓練、評測。標準見 docs/S3_PILOT.md。
 
 lock：檢查考題格式、記雜湊，刪掉和考題或練習題太像的訓練句（只報數量，不印考題）。
+第 2 輪加 --round 2：檔案放 data/match/pilot2，練習題是第 1 輪的練習題加第 1 輪考過的題目。第 1 輪的檔案不動。
 train：用固定設定訓練 LoRA。  dev：四種做法用練習題定門檻並存檔。  exam：用存好的門檻考一次。
 """
 import argparse
@@ -9,6 +10,7 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from collections import Counter
 from pathlib import Path
@@ -17,8 +19,11 @@ ROOT = Path(__file__).resolve().parents[2]
 os.environ.setdefault("HF_HOME", str(ROOT / "outputs" / "hf_home"))
 os.environ.setdefault("HF_HUB_OFFLINE", "1")
 
-D = ROOT / "data/match/pilot"
-OUT = ROOT / "outputs/models/pilot_match_r16"
+D1 = ROOT / "data/match/pilot"
+ROUND = 2 if "--round" in sys.argv and sys.argv[sys.argv.index("--round") + 1] == "2" else 1
+D = ROOT / "data/match/pilot2" if ROUND == 2 else D1
+OUT = ROOT / ("outputs/models/pilot2_match_r16" if ROUND == 2 else "outputs/models/pilot_match_r16")
+RESULT = ROOT / ("outputs/evidence/s3_pilot2_result.json" if ROUND == 2 else "outputs/evidence/s3_pilot_result.json")
 TH = D / "thresholds.json"
 BASE, REV = "Qwen/Qwen3.5-0.8B", "2fc06364715b967f1860aea9cf38778875588b17"
 IDS = ["A01", "A04", "A06", "A08", "A09", "B04", "B05", "E03", "E04", "E05", "NONE"]
@@ -61,13 +66,19 @@ def sim(a, b):
 
 
 def lock(raw):
-    for name in ("exam", "dev"):
+    assert not (D / "lock.json").exists(), "已經鎖定過"
+    for name in ("exam", "dev") if ROUND == 1 else ("exam",):
         rows = [ln.split("\t") for ln in Path(raw, f"{name}.raw").read_text().splitlines() if "\t" in ln]
         rows = [{"id": a.strip(), "q": b.strip()} for a, b in rows]
         c = Counter(r["id"] for r in rows)
         assert c == {**{i: 5 for i in IDS[:-1]}, "NONE": 30}, (name, c)
         assert len({norm(r["q"]) for r in rows}) == 80, name
         (D / f"{name}.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    if ROUND == 2:
+        old = [json.loads(x) for n in ("dev", "exam") for x in (D1 / f"{n}.jsonl").read_text().splitlines()]
+        # 問「例假上班」卻標成 E05 的題目標法有爭議（E04 的答案才寫例假），不拿來調門檻
+        old = [r for r in old if not (r["id"] == "E05" and "例假" in r["q"])]
+        (D / "dev.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in old))
     exam, dev, train = load("exam.jsonl"), load("dev.jsonl"), load("train.jsonl")
     keep_dev = [r for r in dev if max(sim(r["q"], e["q"]) for e in exam) < 0.6]
     held = [r["q"] for r in exam + keep_dev]
@@ -75,7 +86,7 @@ def lock(raw):
     for n, rows in (("dev.jsonl", keep_dev), ("train.jsonl", keep)):
         (D / n).write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     info = {"locked_at": time.strftime("%F %T"), "exam_sha256": hashlib.sha256((D / "exam.jsonl").read_bytes()).hexdigest(),
-            "exam": 80, "dev": len(keep_dev), "dev_removed": 80 - len(keep_dev), "train": len(keep), "train_removed": len(train) - len(keep)}
+            "exam": 80, "dev": len(keep_dev), "dev_removed": len(dev) - len(keep_dev), "train": len(keep), "train_removed": len(train) - len(keep)}
     (D / "lock.json").write_text(json.dumps(info, ensure_ascii=False, indent=1))
     print(info)
 
@@ -209,7 +220,7 @@ def dev(names):
 
 
 def exam():
-    out = ROOT / "outputs/evidence/s3_pilot_result.json"
+    out = RESULT
     assert not out.exists(), "小考只能跑一次"
     info = json.loads((D / "lock.json").read_text())
     assert hashlib.sha256((D / "exam.jsonl").read_bytes()).hexdigest() == info["exam_sha256"]
@@ -228,5 +239,6 @@ def exam():
 a = argparse.ArgumentParser()
 a.add_argument("cmd")
 a.add_argument("args", nargs="*")
+a.add_argument("--round", default="1", choices=["1", "2"])
 a = a.parse_args()
 {"lock": lambda: lock(a.args[0]), "train": train, "dev": lambda: dev(a.args or list(METHODS)), "exam": exam}[a.cmd]()

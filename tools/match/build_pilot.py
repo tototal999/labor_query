@@ -1,4 +1,7 @@
-"""組出 10 題小試的訓練句：種子句、情況×問句、本機 2B 改寫。輸出 data/match/pilot/train.jsonl。"""
+"""組出 10 題小試的訓練句：種子句、情況×問句、本機 2B 改寫。輸出 data/match/pilot/train.jsonl。
+
+加參數 2 是第 2 輪：多用 seeds_pilot2.py 的句子，輸出 data/match/pilot2/train.jsonl。第 1 輪的檔案不動。
+"""
 import json
 import os
 import random
@@ -16,7 +19,12 @@ from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 sys.path.insert(0, str(Path(__file__).parent))
 from seeds_pilot import CTX, CTX_ASK, IDS, NEG_TRAIN, SEED  # noqa: E402
 
-PER, NEG_N = 60, 250
+R2 = sys.argv[1:] == ["2"]
+PER, NEG_N = (80, 420) if R2 else (60, 250)
+DST = ROOT / "data/match" / ("pilot2" if R2 else "pilot")
+if R2:
+    from seeds_pilot2 import BAN2, NEG2, S2
+    CTX_ASK = {i: (sorted(set(b) | set(BAN2.get(i, []))), t) for i, (b, t) in CTX_ASK.items()}
 WRAPS = ["請問{}", "想問一下{}", "{}，謝謝", "有人知道{}", "我想知道{}", "{}？"]
 SYS = "把使用者的問題換一種說法，意思完全一樣，用台灣人聊天的口語。數字、天數、身分和情況都不能改，不要回答問題。只輸出一句問題。"
 
@@ -63,6 +71,10 @@ def main():
         cache.write_text("".join(json.dumps({"id": i, "q": n}, ensure_ascii=False) + "\n" for (i, q), n in zip(src, new) if ok(q, n)))
     raw = [tuple(json.loads(x).values()) for x in cache.read_text().splitlines()]
     good = [(i, n) for i, n in raw if close(n, [q for j, q in src if j == i])]
+    if R2:  # 第 2 輪沿用第 1 輪留下的 2B 改寫，新句子不再改寫
+        negs += [("第2輪" + t, q) for t, qs in NEG2.items() for q in qs]
+        for i in IDS:
+            SEED[i]["S"] += S2[i]
     rows, seen = [], set()
 
     def add(i, q, how):
@@ -80,6 +92,8 @@ def main():
         for k, r in enumerate(mine[:round(len(mine) * 0.45)]):
             t = WRAPS[k % len(WRAPS)]
             q = re.sub("[？?，。 ]+$", "", r["q"])
+            if R2 and t.startswith(("有人知道", "我想知道")) and q.startswith(("我", "公司", "老闆", "主管")):
+                t = "{}，想問大家"
             if t.startswith(("請問", "想問", "我想知道", "有人知道")) and re.search("請問|想問|想知道|有人知道", q):
                 t = "{}，謝謝"
             if t.startswith("有人知道"):
@@ -104,14 +118,15 @@ def main():
         wrap(i)
     n = sum(add("NONE", q, "種子") for _, q in negs) + sum(add("NONE", q, "2B改寫") for j, q in good if j == "NONE")
     # 和十題一樣用「情況＋問句」組合；情況也會提到資遣、薪水，問的事情才決定有沒有收錄
-    more = [f"{o}{rnd.choice(['，', ' ', '，請問', '，想問'])}{q}" for o in CTX for t, q in negs if t not in ("無關", "情況加沒收錄", "工資墊償")]
+    more = [f"{o}{rnd.choice(['，', ' ', '，請問', '，想問'])}{q}" for o in CTX for t, q in negs if t not in ("無關", "情況加沒收錄", "工資墊償") and not t.startswith("第2輪")]
     rnd.shuffle(more)
     for q in more:
         if n >= NEG_N:
             break
         n += add("NONE", q, "組合")
     wrap("NONE")
-    p = ROOT / "data/match/pilot/train.jsonl"
+    DST.mkdir(exist_ok=True)
+    p = DST / "train.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
     print(Counter(r["id"] for r in rows), Counter(r["from"] for r in rows), "2B 改寫留用", len(good), "/", len(src))
 
