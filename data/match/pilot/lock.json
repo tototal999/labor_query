@@ -1,0 +1,9 @@
+{
+ "locked_at": "2026-12-26 18:46:02",
+ "exam_sha256": "00fdc3392c01cd484f7eecdef4c112232b35aa6f6c2cd20beba6c7544c8f266e",
+ "exam": 80,
+ "dev": 80,
+ "dev_removed": 0,
+ "train": 850,
+ "train_removed": 0
+}
