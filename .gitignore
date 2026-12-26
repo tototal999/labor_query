@@ -32,3 +32,4 @@ outputs/runs/*.log
 outputs/runs/manual_spotcheck_50.md
 outputs/runs/roundtrip_check.jsonl
 outputs/runs/smoke/
+outputs/ui_draft/

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勞保小助手</title>
+<meta name="claude:search" content="勞保和勞動權益的問答頁草稿。可以打一句話提問、看固定五個部分的答案和官方來源、瀏覽 50 題清單，也能試算勞保費和退休金。白底卡片、藍色按鈕的表單式介面。">
+<!--DRAFT-->
+<style>
+/* 顏色、字級、間距、圓角照 Ant Design v6 淺色主題。主色改用同色系較深的 blue-7，白字和小字的對比才超過 4.5:1 */
+:root{color-scheme:light;
+--primary:#0958d9;--primary-active:#003eb3;--primary-bg:#e6f4ff;--primary-border:#91caff;
+--error:#ff4d4f;--error-text:#cf1322;--error-bg:#fff2f0;--error-border:#ffccc7;--warning:#faad14;--warning-bg:#fffbe6;--warning-border:#ffe58f;
+--surface:#fff;--container:#fafafa;--layout:#f5f5f5;--text:rgba(0,0,0,.88);--text2:rgba(0,0,0,.65);--outline:#d9d9d9;--control:#8c8c8c;--outline2:#f0f0f0;
+--ease:cubic-bezier(.645,.045,.355,1);--h:32px}
+@media(pointer:coarse),(max-width:767px){:root{--h:44px}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--layout);color:var(--text);font:16px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
+header{background:var(--surface);border-bottom:1px solid var(--outline2)}
+.in{max-width:832px;margin:0 auto;padding:0 16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
+.brand{font-size:20px;line-height:28px;font-weight:600;padding:12px 0;margin:0}
+nav{display:flex;gap:24px}
+nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 0;height:auto;color:var(--text2);font-size:16px;line-height:24px}
+nav button:hover{color:var(--primary);background:none}
+nav button[aria-current=page]{color:var(--primary);border-color:var(--primary)}
+main.in{padding-top:24px;padding-bottom:32px}
+h1{font-size:24px;line-height:32px;font-weight:600;margin:0 0 8px}
+h1:focus{outline:none}
+h2{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px}
+p{margin:0 0 8px}
+ul{margin:0;padding-left:24px}li{margin:0 0 8px}
+a{color:var(--primary)}a:hover{color:var(--primary-active)}
+.sub{color:var(--text2);font-size:14px;line-height:22px}
+.card{background:var(--surface);border:1px solid var(--outline2);border-radius:8px;padding:24px;margin:0 0 16px}
+button{font:inherit;font-size:14px;line-height:22px;min-height:var(--h);padding:4px 16px;border:1px solid var(--outline);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;transition:color .1s var(--ease),background .1s var(--ease),border-color .1s var(--ease)}
+button:hover{color:var(--primary);border-color:var(--primary)}
+.main{background:var(--primary);border-color:var(--primary);color:#fff}
+.main:hover,.main:active{background:var(--primary-active);border-color:var(--primary-active);color:#fff}
+.link{border:0;background:none;padding:0;min-height:0;color:var(--primary);font-size:inherit;line-height:inherit;text-align:left;text-decoration:underline}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+input:not([type=checkbox]),select{font:inherit;width:100%;height:var(--h);padding:4px 12px;border:1px solid var(--control);border-radius:6px;background:var(--surface);color:var(--text)}
+input:focus,select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 2px rgba(5,145,255,.2)}
+input[type=checkbox]{width:16px;height:16px;margin:4px 8px 0 0;flex:none;accent-color:var(--primary)}
+input[aria-invalid=true]{border-color:var(--error-text)}
+label{display:block;font-size:14px;line-height:22px}
+label small,.err{display:block;font-size:12px;line-height:20px;color:var(--text2)}
+.err{color:var(--error-text)}
+.ask{display:flex;gap:8px}.ask button{flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips button{text-align:left}
+.alert{display:flex;gap:8px;border:1px solid;border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:14px;line-height:22px}
+.alert::before{content:"i";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--primary);color:#fff;font:600 12px/16px sans-serif;text-align:center}
+.info{background:var(--primary-bg);border-color:var(--primary-border)}
+.warn{background:var(--warning-bg);border-color:var(--warning-border)}.warn::before{content:"!";background:var(--warning);color:#000}
+.bad{background:var(--error-bg);border-color:var(--error-border)}.bad::before{content:"!";background:var(--error-text)}
+.sum{font-size:20px;line-height:32px;font-weight:600;margin:0}
+.tag{display:inline-block;background:var(--container);border:1px solid var(--outline);border-radius:4px;padding:0 7px;font-size:12px;line-height:20px;margin-right:8px}
+.tag.blue{background:var(--primary-bg);border-color:var(--primary-border);color:var(--primary)}
+.new{background:var(--container);border-radius:8px;padding:16px;margin-top:24px}.new h2{margin-top:0}.new li:last-child{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.list{list-style:none;padding:0}.list li{margin:0;border-top:1px solid var(--outline2)}
+.list button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:12px 0;font-size:16px;line-height:24px}
+.list span{color:var(--text2);font-size:14px;margin-right:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,224px),1fr));gap:16px}
+.check{display:flex;margin-top:8px;padding:4px 0}
+.amt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-top:1px solid var(--outline2);padding-top:12px;margin-top:12px}
+.amt b{font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums}
+.seg{margin-bottom:16px}.seg [aria-pressed=true]{color:var(--primary);border-color:var(--primary);background:var(--primary-bg)}
+footer.in{color:var(--text2);font-size:14px;line-height:22px;padding-bottom:32px}
+@media(max-width:599px){.card{padding:16px}main.in{padding-top:16px}h1{font-size:20px;line-height:28px}.sum{font-size:16px;line-height:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in top">
+  <p class="brand">勞保小助手</p>
+  <nav aria-label="主選單"><button data-go="ask">問問題</button><button data-go="list">全部題目</button><button data-go="calc">試算</button></nav>
+</div></header>
+<main class="in">
+  <div class="alert info" id="stage"><div>這是畫面草稿。答案是初稿，還沒定稿；小模型也還沒訓練好，不會自己找題目。</div></div>
+
+  <section id="ask">
+    <div class="card">
+      <h1 tabindex="-1">想問什麼？</h1>
+      <p class="sub">用平常講話的方式打就好。也可以點下面的例子。</p>
+      <form id="askForm" class="ask"><input id="q" aria-label="你的問題" autocomplete="off" maxlength="200"><button class="main">送出</button></form>
+      <div class="err" id="qErr" role="alert"></div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="card" id="pick" hidden>
+      <h2 style="margin-top:0">草稿步驟：請你代替小模型選題</h2>
+      <p>你問的是：<strong id="asked"></strong></p>
+      <p class="sub">完成後，這一步由你電腦裡的小模型自動做，不會出現在畫面上。</p>
+      <label>要看哪一題的答案<select id="pickSel"></select></label>
+      <p style="margin-top:16px"><button id="pickGo">看這個結果</button></p>
+    </div>
+  </section>
+
+  <section id="answer" hidden></section>
+
+  <section id="none" hidden>
+    <div class="card">
+      <h1 tabindex="-1">這個問題沒有收錄</h1>
+      <p id="noneQ" class="sub"></p>
+      <p>這裡只有 50 題事先寫好、附官方來源的答案。沒有收錄的問題不會硬答，請直接問主管機關：</p>
+      <ul>
+        <li>薪水、加班、休假、資遣、公司違法：打 <strong>1955</strong>，或問工作所在地的縣市勞工局（處）。<a href="https://www.mol.gov.tw/" target="_blank" rel="noopener">勞動部網站</a></li>
+        <li>勞保、就保、職災保險、勞退：打勞保局 <strong>02-2396-1266</strong>。<a href="https://www.bli.gov.tw/" target="_blank" rel="noopener">勞保局網站</a></li>
+        <li>找工作、失業認定：打 <strong>0800-777-888</strong>，或去就業中心。</li>
+      </ul>
+      <div class="row" style="margin-top:16px"><button class="main" data-go="ask">換個說法再問</button><button data-go="list">看全部題目</button></div>
+    </div>
+  </section>
+
+  <section id="list" hidden><div class="card">
+    <h1 tabindex="-1">全部 50 題</h1>
+    <label>用關鍵字篩選<input id="filter" type="search" autocomplete="off"></label>
+    <div id="listOut"></div>
+  </div></section>
+
+  <section id="calc" hidden>
+    <h1 tabindex="-1">試算</h1>
+    <p class="sub" style="margin-bottom:16px">結果僅供參考。在你的電腦上計算，不會儲存你填的內容。</p>
+    <div class="row seg"><button data-calc="premium" aria-pressed="true">勞保費</button><button data-calc="retire" aria-pressed="false">退休金</button></div>
+    <div class="alert info" id="calcDraft" hidden><div>草稿先填好一組例子，按試算會看到這組例子的真實結果。改了數字，草稿不會重算，裝在電腦上的版本才會。</div></div>
+    <form id="fPremium" class="card" novalidate>
+      <div class="grid">
+        <label>每月薪資（元）<input id="p_salary" name="salary" inputmode="numeric"></label>
+        <label>計算基準日<input id="p_as_of" name="as_of" type="date" min="2026-01-01" max="2027-12-31"><small>留空就用今天</small></label>
+      </div>
+      <label class="check"><input id="p_ei" type="checkbox" name="employment_insurance" checked>有參加就業保險（一般受僱勞工都有）</label>
+      <p style="margin:16px 0 0"><button class="main">試算勞保費</button></p>
+    </form>
+    <form id="fRetire" novalidate hidden>
+      <div class="card"><h2 style="margin-top:0">基本資料</h2><div class="grid" data-f="born_roc:出生年（民國）|age:退休或請領年齡（歲）|age_months:再加幾個月|as_of:計算基準日:留空就用今天:date"></div></div>
+      <div class="card"><h2 style="margin-top:0">勞保老年給付</h2><p class="sub">勞保局給</p><div class="grid" data-f="avg60:最高 60 個月平均投保薪資（元）:最高 45,800 元|ins_years:60 歲前勞保年資（年）|ins_months:60 歲前勞保年資（月）|ins_after_years:60 歲後勞保年資（年）|ins_after_months:60 歲後勞保年資（月）|avg36:退保前 3 年平均投保薪資（元）:只有一次請領才用到"></div>
+        <label class="check"><input id="r_b09" type="checkbox" name="before_2009">2009-01-01 前有勞保年資（可以選一次請領）</label>
+        <label class="check"><input id="r_f" type="checkbox" name="female">女性（一次請領的年齡條件不同）</label>
+        <label class="check"><input id="r_25" type="checkbox" name="same_unit_25">在同一投保單位加保滿 25 年</label></div>
+      <div class="card"><h2 style="margin-top:0">勞基法舊制退休金</h2><p class="sub">公司給。2005-07-01 以後才到這家公司的人沒有舊制年資，這一段留空。</p><div class="grid" data-f="hire_date:到職日::date|switch_date:改選勞退新制的日期:一直是舊制就留空:date|retire_date:預計退休日::date|avg_wage:退休時的月平均工資（元）"></div></div>
+      <div class="card"><h2 style="margin-top:0">勞退新制個人專戶</h2><p class="sub">從你自己的專戶發</p><div class="grid" data-f="balance:專戶現有金額（元）|paid_years:已提繳年資（年）|new_years:還要提繳幾年|salary:每月薪資（元）|self_rate:自願提繳（0 到 6%）|return_rate:預估年收益率（%）:自己假設，不是保證|growth_rate:預估薪資年成長率（%）"></div>
+        <p style="margin:16px 0 0"><button class="main">試算退休金</button></p></div>
+    </form>
+    <div id="calcOut" aria-live="polite"></div>
+  </section>
+</main>
+<footer class="in">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。</footer>
+
+<script>
+{
+const $ = i => document.getElementById(i), D = window.DRAFT;
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const VIEWS = ["ask", "answer", "none", "list", "calc"];
+// 草稿的示範問句：結果是人工指定的，不是模型選的
+const DEMO = [["老闆叫我明天不用來了，可以拿多少錢？", "A01"], ["自己辭職可以領失業補助嗎", "A08"], ["我開刀住院十天，勞保有給付嗎", "B04"], ["禮拜六被叫去上班怎麼算錢", "E04"], ["明年產假變幾天", "C01"], ["機車強制險怎麼理賠", "none"]];
+let ANS = [], asked = "";
+
+const local = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+const today = () => (/[?&]today=(\d{4}-\d\d-\d\d)/.exec(location.search) || [])[1] || local(new Date());
+// 超過半年沒核對，或已經跨到新年度，就提醒可能過期
+function stale(date, now){
+  const d = new Date(date + "T00:00"), m = d.getMonth() + 6, due = new Date(d.getFullYear(), m, Math.min(d.getDate(), new Date(d.getFullYear(), m + 1, 0).getDate()));
+  if (now.slice(0, 4) > date.slice(0, 4)) return "已經跨到新的年度，金額和規定可能改了";
+  return now > local(due) ? "已經超過半年沒有重新核對" : "";
+}
+const ul = a => "<ul>" + a.map(t => "<li>" + refs(t) + "</li>").join("") + "</ul>";
+const refs = t => esc(t).replace(/[A-E](?:0[1-9]|1[0-2])(?![0-9])/g, i => { const a = ANS.find(x => x.id === i); return a ? `<button class="link" data-go="${i.toLowerCase()}" title="${esc(a.question)}">${i}</button>` : i; });
+
+function answer(id){
+  const a = ANS.find(x => x.id === id), old = stale(a.data_date, today()), laws = {};
+  for (const l of a.laws) (laws[l.law] ??= []).push(`<a href="${esc(l.url)}" target="_blank" rel="noopener">第 ${esc(l.article)} 條</a>`);
+  $("answer").innerHTML = `${asked ? `<p class="sub">你問的是：${esc(asked)}</p>` : ""}
+  <article class="card"><p><span class="tag blue">${esc(a.id)}</span><span class="tag">${esc(a.category)}</span></p>
+  <h1 tabindex="-1">${esc(a.question)}</h1>
+  ${old ? `<div class="alert warn"><div>這題的資料日期是 ${esc(a.data_date)}，${old}。使用前請先看官方來源。</div></div>` : ""}
+  <p class="sum">${refs(a.summary)}</p>
+  <h2>條件和例外</h2>${ul(a.conditions)}
+  ${a.changes_2027.length ? `<div class="new"><h2>2027 年新舊制差別</h2>${ul(a.changes_2027)}</div>` : ""}
+  <h2>準備什麼、去哪辦</h2>${ul(a.how)}
+  <h2>官方來源</h2><ul>${Object.entries(laws).map(([k, v]) => `<li>${esc(k)}：${v.join("、")}</li>`).join("")}${a.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>
+  <h2>資料日期</h2><p>${esc(a.data_date)}。僅供參考，以勞保局核定為準。</p></article>
+  <div class="row"><button data-go="ask">問別的問題</button><button data-go="list">不是我要問的，看全部題目</button></div>`;
+}
+function list(){
+  const w = $("filter").value.trim(), hit = ANS.filter(a => !w || (a.id + a.question + a.category).toLowerCase().includes(w.toLowerCase()));
+  $("listOut").innerHTML = [...new Set(hit.map(a => a.category))].map(c => `<h2>${esc(c)}</h2><ul class="list">${hit.filter(a => a.category === c).map(a => `<li><button data-go="${a.id.toLowerCase()}"><span>${a.id}</span>${esc(a.question)}</button></li>`).join("")}</ul>`).join("") || `<p style="margin-top:16px">沒有題目符合「${esc(w)}」。</p>`;
+}
+function show(r, focus){
+  const id = r.toUpperCase(), isAns = ANS.some(a => a.id === id), v = isAns ? "answer" : VIEWS.includes(r) && r !== "answer" ? r : "ask";
+  if (isAns) answer(id);
+  if (v === "none") $("noneQ").textContent = asked ? "你問的是：" + asked : "";
+  for (const x of VIEWS) $(x).hidden = x !== v;
+  document.querySelectorAll("nav button").forEach(b => b.dataset.go === (isAns || v === "none" ? "ask" : v) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  if (focus){ scrollTo(0, 0); $(v).querySelector("h1").focus({preventScroll: true}); }
+}
+function go(r){
+  if (location.hash === "#" + r) show(r, true); else location.hash = r;
+}
+addEventListener("hashchange", () => show(location.hash.slice(1), true));
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go],[data-demo],[data-calc]"); if (!b) return;
+  if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; asked = q; $("q").value = q; $("pick").hidden = true; go(r.toLowerCase()); }
+  else if (b.dataset.calc) calcTab(b.dataset.calc);
+  else { if (b.dataset.go === "list" || b.closest("#list")) asked = ""; go(b.dataset.go); }
+});
+$("askForm").onsubmit = e => {
+  e.preventDefault(); const q = $("q").value.trim();
+  $("qErr").textContent = q ? "" : "請先打問題"; $("q").setAttribute("aria-invalid", !q);
+  if (!q){ $("pick").hidden = true; $("q").focus(); return; }
+  asked = q; $("asked").textContent = q; $("pick").hidden = false; $("pickSel").focus(); $("pick").scrollIntoView({block: "nearest"});
+};
+$("pickGo").onclick = () => go($("pickSel").value);
+$("filter").oninput = list;
+
+// 試算
+function calcTab(k){
+  document.querySelectorAll("[data-calc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.calc === k));
+  $("fPremium").hidden = k !== "premium"; $("fRetire").hidden = k !== "retire"; $("calcOut").innerHTML = "";
+}
+document.querySelectorAll("[data-f]").forEach(g => g.innerHTML = g.dataset.f.split("|").map(f => {
+  const [n, label, hint, type] = f.split(":");
+  return `<label>${label}<input id="r_${n}" name="${n}" ${type ? 'type="date"' : 'inputmode="decimal"'}>${hint ? `<small>${hint}</small>` : ""}</label>`;
+}).join(""));
+const read = (f, kind) => { const d = {kind}; for (const i of f.elements) if (i.name) d[i.name] = i.type === "checkbox" ? i.checked : i.value.trim(); return d; };
+async function calc(f, kind){
+  const d = read(f, kind); let r;
+  if (D){ const s = D.calc[kind]; r = JSON.stringify(d) === f.dataset.sample ? s.result : {draft: 1}; }
+  else try { r = await (await fetch("/api/calc", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(d)})).json(); } catch { r = {error: "連不到試算程式，請確認勞保小助手還開著"}; }
+  $("calcOut").innerHTML = r.draft ? `<div class="alert warn"><div>你改了數字。草稿不會重算，裝在電腦上的版本才會。</div></div>` : r.error ? `<div class="alert bad"><div>${esc(r.error)}</div></div>` :
+    `<p class="sub">計算基準日 ${esc(r.as_of)}${r.blocks.length > 1 ? "。這幾筆由不同單位給，請分開看" : ""}</p>` + r.blocks.map(b => `<div class="card"><h2 style="margin-top:0">${esc(b.title)}</h2><p class="sub">${esc(b.payer)}</p>` +
+      b.amounts.map(a => `<div class="amt"><span>${esc(a.label)}</span><b>${a.amount.toLocaleString("en-US")} ${esc(a.unit)}</b></div><p class="sub">${esc(a.detail)}</p>`).join("") +
+      b.reasons.map(t => `<div class="alert warn" style="margin-top:12px"><div>${esc(t)}</div></div>`).join("") + b.notes.map(t => `<p class="sub">${esc(t)}</p>`).join("") +
+      `<p class="sub">${b.basis ? `依據：${esc(b.basis)}。資料日期：${esc(b.data_date)}。` : ""}僅供參考，${esc(b.authority)}。</p></div>`).join("");
+  $("calcOut").scrollIntoView({block: "start"});
+}
+$("fPremium").onsubmit = e => { e.preventDefault(); calc(e.target, "premium"); };
+$("fRetire").onsubmit = e => { e.preventDefault(); calc(e.target, "retire"); };
+
+(async () => {
+  if (D){
+    ANS = D.answers; $("calcDraft").hidden = false;
+    for (const [k, f] of [["premium", $("fPremium")], ["retire", $("fRetire")]]){
+      for (const i of f.elements) if (i.name && i.name in D.calc[k].input) i.type === "checkbox" ? i.checked = D.calc[k].input[i.name] : i.value = D.calc[k].input[i.name];
+      f.dataset.sample = JSON.stringify(read(f, k));
+    }
+  } else try { ANS = await (await fetch("/api/answers")).json(); } catch { $("stage").className = "alert bad"; $("stage").textContent = "讀不到答案，請確認勞保小助手還開著"; }
+  $("chips").innerHTML = DEMO.map((d, i) => `<button type="button" data-demo="${i}">${esc(d[0])}</button>`).join("");
+  $("pickSel").innerHTML = `<option value="none">沒有收錄</option>` + [...new Set(ANS.map(a => a.category))].map(c => `<optgroup label="${esc(c)}">${ANS.filter(a => a.category === c).map(a => `<option value="${a.id.toLowerCase()}">${a.id} ${esc(a.question)}</option>`).join("")}</optgroup>`).join("");
+  list(); show(location.hash.slice(1) || "ask");
+})();
+}
+</script>
+</body>
+</html>
