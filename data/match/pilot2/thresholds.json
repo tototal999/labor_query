@@ -1,0 +1,42 @@
+{
+ "trained": {
+  "th": 0.0,
+  "dev": {
+   "right": 150,
+   "hard": 2,
+   "none_answered": 0,
+   "missed": 1,
+   "n": 153
+  }
+ },
+ "untrained": {
+  "th": 0.3422,
+  "dev": {
+   "right": 77,
+   "hard": 2,
+   "none_answered": 0,
+   "missed": 74,
+   "n": 153
+  }
+ },
+ "words": {
+  "th": 0.8,
+  "dev": {
+   "right": 69,
+   "hard": 1,
+   "none_answered": 0,
+   "missed": 83,
+   "n": 153
+  }
+ },
+ "bge": {
+  "th": 0.7592,
+  "dev": {
+   "right": 82,
+   "hard": 3,
+   "none_answered": 0,
+   "missed": 68,
+   "n": 153
+  }
+ }
+}
