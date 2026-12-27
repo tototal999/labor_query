@@ -1,8 +1,8 @@
-# 在沒裝過本專案的電腦上，照 README 下載 ZIP、解壓、執行，再實際操作並截圖
+# 在沒裝過本專案的電腦上，解壓給使用者的 ZIP、執行，再實際操作並截圖
 name: install-test
 on:
   push:
-    paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "requirements-app.txt"]
+    paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "speed.bat", "tools/pack_app.py", "requirements-app.txt"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,24 +15,25 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - name: 下載 ZIP 並解壓縮（和 GitHub 的 Download ZIP 相同），資料夾名稱故意有空格和中文
+      - uses: actions/checkout@v5
+      - name: 打包成給使用者的 ZIP，解壓到有空格和中文的資料夾
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: "1"
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/zipball/$GITHUB_SHA" > app.zip
-          mkdir "下載 test" && cd "下載 test"
-          if [ "$RUNNER_OS" = Windows ]; then powershell -Command "Expand-Archive ../app.zip ."; else ditto -x -k ../app.zip .; fi
-          mv */ app && ls app
+          python3 tools/pack_app.py || python tools/pack_app.py
+          mkdir "$RUNNER_TEMP/下載 test" && cp dist/labor_helper.zip "$RUNNER_TEMP/" && cd "$RUNNER_TEMP/下載 test"
+          if [ "$RUNNER_OS" = Windows ]; then powershell -Command '$env:PSModulePath=""; Expand-Archive ../labor_helper.zip .'; else ditto -x -k ../labor_helper.zip .; fi
+          ls labor_helper
       - name: 啟動（Windows）
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          Start-Process cmd -ArgumentList '/c', 'start.bat --no-browser > ..\..\install.log 2>&1' -WorkingDirectory "下載 test\app"
+          Start-Process cmd -ArgumentList '/c', "start.bat --no-browser > `"$env:GITHUB_WORKSPACE\install.log`" 2>&1" -WorkingDirectory "$env:RUNNER_TEMP\下載 test\labor_helper"
       - name: 啟動（Mac）
         if: runner.os == 'macOS'
         run: |
-          cd "下載 test/app"; nohup bash start.command --no-browser > ../../install.log 2>&1 &
+          cd "$RUNNER_TEMP/下載 test/labor_helper"; nohup bash start.command --no-browser > "$GITHUB_WORKSPACE/install.log" 2>&1 &
       - name: 等它開好
         shell: bash
         run: |
@@ -43,12 +44,19 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: |
-          cd "下載 test/app"
-          P=.app/venv/bin/python; [ -x "$P" ] || P=.app/venv/Scripts/python.exe
-          (sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || systeminfo) 2>/dev/null | head -40 > ../../machine.log
-          "$P" tools/check_app.py 8782 --speed-report 2>&1 | tee ../../check.log
-          node tools/ui/screens.mjs http://127.0.0.1:8782 ../../shots 2>&1 | tee ../../screens.log
-          grep -q 全部通過 ../../check.log && grep -q 全部通過 ../../screens.log
+          A="$RUNNER_TEMP/下載 test/labor_helper/.app/venv"
+          P="$A/bin/python"; [ -x "$P" ] || P="$A/Scripts/python.exe"
+          (sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || systeminfo) 2>/dev/null | head -40 > machine.log
+          "$P" tools/check_app.py 8782 --speed-report 2>&1 | tee check.log
+          node tools/ui/screens.mjs http://127.0.0.1:8782 shots 2>&1 | tee screens.log
+          grep -q 全部通過 check.log && grep -q 全部通過 screens.log
+      - name: 測速檔（Windows）
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Get-Process python* | Stop-Process -Force
+          cd "$env:RUNNER_TEMP\下載 test\labor_helper"; cmd /c speed.bat
+          Copy-Item speed_result.txt "$env:GITHUB_WORKSPACE\speed.log"
       - uses: actions/upload-artifact@v6
         if: always()
         with:

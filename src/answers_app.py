@@ -72,11 +72,53 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+def speed() -> None:
+    """量查詢要幾秒，結果存成 speed_result.txt。只量時間，不會上傳任何資料。"""
+    import os
+    import platform
+    import time
+
+    import psutil
+    print("測速中，大約 1 到 5 分鐘…", flush=True)
+    t = time.perf_counter()
+    m = Matcher()
+    load, secs = time.perf_counter() - t, []
+    for q in ["老闆叫我明天不用來了，錢怎麼算", "我老公可以請陪產假幾天", "騎車上班被撞算公傷嗎", "房東不退押金怎麼辦",
+              "公司已經兩個月沒發薪水，我不想做了，可以馬上走而且要資遣費嗎"] * 20:
+        t = time.perf_counter()
+        m.match(q)
+        secs.append(time.perf_counter() - t)
+    o, cpu = sorted(secs), platform.processor()
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+            cpu = winreg.QueryValueEx(k, "ProcessorNameString")[0].strip()
+    except ImportError:
+        pass
+    bat, mem = psutil.sensors_battery(), psutil.Process().memory_info()
+    text = "\n".join([
+        "勞保小助手 測速結果（訓練好的 0.8B，只用 CPU，沒有用顯示卡）", "",
+        f"第一次查詢 {secs[0]:.2f} 秒；一般 {o[50]:.2f} 秒；95% 在 {o[94]:.2f} 秒內；最慢 {o[-1]:.2f} 秒（共 100 次）",
+        f"2 秒標準：{'通過' if o[-1] <= 2 else '沒通過'}", "",
+        f"開啟程式（載入模型）{load:.0f} 秒，最高記憶體 {getattr(mem, 'peak_wset', mem.rss) / 1e9:.1f} GB",
+        f"電腦：{cpu}，{psutil.cpu_count(logical=False)} 核心，記憶體 {psutil.virtual_memory().total / 2**30:.0f} GB",
+        f"系統：{platform.platform()}，插著電源：{'不明' if bat is None else '是' if bat.power_plugged else '否'}，{time.strftime('%Y-%m-%d %H:%M')}", ""])
+    out = ROOT / "speed_result.txt"
+    out.write_text(text, encoding="utf-8-sig")
+    print("\n" + text, flush=True)
+    if hasattr(os, "startfile") and not os.environ.get("CI"):
+        os.startfile(out)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=8782)
+    p.add_argument("--speed", action="store_true", help="只測速，不開網頁")
     p.add_argument("--no-browser", action="store_true", help="不要自動開瀏覽器")
     a = p.parse_args()
+    if a.speed:
+        speed()
+        raise SystemExit
     server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
     print("載入模型中，大約需要 10 秒…", flush=True)
     matcher = Matcher()

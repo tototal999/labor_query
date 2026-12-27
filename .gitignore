@@ -39,3 +39,5 @@ outputs/ui_draft/
 
 # 安裝時建立的環境
 .app/
+
+speed_result.txt
