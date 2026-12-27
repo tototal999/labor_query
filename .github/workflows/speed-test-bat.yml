@@ -1,0 +1,17 @@
+# 確認 tools/win/speed_test.bat 在乾淨的 Windows 上點了就能跑完
+name: speed-test-bat
+on:
+  push:
+    paths: [".github/workflows/speed-test-bat.yml", "tools/win/speed_test.bat"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: tools\win\speed_test.bat
+        shell: cmd
+      - run: Get-Content -Encoding utf8 "$env:USERPROFILE\labor_speed_test\result.txt"
