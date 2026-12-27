@@ -4,7 +4,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-FILES = ["start.bat", "speed.bat", "start.command", "requirements-app.txt", "docs/使用說明.txt", "src/answers_app.py", "src/matcher.py", "src/retire_calc.py",
+FILES = ["LICENSE", "THIRD_PARTY_NOTICES.md", "licenses/taiwan-payroll-LICENSE.txt", "start.bat", "speed.bat", "start.command", "requirements-app.txt", "docs/使用說明.txt", "src/answers_app.py", "src/matcher.py", "src/retire_calc.py",
          "src/answers_web/index.html", "data/answers/answers.json", "db/labor_law.db",
          "models/match50/adapter_config.json", "models/match50/adapter_model.safetensors", "models/match50/match.json", "models/match50/README.md"]
 BAD = re.compile(rb"[\w.+-]+@(?:gmail|yahoo|hotmail|outlook|icloud)\.[a-z]+|/Users/\w+|[A-Z]:\\Users\\\w+|hf_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|AIza[\w-]{30,}|BEGIN [A-Z ]*PRIVATE KEY", re.I)

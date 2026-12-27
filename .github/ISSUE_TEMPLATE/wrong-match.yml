@@ -1,0 +1,23 @@
+name: 問題配錯題
+description: 給了不相關的答案，或明明有收錄卻說沒有
+title: "[配對] "
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: 你打的原句
+      description: 請先拿掉姓名、公司名稱和其他個人資料，錯字請保留。
+    validations:
+      required: true
+  - type: input
+    id: got
+    attributes:
+      label: 它給了哪一題
+      placeholder: 題號，或「沒有收錄」
+    validations:
+      required: true
+  - type: input
+    id: want
+    attributes:
+      label: 應該是哪一題
+      placeholder: 題號，或「應該要說沒有收錄」

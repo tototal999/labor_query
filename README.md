@@ -1,16 +1,33 @@
 # 勞保小助手
 
-打一句平常講的話，找出最接近的標準答案。共 50 題勞保和勞動權益的常見問題，**答案事先寫好，每題附官方來源和資料日期**；沒收錄的問題會直接說沒有，並告訴你該問哪個機關。另外可以試算勞保費和退休金。每一頁右下角的三花貓也可以直接問。
+**English summary.** A local, offline question-matching helper for Taiwan labor insurance and labor rights. A fine-tuned 0.8B model (LoRA on Qwen3.5-0.8B) maps a colloquial Chinese question to one of 50 pre-written, source-cited answers, or says the topic is not covered. The model never writes answers. Runs on Windows and Apple Silicon Macs, CPU only. For reference only, not legal advice.
 
-- 自己訓練的 0.8B 小模型只負責聽懂問題、選出題號，不寫答案。
-- 全部在你自己的電腦上執行。問題和試算填的內容不會傳出去，也不會存檔。
-- **僅供參考，以勞保局核定和主管機關的說明為準，不是法律意見。**
+打一句平常講的話，找出最接近的標準答案。共 50 題台灣勞保和勞動權益的常見問題，**答案事先寫好，每題附官方來源和資料日期**。
+
+![電腦畫面](docs/images/answer.png)
+
+## 解決什麼問題
+
+勞保和勞動法規很難查：條文用詞和平常講話不同，網路文章常常過期，而一般 AI 聊天會把金額和條件講錯。這個專案把兩件事分開：
+
+- **答案事先定好**：每題查過官方來源、標資料日期，2027 年新舊制都寫清楚。
+- **小模型只負責聽懂問題**：自己訓練的 0.8B 只選題號，不寫答案。沒收錄的問題會直接說沒有，並告訴你該問哪個機關。
+
+另外可以試算勞保費和退休金。全部在你自己的電腦上執行，問題和試算填的內容不會傳出去，也不會存檔。
+
+> **僅供參考，以勞保局核定和主管機關的說明為準，不是法律意見。**
+
+## 目前狀態
+
+試用版。50 題答案、小模型、網頁和安裝檔都完成，正在找人試用。版本變更見 [CHANGELOG.md](CHANGELOG.md)，計畫和證據見 [PLAN_ANSWERS.md](PLAN_ANSWERS.md)。
+
+答案的資料日期是 2026-12-26。跨到新年度，或超過半年沒有重新核對，畫面會自動提醒可能過期。
 
 ## 安裝和使用
 
 需要 Windows 10／11（64 位元），或 M 系列晶片的 Mac；記憶體建議 16 GB（8 GB 可以用，但查詢偶爾要等幾秒），硬碟空出 6 GB，不用顯示卡。
 
-1. 在這個頁面按 **Code → Download ZIP**，下載後解壓縮。
+1. 到 [Releases](https://github.com/tototal999/labor_query/releases) 下載最新版的 `labor_helper.zip`，解壓縮到 C 槽或 D 槽，不要放在 OneDrive 同步的資料夾。
 2. 開啟：
    - **Windows**：點兩下 `start.bat`。如果出現「Windows 已保護您的電腦」，按「其他資訊 → 仍要執行」。
    - **Mac**：打開「終端機」，輸入 `bash `（後面有一個空格），把 `start.command` 拖進視窗，按 Enter。
@@ -20,78 +37,43 @@
 
 不想用了，把整個資料夾刪掉就好，下載的東西都在裡面。
 
-## 準不準
+## 準不準、快不快
 
-正式考試 100 題對 96 題，配錯 1 題，其他 3 題是有收錄卻說沒有（`outputs/evidence/s3_full_result.md`）。錯字比較容易認不出來，換個說法再問，或直接從「全部題目」找。
+| 項目 | 結果 |
+|---|---|
+| 正式考試 100 題（訓練前鎖定，只考一次） | 對 96 題，配錯 1 題，3 題有收錄卻說沒有 |
+| 同一份考題的比較基準 | 同義詞清單 53 題、現成語意模型 45 題、沒訓練的 0.8B 26 題 |
+| Windows 11 筆電（Ryzen 5 7535HS，只用 CPU） | 查 100 次，一般 0.41 秒，最慢 0.52 秒 |
+| Mac mini M4 | 最慢 0.17 秒 |
 
-## 檔案
+細節見 [考試結果](outputs/evidence/s3_full_result.md) 和 [測速紀錄](outputs/evidence/s3_speed.md)。考題由另一個 AI 出題，不是真實使用者的問題，實際使用的準確率可能不同。
+
+## 已知限制
+
+- 只有 50 題。沒收錄的問題不會回答。
+- 錯字比較容易認不出來。換個說法再問，或直接從「全部題目」找。
+- 一次只看一句，不記得上一句。
+- 記憶體只有 8 GB 的電腦，查詢偶爾要等幾秒。
+- 答案由 AI 協助整理，查過官方來源和條號，**沒有經過律師或勞保局審定**。
+
+## 怎麼運作
+
+你的問題 → 0.8B 小模型替 50 題和「沒收錄」各打一個分數 → 分數夠清楚才給題號 → 顯示事先寫好的答案。
 
 | 位置 | 內容 |
 |---|---|
-| `docs/ANSWERS.md` | 50 題答案，方便閱讀 |
+| `data/answers/`、`docs/ANSWERS.md` | 50 題答案；後者方便閱讀 |
 | `src/answers_app.py`、`src/matcher.py`、`src/answers_web/` | 網頁和配對 |
 | `src/retire_calc.py` | 試算 |
-| `models/match50/` | 訓練好的 LoRA。原始模型 Qwen3.5-0.8B 會自動從 Hugging Face 下載（Apache-2.0） |
+| `models/match50/` | 訓練好的 LoRA。原始模型 Qwen3.5-0.8B 會自動從 Hugging Face 下載 |
 | `data/match/full/`、`tools/match/` | 訓練句、考題、訓練程式 |
-| `PLAN_ANSWERS.md` | 計畫、標準和證據 |
+| `tools/check_app.py`、`tools/ui/screens.mjs` | 功能檢查和畫面檢查 |
+| `docs/OLD_EXPERIMENT.md`、`PLAN.md` | 更早的做法，已停止，保留作紀錄 |
 
----
+## 一起改進
 
-# 舊實驗（已停止）
+最需要的是三種回報：**答案錯了或過期、問題配錯題、安裝卡住**。請到 [Issues](https://github.com/tototal999/labor_query/issues) 選對應的範本，不要寫個人資料。想改內容或程式，先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-以下是更早的做法，保留作紀錄，不是現在的產品。
+## 授權
 
-台灣勞動與勞保法規查詢實驗：本機小模型（Qwen3.5-2B）搭配 memo（38 份法規主題文件）。使用者提問後，小模型挑出最相關的規定，**程式照抄規定原句，不讓模型自己改寫或下結論**。**問答全部在本機執行，不連雲端模型。輸出不是法律意見。**
-
-- 舊實驗的計畫與紀錄（已停止）：`PLAN.md`
-- 使用說明：`docs/USAGE.md`
-- 移到 Windows：`docs/TRANSFER_WIN.md`
-- 舊的雲端版：`docs/PLAN_M4.md`、`docs/REPORT.md`（分數都含 DeepSeek，不是本機成績）
-
-## 目前狀態（2026-12-26）
-
-**已停止（Jim 2026-12-26 決定：這個案例不適合），沒有通過正式驗收。** 計畫 46 項完成 35 項（76%）。
-
-| 題目 | 答對 | 顯示錯誤 | 說明 |
-|---|---|---|---|
-| 新題 20 題（P9.9，只跑一次） | 17 | 3 | **未過**：錯誤上限 2 題 |
-| 練習題 60 題 | 54 | 6 | 看著改過，分數會偏高 |
-| 原來 46 題 | 39 | 4 | 看著改過，分數會偏高；另 3 題不答 |
-
-改成「查規定」定位後的 48 題新題（P9.11，只跑一次）：**未過**。找到規定 24/28（門檻 26）、攔下範圍外 17/20（門檻 18）；會誤導 1 題、誤攔 0 題，這兩項有過。純全文搜尋同樣的題目找到 18/28。
-
-**小模型和記憶模型的四組比較（P10.1，46 題舊題，範圍內 40 題答對數）：** 只有 2B 1、2B＋記憶 1、2B＋原文 19、2B＋原文＋記憶 14。記憶模型背下了訓練題，但換個問法就答不出來。
-
-**2B 的上限（P10.4）：** 直接給 2B 完全正確的規定，試過四種提示，最好也只對 22/40，沒到 28 題的門檻，所以依約定停止訓練。結論是 2B 用不好正確內容；0.8B 換教法後記不記得住沒有測。詳見 `outputs/evidence/p10_4_result.md`。
-
-目的是測試小模型，所以預設用 2B 挑規定，狀態是**實驗版**；純全文搜尋保留當比較基準。
-
-以上是 Claude 初評，新題另由 agy（Gemini）獨立評分，結論一致。都不是正式成績，正式驗收（P6.3）還沒做。評分表在 `outputs/evidence/`。
-
-## 流程
-
-問題 → 前處理攔截 → 查 memo（條號表、金額表、全文檢索，含口語問法）→ 小模型替規定排序（模型設成空白時照搜尋分數）→ 程式照抄最相關的 3 句原句，其餘列在「其他相關規定」→ 沒有把握就不答
-
-| 檔案 | 用途 |
-|---|---|
-| `src/rules.py` | 攔截規則、條號抽取、出處核對 |
-| `src/retrieval.py`、`src/db_init.py` | memo 索引與檢索 |
-| `src/local_qa.py`、`src/prompts.py` | 載入本機模型、排序、挑原句 |
-| `src/retire_calc.py` | 退休金試算（獨立分頁，僅供參考；不連網、不儲存輸入） |
-| `src/webapp.py` | 查詢 UI |
-| `src/synth.py`、`src/train.py` | 產生訓練語料、訓練（MPS／CUDA） |
-| `src/eval_runner.py` | 評測與盲評；鎖定題庫要加 `--final` |
-| `tools/build_corpus.py`、`tools/gen_ask.py` | 組成 memo；用本機 2B 寫口語問法 |
-
-## 環境
-
-Apple Silicon Mac（16GB）用 `.venv312`（Python 3.12、transformers 5.x、peft）。基底模型放在 `outputs/hf_home`，程式預設離線；新電腦第一次下載時設 `HF_HUB_OFFLINE=0`。**模型權重不在這個 repo 裡。**
-
-執行時會連網的只有兩處，都不是 AI：第一次下載基底模型，以及 `tools/law_fetch.py` 抓全國法規資料庫。開發時另外用 agy（Gemini）審核題目和文件，它不參與問答和語料。
-
-## 資料
-
-- `data/topics/`：38 份主題的重點句（人工維護）；`data/law_source/`：官方條文。兩者由程式組成 `data/raw_md/` 和 `data/seed/`，再建成 `db/labor_law.db`。
-- `data/seed/ask.json`：本機 2B 寫的口語問法。只用來找規定，不會顯示在答案裡。
-- `data/eval/`：題庫；`test_50b.jsonl` 和 `accept_*.jsonl` 鎖定給正式驗收，不拿來調整。
-- `data/synth/`：語料；舊的 DeepSeek 語料不再使用。
+程式、答案和 LoRA 採 [MIT 授權](LICENSE)。用到的模型、程式和官方資料見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

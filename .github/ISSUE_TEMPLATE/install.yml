@@ -1,0 +1,25 @@
+name: 安裝或執行有問題
+description: 打不開、卡住、很慢或畫面不正常
+title: "[安裝] "
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: 例如 v0.2
+    validations:
+      required: true
+  - type: input
+    id: computer
+    attributes:
+      label: 電腦
+      placeholder: 例如 Windows 11、記憶體 16 GB
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 做到哪一步、看到什麼
+      description: 可以貼黑色視窗最後幾行。貼之前請把路徑裡的使用者名稱拿掉。
+    validations:
+      required: true
