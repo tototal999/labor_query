@@ -115,7 +115,7 @@ main{padding:16px}
   <p class="cat">依類別看</p><div class="cat" id="cats"></div>
 </nav>
 <main>
-  <div class="alert info" id="stage"><div>這是畫面草稿。小模型還沒訓練好，不會自己找題目。</div></div>
+  <div class="alert info" id="stage" hidden><div>這是畫面草稿，沒有接小模型，不會自己找題目。</div></div>
 
   <section id="ask">
     <div class="phead"><h1 tabindex="-1">問問題</h1><p class="sub">用平常講話的方式打就好，會找出最接近的標準答案。</p></div>
@@ -132,7 +132,7 @@ main{padding:16px}
           <label><span>要看哪一題的答案</span><select id="pickSel"></select></label>
           <p class="foot"><button id="pickGo">看這個結果</button></p>
         </div></div>
-        <div class="card"><header><h2>試試這些問法</h2></header><table><thead><tr><th>問法</th><th class="wide">會找到哪一題</th></tr></thead><tbody id="demo"></tbody></table></div>
+        <div class="card"><header><h2>試試這些問法</h2></header><table><thead><tr><th>問法</th><th class="wide">相關題目</th></tr></thead><tbody id="demo"></tbody></table></div>
       </div>
       <div class="card"><header><h2>使用說明</h2></header><div class="body"><ul class="plain">
         <li><h3>只答收錄的 50 題</h3><span class="sub">沒收錄的問題會直接說沒有，並告訴你該問哪個機關。</span></li>
@@ -256,15 +256,26 @@ function go(r){
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go],[data-demo],[data-calc],[data-page]"); if (!b) return;
-  if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; asked = q; $("q").value = q; $("pick").hidden = true; go(r.toLowerCase()); }
+  if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; $("q").value = q; $("pick").hidden = true; if (D){ asked = q; go(r.toLowerCase()); } else ask(q); }
   else if (b.dataset.page){ page = +b.dataset.page; list(); $("pages").querySelector("[aria-current]").focus(); }
   else if (b.dataset.calc) calcTab(b.dataset.calc);
   else { if (/^(list|cat-)/.test(b.dataset.go) || b.closest("#list")) asked = ""; go(b.dataset.go); }
 });
+let busy = false;
+async function ask(q){
+  if (busy) return;
+  const b = document.querySelector("#askForm .main"); let r;
+  busy = b.disabled = true; b.textContent = "查詢中"; $("qErr").textContent = "";
+  try { r = await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({q})})).json(); } catch { r = {error: "連不到小模型，請確認勞保小助手還開著"}; }
+  busy = b.disabled = false; b.textContent = "送出";
+  if (r.error){ $("qErr").textContent = r.error; return; }
+  asked = q; go(r.id.toLowerCase());
+}
 $("askForm").onsubmit = e => {
   e.preventDefault(); const q = $("q").value.trim();
   $("qErr").textContent = q ? "" : "請先打問題"; $("q").setAttribute("aria-invalid", !q);
   if (!q){ $("pick").hidden = true; $("q").focus(); return; }
+  if (!D) return ask(q);
   asked = q; $("asked").textContent = q; $("pick").hidden = false; $("pickSel").focus(); $("pick").scrollIntoView({block: "nearest"});
 };
 $("pickGo").onclick = () => go($("pickSel").value);
@@ -297,12 +308,12 @@ $("fRetire").onsubmit = e => { e.preventDefault(); calc(e.target, "retire"); };
 
 (async () => {
   if (D){
-    ANS = D.answers; $("calcDraft").hidden = false;
+    ANS = D.answers; $("stage").hidden = $("calcDraft").hidden = false;
     for (const [k, f] of [["premium", $("fPremium")], ["retire", $("fRetire")]]){
       for (const i of f.elements) if (i.name && i.name in D.calc[k].input) i.type === "checkbox" ? i.checked = D.calc[k].input[i.name] : i.value = D.calc[k].input[i.name];
       f.dataset.sample = JSON.stringify(read(f, k));
     }
-  } else try { ANS = await (await fetch("/api/answers")).json(); } catch { $("stage").className = "alert bad"; $("stage").textContent = "讀不到答案，請確認勞保小助手還開著"; }
+  } else try { ANS = await (await fetch("/api/answers")).json(); } catch { $("stage").hidden = false; $("stage").className = "alert bad"; $("stage").textContent = "讀不到答案，請確認勞保小助手還開著"; }
   $("demo").innerHTML = DEMO.map((d, i) => { const a = ANS.find(x => x.id === d[1]); return `<tr data-demo="${i}"><td><button class="link" data-demo="${i}">${esc(d[0])}</button></td><td class="wide">${a ? `${tag(a)} ${esc(a.question)}` : '<span class="tag">沒有收錄</span>'}</td></tr>`; }).join("");
   const cats = [...new Map(ANS.map(a => [a.id[0], a.category]))];
   $("cats").innerHTML = cats.map(([k, c]) => `<button data-go="cat-${k.toLowerCase()}">${esc(c)}</button>`).join("");

@@ -1,0 +1,4 @@
+# 只用網頁查詢要裝的套件（訓練用的在 requirements-win.txt）。版本固定成測過的那一組
+torch==2.16.0
+transformers==5.27.1
+peft==0.22.0

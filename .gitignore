@@ -33,3 +33,9 @@ outputs/runs/manual_spotcheck_50.md
 outputs/runs/roundtrip_check.jsonl
 outputs/runs/smoke/
 outputs/ui_draft/
+
+# 成品要用的配對 LoRA（50 題，正式考試通過的那一份）可以放進 repo
+!models/match50/adapter_model.safetensors
+
+# 安裝時建立的環境
+.app/

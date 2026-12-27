@@ -2,19 +2,35 @@
 
     python3 src/answers_app.py            # 開 http://127.0.0.1:8782
 
-小模型配對還沒接上（S3 通過後才接），現在由使用者在畫面上選題。試算用 retire_calc，不寫紀錄、不存檔。
+問題由訓練過的 0.8B 配到題號（matcher.py），答案是事先寫好的。試算用 retire_calc。
+問題和試算內容不寫紀錄、不存檔、不傳出去。需要的套件見 requirements-app.txt。
 """
 import argparse
 import json
+import threading
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 import retire_calc
+from matcher import Matcher
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {"/": (ROOT / "src/answers_web/index.html", "text/html; charset=utf-8"),
          "/api/answers": (ROOT / "data/answers/answers.json", "application/json; charset=utf-8")}
+
+
+matcher: Matcher
+
+
+def ask(data: dict) -> dict:
+    q = data.get("q")
+    if not isinstance(q, str) or not q.strip():
+        raise ValueError("請先打問題")
+    if len(q) > 200:
+        raise ValueError("問題太長，請縮短到 200 字以內")
+    return {"id": matcher.match(q.strip())}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -34,7 +50,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(404, b"not found", "text/plain")
 
     def do_POST(self) -> None:  # noqa: N802
-        if urlparse(self.path).path != "/api/calc":
+        work = {"/api/calc": retire_calc.calculate, "/api/ask": ask}.get(urlparse(self.path).path)
+        if not work:
             self.send(404, b"not found", "text/plain")
             return
         try:
@@ -44,7 +61,7 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(size))
             if not isinstance(data, dict):
                 raise ValueError("輸入內容不正確")
-            out = retire_calc.calculate(data)
+            out = work(data)
         except (json.JSONDecodeError, UnicodeDecodeError):
             out = {"error": "輸入內容不正確"}
         except ValueError as e:
@@ -58,9 +75,16 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--port", type=int, default=8782)
-    port = p.parse_args().port
-    print(f"勞保小助手： http://127.0.0.1:{port}  （按 Ctrl+C 關閉）")
+    p.add_argument("--no-browser", action="store_true", help="不要自動開瀏覽器")
+    a = p.parse_args()
+    server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    print("載入模型中，大約需要 10 秒…", flush=True)
+    matcher = Matcher()
+    url = f"http://127.0.0.1:{a.port}"
+    print(f"勞保小助手已經開好： {url}  （關掉這個視窗就會停止）", flush=True)
+    if not a.no_browser:
+        threading.Timer(0.5, webbrowser.open, [url]).start()
     try:
-        ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+        server.serve_forever()
     except KeyboardInterrupt:
         pass

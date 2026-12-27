@@ -1,0 +1,57 @@
+# 在沒裝過本專案的電腦上，照 README 下載 ZIP、解壓、執行，再實際操作並截圖
+name: install-test
+on:
+  push:
+    paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "requirements-app.txt"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: 下載 ZIP 並解壓縮（和 GitHub 的 Download ZIP 相同），資料夾名稱故意有空格和中文
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$GITHUB_SHA" > app.zip
+          mkdir "下載 test" && cd "下載 test"
+          if [ "$RUNNER_OS" = Windows ]; then powershell -Command "Expand-Archive ../app.zip ."; else unzip -q ../app.zip; fi
+          mv */ app && ls app
+      - name: 啟動（Windows）
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Start-Process cmd -ArgumentList '/c', 'start.bat --no-browser > ..\..\install.log 2>&1' -WorkingDirectory "下載 test\app"
+      - name: 啟動（Mac）
+        if: runner.os == 'macOS'
+        run: |
+          cd "下載 test/app"; nohup bash start.command --no-browser > ../../install.log 2>&1 &
+      - name: 等它開好
+        shell: bash
+        run: |
+          for i in $(seq 120); do curl -sf http://127.0.0.1:8782/ > /dev/null && break; grep -q -e FAILED -e 沒有完成 install.log && break; sleep 10; done
+          cat install.log; curl -sf http://127.0.0.1:8782/ > /dev/null
+      - name: 檢查功能
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          cd "下載 test/app"
+          P=.app/venv/bin/python; [ -x "$P" ] || P=.app/venv/Scripts/python.exe
+          "$P" tools/check_app.py 8782 2>&1 | tee ../../check.log
+          node tools/ui/screens.mjs http://127.0.0.1:8782 ../../shots 2>&1 | tee ../../screens.log
+          grep -q 全部通過 ../../check.log && grep -q 全部通過 ../../screens.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: install-${{ matrix.os }}
+          path: |
+            *.log
+            shots
