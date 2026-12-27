@@ -10,6 +10,7 @@ set "UV_PYTHON_PREFERENCE=only-managed"
 set "UV_PYTHON_INSTALL_BIN=0"
 set "UV_PYTHON_INSTALL_REGISTRY=0"
 set "PYTHONUTF8=1"
+set "PSModulePath="
 set "CUDA_VISIBLE_DEVICES="
 fc /b requirements-app.txt "%A%\installed.txt" >nul 2>&1
 if not errorlevel 1 goto run
