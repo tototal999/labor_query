@@ -4,148 +4,195 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>勞保小助手</title>
-<meta name="claude:search" content="勞保和勞動權益的問答頁草稿。可以打一句話提問、看固定五個部分的答案和官方來源、瀏覽 50 題清單，也能試算勞保費和退休金。白底卡片、藍色按鈕的表單式介面。">
+<meta name="claude:search" content="勞保和勞動權益的問答頁草稿。可以打一句話提問、看固定五個部分的答案和官方來源、瀏覽 50 題清單，也能試算勞保費和退休金。Ant Design 樣式：左側選單、白色卡片、表格和頁籤。">
 <!--DRAFT-->
 <style>
-/* 顏色、字級、間距、圓角照 Ant Design v6 淺色主題。主色改用同色系較深的 blue-7，白字和小字的對比才超過 4.5:1 */
+/* 顏色、字級、間距、圓角、陰影都照 Ant Design v6 預設淺色主題（docs/UI_DESIGN.md） */
 :root{color-scheme:light;
---primary:#0958d9;--primary-active:#003eb3;--primary-bg:#e6f4ff;--primary-border:#91caff;
---error:#ff4d4f;--error-text:#cf1322;--error-bg:#fff2f0;--error-border:#ffccc7;--warning:#faad14;--warning-bg:#fffbe6;--warning-border:#ffe58f;
---surface:#fff;--container:#fafafa;--layout:#f5f5f5;--text:rgba(0,0,0,.88);--text2:rgba(0,0,0,.65);--outline:#d9d9d9;--control:#8c8c8c;--outline2:#f0f0f0;
---ease:cubic-bezier(.645,.045,.355,1);--h:32px}
-@media(pointer:coarse),(max-width:767px){:root{--h:44px}}
+--primary:#1677ff;--primary-hover:#4096ff;--primary-active:#0958d9;--primary-bg:#e6f4ff;--primary-border:#91caff;
+--success:#52c41a;--warning:#faad14;--warning-bg:#fffbe6;--warning-border:#ffe58f;--error:#ff4d4f;--error-bg:#fff2f0;--error-border:#ffccc7;
+--surface:#fff;--container:#fafafa;--layout:#f5f5f5;--on-primary:#fff;
+--text:rgba(0,0,0,.88);--text2:rgba(0,0,0,.65);--disabled:rgba(0,0,0,.25);--outline:#d9d9d9;--outline2:#f0f0f0;
+--ease:cubic-bezier(.645,.045,.355,1);--raise:0 1px 2px 0 rgba(0,0,0,.05),0 1px 6px -1px rgba(0,0,0,.03),0 2px 4px 0 rgba(0,0,0,.03)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--layout);color:var(--text);font:16px/24px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;overflow-wrap:anywhere}
-header{background:var(--surface);border-bottom:1px solid var(--outline2)}
-.in{max-width:832px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:0 32px}
-.brand{font-size:20px;line-height:28px;font-weight:600;padding:12px 0;margin:0}
-nav{display:flex;gap:24px}
-nav button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 0;height:auto;color:var(--text2);font-size:16px;line-height:24px}
-nav button:hover{color:var(--primary);background:none}
-nav button[aria-current=page]{color:var(--primary);border-color:var(--primary)}
-main.in{padding-top:24px;padding-bottom:32px}
-h1{font-size:24px;line-height:32px;font-weight:600;margin:0 0 8px}
-h1:focus{outline:none}
-h2{font-size:16px;line-height:24px;font-weight:600;margin:24px 0 8px}
-p{margin:0 0 8px}
-ul{margin:0;padding-left:24px}li{margin:0 0 8px}
-a{color:var(--primary)}a:hover{color:var(--primary-active)}
-.sub{color:var(--text2);font-size:14px;line-height:22px}
-.card{background:var(--surface);border:1px solid var(--outline2);border-radius:8px;padding:24px;margin:0 0 16px}
-button{font:inherit;font-size:14px;line-height:22px;min-height:var(--h);padding:4px 16px;border:1px solid var(--outline);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;transition:color .1s var(--ease),background .1s var(--ease),border-color .1s var(--ease)}
-button:hover{color:var(--primary);border-color:var(--primary)}
-.main{background:var(--primary);border-color:var(--primary);color:#fff}
-.main:hover,.main:active{background:var(--primary-active);border-color:var(--primary-active);color:#fff}
-.link{border:0;background:none;padding:0;min-height:0;color:var(--primary);font-size:inherit;line-height:inherit;text-align:left;text-decoration:underline}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-input:not([type=checkbox]),select{font:inherit;width:100%;height:var(--h);padding:4px 12px;border:1px solid var(--control);border-radius:6px;background:var(--surface);color:var(--text)}
-input:focus,select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 2px rgba(5,145,255,.2)}
-input[type=checkbox]{width:16px;height:16px;margin:4px 8px 0 0;flex:none;accent-color:var(--primary)}
-input[aria-invalid=true]{border-color:var(--error-text)}
-label{display:block;font-size:14px;line-height:22px}
-label small,.err{display:block;font-size:12px;line-height:20px;color:var(--text2)}
-.err{color:var(--error-text)}
+body{margin:0;background:var(--layout);color:var(--text);font:14px/22px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;overflow-wrap:anywhere}
+strong,b{font-weight:600}
+a,.link{color:var(--primary);text-decoration:none;transition:color .1s var(--ease)}a:hover,.link:hover{color:var(--primary-hover)}a:active,.link:active{color:var(--primary-active)}
+:focus-visible{outline:2px solid var(--primary-border);outline-offset:1px}
+h1{font-size:20px;line-height:28px;font-weight:600;margin:0}h1:focus{outline:none}
+h2{font-size:16px;line-height:24px;font-weight:600;margin:0}
+h3{font-size:14px;line-height:22px;font-weight:600;margin:0 0 8px}
+section{scroll-margin-top:240px}
+p{margin:0 0 8px}ul{margin:0;padding-left:20px}li{margin:0 0 8px}li:last-child,p:last-child{margin-bottom:0}
+.sub{color:var(--text2)}
+/* 版面：上方頁首、左側選單、右側內容 */
+.head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;height:64px;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--outline2)}
+.head svg{flex:none;color:var(--primary)}.brand{font-size:16px;line-height:24px;font-weight:600}.head .sub{margin-left:auto;font-size:12px;line-height:20px}
+.shell{display:grid;grid-template-columns:208px minmax(0,1fr);align-items:start}
+.sider{position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto;background:var(--surface);border-right:1px solid var(--outline2);padding:4px}
+.sider button{display:flex;align-items:center;gap:8px;width:100%;height:40px;margin:4px 0;padding:0 16px;border:0;border-radius:8px;background:none;color:var(--text);text-align:left}
+.sider button:hover{background:rgba(0,0,0,.04);color:var(--text)}
+.sider button[aria-current=page]{background:var(--primary-bg);color:var(--primary)}
+.sider svg{flex:none}.sider p{margin:8px 0 0;padding:8px 16px;color:var(--text2);border-top:1px solid var(--outline2)}
+main{padding:24px;max-width:1200px;width:100%}
+.phead{margin-bottom:16px}.phead p{margin:4px 0 0}
+.crumb{display:flex;flex-wrap:wrap;gap:0 8px;color:var(--text2);margin-bottom:8px}.crumb span+span::before,.crumb button+span::before{content:"/";margin-right:8px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+/* 卡片 */
+.card{background:var(--surface);border:1px solid var(--outline2);border-radius:8px}
+.card>header{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;min-height:56px;padding:8px 24px;border-bottom:1px solid var(--outline2)}
+.card>header .sub{margin-left:auto}.body{padding:24px}
+/* 按鈕、輸入 */
+button{font:inherit;height:32px;padding:0 15px;border:1px solid var(--outline);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;transition:color .1s var(--ease),background .1s var(--ease),border-color .1s var(--ease)}
+button:hover{color:var(--primary-hover);border-color:var(--primary-hover)}button:active{color:var(--primary-active);border-color:var(--primary-active)}
+button:disabled{color:var(--disabled);border-color:var(--outline);background:var(--layout);cursor:not-allowed}
+.main{background:var(--primary);border-color:var(--primary);color:var(--on-primary)}
+.main:hover{background:var(--primary-hover);border-color:var(--primary-hover);color:var(--on-primary)}.main:active{background:var(--primary-active);border-color:var(--primary-active);color:var(--on-primary)}
+.link{display:inline;height:auto;border:0;background:none;padding:0;text-align:left}
+input:not([type=checkbox]),select{font:inherit;width:100%;height:32px;padding:4px 11px;border:1px solid var(--outline);border-radius:6px;background:var(--surface);color:var(--text);transition:border-color .1s var(--ease),box-shadow .1s var(--ease)}
+select{appearance:none;padding:0 32px 0 11px;text-overflow:ellipsis;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23bfbfbf' stroke-width='1.5'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 11px center}
+input::placeholder{color:var(--disabled)}
+input:not([type=checkbox]):hover,select:hover{border-color:var(--primary-hover)}
+input:not([type=checkbox]):focus,select:focus{outline:0;border-color:var(--primary);box-shadow:0 0 0 2px rgba(5,145,255,.1)}
+input[aria-invalid=true]:not(:focus){border-color:var(--error)}
+input[type=checkbox]{appearance:none;flex:none;width:16px;height:16px;margin:3px 8px 0 0;border:1px solid var(--outline);border-radius:4px;background:var(--surface);cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--primary)}
+input[type=checkbox]:checked{border-color:var(--primary);background:var(--primary) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='white' stroke-width='2'%3E%3Cpath d='m3 7 3 3 5-6'/%3E%3C/svg%3E") center/14px no-repeat}
+label{display:block}label>span{display:block;margin-bottom:8px}label small{display:block;font-size:12px;line-height:20px;color:var(--text2);margin-top:4px}
+.err{color:var(--error)}.err:not(:empty){margin-top:4px}
+.check{display:flex;margin-top:16px;cursor:pointer}
 .ask{display:flex;gap:8px}.ask button{flex:none}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips button{text-align:left}
-.alert{display:flex;gap:8px;border:1px solid;border-radius:8px;padding:8px 12px;margin:0 0 16px;font-size:14px;line-height:22px}
-.alert::before{content:"i";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--primary);color:#fff;font:600 12px/16px sans-serif;text-align:center}
-.info{background:var(--primary-bg);border-color:var(--primary-border)}
-.warn{background:var(--warning-bg);border-color:var(--warning-border)}.warn::before{content:"!";background:var(--warning);color:#000}
-.bad{background:var(--error-bg);border-color:var(--error-border)}.bad::before{content:"!";background:var(--error-text)}
-.sum{font-size:20px;line-height:32px;font-weight:600;margin:0}
-.tag{display:inline-block;background:var(--container);border:1px solid var(--outline);border-radius:4px;padding:0 7px;font-size:12px;line-height:20px;margin-right:8px}
-.tag.blue{background:var(--primary-bg);border-color:var(--primary-border);color:var(--primary)}
-.new{background:var(--container);border-radius:8px;padding:16px;margin-top:24px}.new h2{margin-top:0}.new li:last-child{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.list{list-style:none;padding:0}.list li{margin:0;border-top:1px solid var(--outline2)}
-.list button{display:block;width:100%;text-align:left;border:0;border-radius:0;padding:12px 0;font-size:16px;line-height:24px}
-.list span{color:var(--text2);font-size:14px;margin-right:8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,224px),1fr));gap:16px}
-.check{display:flex;margin-top:8px;padding:4px 0}
-.amt{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;border-top:1px solid var(--outline2);padding-top:12px;margin-top:12px}
-.amt b{font-size:24px;line-height:32px;font-weight:600;font-variant-numeric:tabular-nums}
-.seg{margin-bottom:16px}.seg [aria-pressed=true]{color:var(--primary);border-color:var(--primary);background:var(--primary-bg)}
-footer.in{color:var(--text2);font-size:14px;line-height:22px;padding-bottom:32px}
-@media(max-width:599px){.card{padding:16px}main.in{padding-top:16px}h1{font-size:20px;line-height:28px}.sum{font-size:16px;line-height:24px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:16px 24px}
+.foot{margin:24px 0 0}
+/* 提示、標籤 */
+.alert{display:flex;gap:8px;border:1px solid;border-radius:8px;padding:8px 12px}
+.alert::before{content:"i";flex:none;width:16px;height:16px;margin-top:3px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:600 12px/16px sans-serif;text-align:center}
+.info{background:var(--primary-bg);border-color:var(--primary-border)}
+.warn{background:var(--warning-bg);border-color:var(--warning-border)}.warn::before{content:"!";background:var(--warning)}
+.bad{background:var(--error-bg);border-color:var(--error-border)}.bad::before{content:"!";background:var(--error)}
+#stage{margin-bottom:16px}
+.tag{display:inline-block;border-radius:4px;padding:0 7px;font-size:12px;line-height:20px;white-space:nowrap;background:var(--container);color:var(--text)}
+.tA{background:#e6f4ff;color:#0958d9}.tB{background:#fff7e6;color:#d46b08}.tC{background:#fff0f6;color:#c41d7f}.tD{background:#f9f0ff;color:#531dab}.tE{background:#e6fffb;color:#08979c}
+/* 表格、分頁 */
+table{width:100%;border-collapse:collapse}
+th,td{padding:16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--outline2)}
+th{background:var(--container);font-weight:600;white-space:nowrap}
+.card>table :is(th,td):first-child{padding-left:24px}.card>table :is(th,td):last-child{padding-right:24px}
+tbody tr{transition:background .2s var(--ease)}tbody tr:hover{background:var(--container)}
+tbody tr[data-go],tbody tr[data-demo]{cursor:pointer}td.id{width:72px;white-space:nowrap;color:var(--text2)}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tools{display:grid;grid-template-columns:minmax(0,320px) minmax(0,240px);gap:8px;margin-bottom:16px}
+.pages{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:16px}
+.pages button{min-width:32px;padding:0 6px;border-color:transparent}.pages button:not(:disabled):not([aria-current]):hover{background:rgba(0,0,0,.06);border-color:transparent;color:var(--text)}
+.pages button:disabled{background:none;border-color:transparent}.pages [aria-current]{border-color:var(--primary);color:var(--primary)}
+/* 頁籤 */
+.tabs{display:flex;gap:32px;border-bottom:1px solid var(--outline2);margin-bottom:16px}
+.tabs button{height:auto;padding:12px 0;margin-bottom:-1px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--text2)}
+.tabs button:hover{color:var(--primary-hover)}.tabs [aria-selected=true]{color:var(--primary);border-color:var(--primary)}
+.lead{font-size:16px;line-height:24px}
+.plain{list-style:none;padding:0}.plain li{margin:0;padding:12px 0;border-bottom:1px solid var(--outline2)}.plain li:first-child{padding-top:0}.plain li:last-child{border:0;padding-bottom:0}
+footer.end{color:var(--text2);margin-top:24px}
+@media(max-width:991px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:767px){
+.head{position:static;height:48px;padding:0 16px}.head .sub{display:none}
+.shell{display:block}.sider{top:0;z-index:2;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:0;border-bottom:1px solid var(--outline2)}
+.sider button{justify-content:center;margin:0;padding:0 8px}.sider .cat{display:none}
+main{padding:16px}
+.wide{display:none}.tools{grid-template-columns:minmax(0,1fr)}.pages{justify-content:center;gap:4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="in top">
-  <p class="brand">勞保小助手</p>
-  <nav aria-label="主選單"><button data-go="ask">問問題</button><button data-go="list">全部題目</button><button data-go="calc">試算</button></nav>
-</div></header>
-<main class="in">
-  <div class="alert info" id="stage"><div>這是畫面草稿。答案是初稿，還沒定稿；小模型也還沒訓練好，不會自己找題目。</div></div>
+<div class="head"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3 4 6v5c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span class="brand">勞保小助手</span><span class="sub">50 題標準答案，每題附官方來源</span></div>
+<div class="shell">
+<nav class="sider" aria-label="主選單">
+  <button data-go="ask"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 3h12v8.5H7L4 14v-2.5H2z"/></svg>問問題</button>
+  <button data-go="list"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 3h12v10H2zM2 6.5h12M6 6.5V13"/></svg>全部題目</button>
+  <button data-go="calc"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M3 2h10v12H3zM5.5 5h5M5.5 8h1M9.5 8h1M5.5 11h1M9.5 11h1"/></svg>試算</button>
+  <p class="cat">依類別看</p><div class="cat" id="cats"></div>
+</nav>
+<main>
+  <div class="alert info" id="stage"><div>這是畫面草稿。小模型還沒訓練好，不會自己找題目。</div></div>
 
   <section id="ask">
-    <div class="card">
-      <h1 tabindex="-1">想問什麼？</h1>
-      <p class="sub">用平常講話的方式打就好。也可以點下面的例子。</p>
-      <form id="askForm" class="ask"><input id="q" aria-label="你的問題" autocomplete="off" maxlength="200"><button class="main">送出</button></form>
-      <div class="err" id="qErr" role="alert"></div>
-      <div class="chips" id="chips"></div>
-    </div>
-    <div class="card" id="pick" hidden>
-      <h2 style="margin-top:0">草稿步驟：請你代替小模型選題</h2>
-      <p>你問的是：<strong id="asked"></strong></p>
-      <p class="sub">完成後，這一步由你電腦裡的小模型自動做，不會出現在畫面上。</p>
-      <label>要看哪一題的答案<select id="pickSel"></select></label>
-      <p style="margin-top:16px"><button id="pickGo">看這個結果</button></p>
+    <div class="phead"><h1 tabindex="-1">問問題</h1><p class="sub">用平常講話的方式打就好，會找出最接近的標準答案。</p></div>
+    <div class="cols">
+      <div class="stack">
+        <div class="card"><div class="body">
+          <form id="askForm"><label for="q"><span>你的問題</span></label>
+            <div class="ask"><input id="q" autocomplete="off" maxlength="200" placeholder="例如：老闆叫我明天不用來了，可以拿多少錢？"><button class="main">送出</button></div>
+            <div class="err" id="qErr" role="alert"></div></form>
+        </div></div>
+        <div class="card" id="pick" hidden><header><h2>草稿步驟：請你代替小模型選題</h2></header><div class="body">
+          <p>你問的是：<strong id="asked"></strong></p>
+          <p class="sub" style="margin-bottom:16px">完成後，這一步由你電腦裡的小模型自動做，不會出現在畫面上。</p>
+          <label><span>要看哪一題的答案</span><select id="pickSel"></select></label>
+          <p class="foot"><button id="pickGo">看這個結果</button></p>
+        </div></div>
+        <div class="card"><header><h2>試試這些問法</h2></header><table><thead><tr><th>問法</th><th class="wide">會找到哪一題</th></tr></thead><tbody id="demo"></tbody></table></div>
+      </div>
+      <div class="card"><header><h2>使用說明</h2></header><div class="body"><ul class="plain">
+        <li><h3>只答收錄的 50 題</h3><span class="sub">沒收錄的問題會直接說沒有，並告訴你該問哪個機關。</span></li>
+        <li><h3>答案事先寫好</h3><span class="sub">每題附官方來源和資料日期，不是臨時產生的。</span></li>
+        <li><h3>在你的電腦上執行</h3><span class="sub">問題和試算填的內容都不會傳出去。</span></li>
+      </ul></div></div>
     </div>
   </section>
 
   <section id="answer" hidden></section>
 
   <section id="none" hidden>
-    <div class="card">
-      <h1 tabindex="-1">這個問題沒有收錄</h1>
-      <p id="noneQ" class="sub"></p>
-      <p>這裡只有 50 題事先寫好、附官方來源的答案。沒有收錄的問題不會硬答，請直接問主管機關：</p>
-      <ul>
-        <li>薪水、加班、休假、資遣、公司違法：打 <strong>1955</strong>，或問工作所在地的縣市勞工局（處）。<a href="https://www.mol.gov.tw/" target="_blank" rel="noopener">勞動部網站</a></li>
-        <li>勞保、就保、職災保險、勞退：打勞保局 <strong>02-2396-1266</strong>。<a href="https://www.bli.gov.tw/" target="_blank" rel="noopener">勞保局網站</a></li>
-        <li>找工作、失業認定：打 <strong>0800-777-888</strong>，或去就業中心。</li>
-      </ul>
-      <div class="row" style="margin-top:16px"><button class="main" data-go="ask">換個說法再問</button><button data-go="list">看全部題目</button></div>
+    <div class="phead"><h1 tabindex="-1">這個問題沒有收錄</h1><p id="noneQ" class="sub"></p></div>
+    <div class="card"><header><h2>可以直接問主管機關</h2></header>
+      <table><thead><tr><th>想問的事</th><th>聯絡方式</th></tr></thead><tbody>
+        <tr><td>薪水、加班、休假、資遣、公司違法</td><td>打 <strong>1955</strong>，或問工作所在地的縣市勞工局（處）。<a href="https://www.mol.gov.tw/" target="_blank" rel="noopener">勞動部網站</a></td></tr>
+        <tr><td>勞保、就保、職災保險、勞退</td><td>打勞保局 <strong>02-2396-1266</strong>。<a href="https://www.bli.gov.tw/" target="_blank" rel="noopener">勞保局網站</a></td></tr>
+        <tr><td>找工作、失業認定</td><td>打 <strong>0800-777-888</strong>，或去就業中心。</td></tr>
+      </tbody></table>
+      <div class="body"><p class="sub">這裡只有 50 題事先寫好、附官方來源的答案，沒有收錄的問題不會硬答。</p>
+      <div class="row foot" style="margin-top:16px"><button class="main" data-go="ask">換個說法再問</button><button data-go="list">看全部題目</button></div></div>
     </div>
   </section>
 
-  <section id="list" hidden><div class="card">
-    <h1 tabindex="-1">全部 50 題</h1>
-    <label>用關鍵字篩選<input id="filter" type="search" autocomplete="off"></label>
-    <div id="listOut"></div>
-  </div></section>
+  <section id="list" hidden>
+    <div class="phead"><h1 tabindex="-1">全部題目</h1><p class="sub" id="count"></p></div>
+    <div class="card"><div class="body">
+      <div class="tools"><input id="filter" type="search" autocomplete="off" aria-label="用關鍵字篩選" placeholder="用關鍵字篩選"><select id="catSel" aria-label="類別"></select></div>
+      <table><thead><tr><th>編號</th><th>題目</th><th class="wide">類別</th><th class="wide">資料日期</th></tr></thead><tbody id="listOut"></tbody></table>
+      <nav class="pages" id="pages" aria-label="分頁"></nav>
+    </div></div>
+  </section>
 
   <section id="calc" hidden>
-    <h1 tabindex="-1">試算</h1>
-    <p class="sub" style="margin-bottom:16px">結果僅供參考。在你的電腦上計算，不會儲存你填的內容。</p>
-    <div class="row seg"><button data-calc="premium" aria-pressed="true">勞保費</button><button data-calc="retire" aria-pressed="false">退休金</button></div>
-    <div class="alert info" id="calcDraft" hidden><div>草稿先填好一組例子，按試算會看到這組例子的真實結果。改了數字，草稿不會重算，裝在電腦上的版本才會。</div></div>
-    <form id="fPremium" class="card" novalidate>
+    <div class="phead"><h1 tabindex="-1">試算</h1><p class="sub">結果僅供參考。在你的電腦上計算，不會儲存你填的內容。</p></div>
+    <div class="tabs" role="tablist"><button role="tab" data-calc="premium" aria-selected="true">勞保費</button><button role="tab" data-calc="retire" aria-selected="false">退休金</button></div>
+    <div class="alert info" id="calcDraft" style="margin-bottom:16px" hidden><div>草稿先填好一組例子，按試算會看到這組例子的真實結果。改了數字，草稿不會重算，裝在電腦上的版本才會。</div></div>
+    <form id="fPremium" class="card" novalidate><header><h2>勞保費</h2></header><div class="body">
       <div class="grid">
-        <label>每月薪資（元）<input id="p_salary" name="salary" inputmode="numeric"></label>
-        <label>計算基準日<input id="p_as_of" name="as_of" type="date" min="2026-01-01" max="2027-12-31"><small>留空就用今天</small></label>
+        <label><span>每月薪資（元）</span><input id="p_salary" name="salary" inputmode="numeric"></label>
+        <label><span>計算基準日</span><input id="p_as_of" name="as_of" type="date" min="2026-01-01" max="2027-12-31"><small>留空就用今天</small></label>
       </div>
       <label class="check"><input id="p_ei" type="checkbox" name="employment_insurance" checked>有參加就業保險（一般受僱勞工都有）</label>
-      <p style="margin:16px 0 0"><button class="main">試算勞保費</button></p>
-    </form>
-    <form id="fRetire" novalidate hidden>
-      <div class="card"><h2 style="margin-top:0">基本資料</h2><div class="grid" data-f="born_roc:出生年（民國）|age:退休或請領年齡（歲）|age_months:再加幾個月|as_of:計算基準日:留空就用今天:date"></div></div>
-      <div class="card"><h2 style="margin-top:0">勞保老年給付</h2><p class="sub">勞保局給</p><div class="grid" data-f="avg60:最高 60 個月平均投保薪資（元）:最高 45,800 元|ins_years:60 歲前勞保年資（年）|ins_months:60 歲前勞保年資（月）|ins_after_years:60 歲後勞保年資（年）|ins_after_months:60 歲後勞保年資（月）|avg36:退保前 3 年平均投保薪資（元）:只有一次請領才用到"></div>
+      <p class="foot"><button class="main">試算勞保費</button></p>
+    </div></form>
+    <form id="fRetire" class="stack" novalidate hidden>
+      <div class="card"><header><h2>基本資料</h2></header><div class="body grid" data-f="born_roc:出生年（民國）|age:退休或請領年齡（歲）|age_months:再加幾個月|as_of:計算基準日:留空就用今天:date"></div></div>
+      <div class="card"><header><h2>勞保老年給付</h2><span class="sub">勞保局給</span></header><div class="body"><div class="grid" data-f="avg60:最高 60 個月平均投保薪資（元）:最高 45,800 元|ins_years:60 歲前勞保年資（年）|ins_months:60 歲前勞保年資（月）|ins_after_years:60 歲後勞保年資（年）|ins_after_months:60 歲後勞保年資（月）|avg36:退保前 3 年平均投保薪資（元）:只有一次請領才用到"></div>
         <label class="check"><input id="r_b09" type="checkbox" name="before_2009">2009-01-01 前有勞保年資（可以選一次請領）</label>
         <label class="check"><input id="r_f" type="checkbox" name="female">女性（一次請領的年齡條件不同）</label>
-        <label class="check"><input id="r_25" type="checkbox" name="same_unit_25">在同一投保單位加保滿 25 年</label></div>
-      <div class="card"><h2 style="margin-top:0">勞基法舊制退休金</h2><p class="sub">公司給。2005-07-01 以後才到這家公司的人沒有舊制年資，這一段留空。</p><div class="grid" data-f="hire_date:到職日::date|switch_date:改選勞退新制的日期:一直是舊制就留空:date|retire_date:預計退休日::date|avg_wage:退休時的月平均工資（元）"></div></div>
-      <div class="card"><h2 style="margin-top:0">勞退新制個人專戶</h2><p class="sub">從你自己的專戶發</p><div class="grid" data-f="balance:專戶現有金額（元）|paid_years:已提繳年資（年）|new_years:還要提繳幾年|salary:每月薪資（元）|self_rate:自願提繳（0 到 6%）|return_rate:預估年收益率（%）:自己假設，不是保證|growth_rate:預估薪資年成長率（%）"></div>
-        <p style="margin:16px 0 0"><button class="main">試算退休金</button></p></div>
+        <label class="check"><input id="r_25" type="checkbox" name="same_unit_25">在同一投保單位加保滿 25 年</label></div></div>
+      <div class="card"><header><h2>勞基法舊制退休金</h2><span class="sub">公司給</span></header><div class="body"><p class="sub" style="margin-bottom:16px">2005-07-01 以後才到這家公司的人沒有舊制年資，這一段留空。</p><div class="grid" data-f="hire_date:到職日::date|switch_date:改選勞退新制的日期:一直是舊制就留空:date|retire_date:預計退休日::date|avg_wage:退休時的月平均工資（元）"></div></div></div>
+      <div class="card"><header><h2>勞退新制個人專戶</h2><span class="sub">從你自己的專戶發</span></header><div class="body"><div class="grid" data-f="balance:專戶現有金額（元）|paid_years:已提繳年資（年）|new_years:還要提繳幾年|salary:每月薪資（元）|self_rate:自願提繳（0 到 6%）|return_rate:預估年收益率（%）:自己假設，不是保證|growth_rate:預估薪資年成長率（%）"></div>
+        <p class="foot"><button class="main">試算退休金</button></p></div></div>
     </form>
-    <div id="calcOut" aria-live="polite"></div>
+    <div id="calcOut" class="stack" style="margin-top:16px" aria-live="polite"></div>
   </section>
+  <footer class="end">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。</footer>
 </main>
-<footer class="in">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。</footer>
+</div>
 
 <script>
 {
@@ -154,7 +201,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0)
 const VIEWS = ["ask", "answer", "none", "list", "calc"];
 // 草稿的示範問句：結果是人工指定的，不是模型選的
 const DEMO = [["老闆叫我明天不用來了，可以拿多少錢？", "A01"], ["自己辭職可以領失業補助嗎", "A08"], ["我開刀住院十天，勞保有給付嗎", "B04"], ["禮拜六被叫去上班怎麼算錢", "E04"], ["明年產假變幾天", "C01"], ["機車強制險怎麼理賠", "none"]];
-let ANS = [], asked = "";
+let ANS = [], asked = "", cat = "", page = 1;
+const SIZE = 10, tag = a => `<span class="tag t${a.id[0]}">${esc(a.category)}</span>`;
 
 const local = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
 const today = () => (/[?&]today=(\d{4}-\d\d-\d\d)/.exec(location.search) || [])[1] || local(new Date());
@@ -170,28 +218,36 @@ const refs = t => esc(t).replace(/[A-E](?:0[1-9]|1[0-2])(?![0-9])/g, i => { cons
 function answer(id){
   const a = ANS.find(x => x.id === id), old = stale(a.data_date, today()), laws = {};
   for (const l of a.laws) (laws[l.law] ??= []).push(`<a href="${esc(l.url)}" target="_blank" rel="noopener">第 ${esc(l.article)} 條</a>`);
-  $("answer").innerHTML = `${asked ? `<p class="sub">你問的是：${esc(asked)}</p>` : ""}
-  <article class="card"><p><span class="tag blue">${esc(a.id)}</span><span class="tag">${esc(a.category)}</span></p>
-  <h1 tabindex="-1">${esc(a.question)}</h1>
-  ${old ? `<div class="alert warn"><div>這題的資料日期是 ${esc(a.data_date)}，${old}。使用前請先看官方來源。</div></div>` : ""}
-  <p class="sum">${refs(a.summary)}</p>
-  <h2>條件和例外</h2>${ul(a.conditions)}
-  ${a.changes_2027.length ? `<div class="new"><h2>2027 年新舊制差別</h2>${ul(a.changes_2027)}</div>` : ""}
-  <h2>準備什麼、去哪辦</h2>${ul(a.how)}
-  <h2>官方來源</h2><ul>${Object.entries(laws).map(([k, v]) => `<li>${esc(k)}：${v.join("、")}</li>`).join("")}${a.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>
-  <h2>資料日期</h2><p>${esc(a.data_date)}。僅供參考，以勞保局核定為準。</p></article>
-  <div class="row"><button data-go="ask">問別的問題</button><button data-go="list">不是我要問的，看全部題目</button></div>`;
+  const card = (t, body) => `<div class="card"><header><h2>${t}</h2></header><div class="body">${body}</div></div>`;
+  $("answer").innerHTML = `<div class="phead"><div class="crumb"><button class="link" data-go="list">全部題目</button><span><button class="link" data-go="cat-${a.id[0].toLowerCase()}">${esc(a.category)}</button></span><span>${esc(a.id)}</span></div>
+  <h1 tabindex="-1">${esc(a.question)}</h1>${asked ? `<p class="sub">你問的是：${esc(asked)}</p>` : ""}</div>
+  ${old ? `<div class="alert warn" style="margin-bottom:16px"><div>這題的資料日期是 ${esc(a.data_date)}，${old}。使用前請先看官方來源。</div></div>` : ""}
+  <div class="cols"><div class="stack">
+  ${card("簡單說", `<p class="lead">${refs(a.summary)}</p>`)}
+  ${card("條件和例外", ul(a.conditions))}
+  ${a.changes_2027.length ? card("2027 年新舊制差別", ul(a.changes_2027)) : ""}
+  </div><div class="stack">
+  ${card("準備什麼、去哪辦", ul(a.how))}
+  ${card("官方來源", `<ul>${Object.entries(laws).map(([k, v]) => `<li>${esc(k)}：${v.join("、")}</li>`).join("")}${a.links.map(l => `<li><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title)}</a></li>`).join("")}</ul>`)}
+  ${card("資料日期", `<p>${esc(a.data_date)}。僅供參考，以勞保局核定為準。</p>`)}
+  </div></div>
+  <div class="row" style="margin-top:16px"><button data-go="ask">問別的問題</button><button data-go="list">不是我要問的，看全部題目</button></div>`;
 }
 function list(){
-  const w = $("filter").value.trim(), hit = ANS.filter(a => !w || (a.id + a.question + a.category).toLowerCase().includes(w.toLowerCase()));
-  $("listOut").innerHTML = [...new Set(hit.map(a => a.category))].map(c => `<h2>${esc(c)}</h2><ul class="list">${hit.filter(a => a.category === c).map(a => `<li><button data-go="${a.id.toLowerCase()}"><span>${a.id}</span>${esc(a.question)}</button></li>`).join("")}</ul>`).join("") || `<p style="margin-top:16px">沒有題目符合「${esc(w)}」。</p>`;
+  const w = $("filter").value.trim(), hit = ANS.filter(a => (!cat || a.id[0] === cat) && (!w || (a.id + a.question + a.category).toLowerCase().includes(w.toLowerCase())));
+  const n = Math.max(1, Math.ceil(hit.length / SIZE)); page = Math.min(page, n);
+  $("catSel").value = cat; $("count").textContent = `共 ${hit.length} 題`;
+  $("listOut").innerHTML = hit.slice((page - 1) * SIZE, page * SIZE).map(a => `<tr data-go="${a.id.toLowerCase()}"><td class="id">${a.id}</td><td><button class="link" data-go="${a.id.toLowerCase()}">${esc(a.question)}</button></td><td class="wide">${tag(a)}</td><td class="wide sub">${esc(a.data_date)}</td></tr>`).join("") || `<tr><td colspan="4" class="sub">沒有題目符合「${esc(w)}」。</td></tr>`;
+  $("pages").innerHTML = n < 2 ? "" : `<button data-page="${page - 1}" aria-label="上一頁" ${page === 1 ? "disabled" : ""}>‹</button>` + Array.from({length: n}, (_, i) => `<button data-page="${i + 1}" ${i + 1 === page ? 'aria-current="true"' : ""}>${i + 1}</button>`).join("") + `<button data-page="${page + 1}" aria-label="下一頁" ${page === n ? "disabled" : ""}>›</button>`;
 }
 function show(r, focus){
+  const c = /^cat-([a-e])$/.exec(r); if (c || r === "list"){ cat = c ? c[1].toUpperCase() : ""; page = 1; r = "list"; list(); }
   const id = r.toUpperCase(), isAns = ANS.some(a => a.id === id), v = isAns ? "answer" : VIEWS.includes(r) && r !== "answer" ? r : "ask";
   if (isAns) answer(id);
   if (v === "none") $("noneQ").textContent = asked ? "你問的是：" + asked : "";
   for (const x of VIEWS) $(x).hidden = x !== v;
-  document.querySelectorAll("nav button").forEach(b => b.dataset.go === (isAns || v === "none" ? "ask" : v) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+  const on = isAns ? (asked ? "ask" : "cat-" + id[0].toLowerCase()) : v === "none" ? "ask" : v === "list" && cat ? "cat-" + cat.toLowerCase() : v;
+  document.querySelectorAll(".sider button").forEach(b => b.dataset.go === on || (on.startsWith("cat-") && b.dataset.go === "list" && matchMedia("(max-width:767px)").matches) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   if (focus){ scrollTo(0, 0); $(v).querySelector("h1").focus({preventScroll: true}); }
 }
 function go(r){
@@ -199,10 +255,11 @@ function go(r){
 }
 addEventListener("hashchange", () => show(location.hash.slice(1), true));
 document.addEventListener("click", e => {
-  const b = e.target.closest("[data-go],[data-demo],[data-calc]"); if (!b) return;
+  const b = e.target.closest("[data-go],[data-demo],[data-calc],[data-page]"); if (!b) return;
   if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; asked = q; $("q").value = q; $("pick").hidden = true; go(r.toLowerCase()); }
+  else if (b.dataset.page){ page = +b.dataset.page; list(); $("pages").querySelector("[aria-current]").focus(); }
   else if (b.dataset.calc) calcTab(b.dataset.calc);
-  else { if (b.dataset.go === "list" || b.closest("#list")) asked = ""; go(b.dataset.go); }
+  else { if (/^(list|cat-)/.test(b.dataset.go) || b.closest("#list")) asked = ""; go(b.dataset.go); }
 });
 $("askForm").onsubmit = e => {
   e.preventDefault(); const q = $("q").value.trim();
@@ -211,16 +268,17 @@ $("askForm").onsubmit = e => {
   asked = q; $("asked").textContent = q; $("pick").hidden = false; $("pickSel").focus(); $("pick").scrollIntoView({block: "nearest"});
 };
 $("pickGo").onclick = () => go($("pickSel").value);
-$("filter").oninput = list;
+$("filter").oninput = () => { page = 1; list(); };
+$("catSel").onchange = e => go(e.target.value ? "cat-" + e.target.value.toLowerCase() : "list");
 
 // 試算
 function calcTab(k){
-  document.querySelectorAll("[data-calc]").forEach(b => b.setAttribute("aria-pressed", b.dataset.calc === k));
+  document.querySelectorAll("[data-calc]").forEach(b => b.setAttribute("aria-selected", b.dataset.calc === k));
   $("fPremium").hidden = k !== "premium"; $("fRetire").hidden = k !== "retire"; $("calcOut").innerHTML = "";
 }
 document.querySelectorAll("[data-f]").forEach(g => g.innerHTML = g.dataset.f.split("|").map(f => {
   const [n, label, hint, type] = f.split(":");
-  return `<label>${label}<input id="r_${n}" name="${n}" ${type ? 'type="date"' : 'inputmode="decimal"'}>${hint ? `<small>${hint}</small>` : ""}</label>`;
+  return `<label><span>${label}</span><input id="r_${n}" name="${n}" ${type ? 'type="date"' : 'inputmode="decimal"'}>${hint ? `<small>${hint}</small>` : ""}</label>`;
 }).join(""));
 const read = (f, kind) => { const d = {kind}; for (const i of f.elements) if (i.name) d[i.name] = i.type === "checkbox" ? i.checked : i.value.trim(); return d; };
 async function calc(f, kind){
@@ -228,10 +286,10 @@ async function calc(f, kind){
   if (D){ const s = D.calc[kind]; r = JSON.stringify(d) === f.dataset.sample ? s.result : {draft: 1}; }
   else try { r = await (await fetch("/api/calc", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(d)})).json(); } catch { r = {error: "連不到試算程式，請確認勞保小助手還開著"}; }
   $("calcOut").innerHTML = r.draft ? `<div class="alert warn"><div>你改了數字。草稿不會重算，裝在電腦上的版本才會。</div></div>` : r.error ? `<div class="alert bad"><div>${esc(r.error)}</div></div>` :
-    `<p class="sub">計算基準日 ${esc(r.as_of)}${r.blocks.length > 1 ? "。這幾筆由不同單位給，請分開看" : ""}</p>` + r.blocks.map(b => `<div class="card"><h2 style="margin-top:0">${esc(b.title)}</h2><p class="sub">${esc(b.payer)}</p>` +
-      b.amounts.map(a => `<div class="amt"><span>${esc(a.label)}</span><b>${a.amount.toLocaleString("en-US")} ${esc(a.unit)}</b></div><p class="sub">${esc(a.detail)}</p>`).join("") +
-      b.reasons.map(t => `<div class="alert warn" style="margin-top:12px"><div>${esc(t)}</div></div>`).join("") + b.notes.map(t => `<p class="sub">${esc(t)}</p>`).join("") +
-      `<p class="sub">${b.basis ? `依據：${esc(b.basis)}。資料日期：${esc(b.data_date)}。` : ""}僅供參考，${esc(b.authority)}。</p></div>`).join("");
+    `<p class="sub">計算基準日 ${esc(r.as_of)}${r.blocks.length > 1 ? "。這幾筆由不同單位給，請分開看" : ""}</p>` + r.blocks.map(b => `<div class="card"><header><h2>${esc(b.title)}</h2><span class="sub">${esc(b.payer)}</span></header>` +
+      (b.amounts.length ? `<table><thead><tr><th>項目</th><th class="num">金額</th></tr></thead><tbody>${b.amounts.map(a => `<tr><td>${esc(a.label)}<div class="sub">${esc(a.detail)}</div></td><td class="num"><b>${a.amount.toLocaleString("en-US")} ${esc(a.unit)}</b></td></tr>`).join("")}</tbody></table>` : "") +
+      `<div class="body">${b.reasons.map(t => `<div class="alert warn" style="margin-bottom:8px"><div>${esc(t)}</div></div>`).join("")}${b.notes.map(t => `<p class="sub">${esc(t)}</p>`).join("")}` +
+      `<p class="sub">${b.basis ? `依據：${esc(b.basis)}。資料日期：${esc(b.data_date)}。` : ""}僅供參考，${esc(b.authority)}。</p></div></div>`).join("");
   $("calcOut").scrollIntoView({block: "start"});
 }
 $("fPremium").onsubmit = e => { e.preventDefault(); calc(e.target, "premium"); };
@@ -245,7 +303,10 @@ $("fRetire").onsubmit = e => { e.preventDefault(); calc(e.target, "retire"); };
       f.dataset.sample = JSON.stringify(read(f, k));
     }
   } else try { ANS = await (await fetch("/api/answers")).json(); } catch { $("stage").className = "alert bad"; $("stage").textContent = "讀不到答案，請確認勞保小助手還開著"; }
-  $("chips").innerHTML = DEMO.map((d, i) => `<button type="button" data-demo="${i}">${esc(d[0])}</button>`).join("");
+  $("demo").innerHTML = DEMO.map((d, i) => { const a = ANS.find(x => x.id === d[1]); return `<tr data-demo="${i}"><td><button class="link" data-demo="${i}">${esc(d[0])}</button></td><td class="wide">${a ? `${tag(a)} ${esc(a.question)}` : '<span class="tag">沒有收錄</span>'}</td></tr>`; }).join("");
+  const cats = [...new Map(ANS.map(a => [a.id[0], a.category]))];
+  $("cats").innerHTML = cats.map(([k, c]) => `<button data-go="cat-${k.toLowerCase()}">${esc(c)}</button>`).join("");
+  $("catSel").innerHTML = `<option value="">全部類別</option>` + cats.map(([k, c]) => `<option value="${k}">${esc(c)}</option>`).join("");
   $("pickSel").innerHTML = `<option value="none">沒有收錄</option>` + [...new Set(ANS.map(a => a.category))].map(c => `<optgroup label="${esc(c)}">${ANS.filter(a => a.category === c).map(a => `<option value="${a.id.toLowerCase()}">${a.id} ${esc(a.question)}</option>`).join("")}</optgroup>`).join("");
   list(); show(location.hash.slice(1) || "ask");
 })();
