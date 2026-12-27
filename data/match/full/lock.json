@@ -1,0 +1,11 @@
+{
+ "locked_at": "2026-12-27 09:37:42",
+ "exam_sha256": "5c0b768c4a8b1ad1c55a4d563ec711676358e7c2f91d5c749817b9f962aa8bac",
+ "train_sha256": "0a10ab380b912806e6337369690168933046f5fdb40b75e4674835a25fecde0f",
+ "exam": 100,
+ "dev": 278,
+ "dev_removed": 2,
+ "train": 4532,
+ "train_removed": 1,
+ "train_min_per_id": 59
+}
