@@ -236,9 +236,10 @@ def exam():
     out.write_text(json.dumps(res, ensure_ascii=False, indent=1))
 
 
-a = argparse.ArgumentParser()
-a.add_argument("cmd")
-a.add_argument("args", nargs="*")
-a.add_argument("--round", default="1", choices=["1", "2"])
-a = a.parse_args()
-{"lock": lambda: lock(a.args[0]), "train": train, "dev": lambda: dev(a.args or list(METHODS)), "exam": exam}[a.cmd]()
+if __name__ == "__main__":
+    a = argparse.ArgumentParser()
+    a.add_argument("cmd")
+    a.add_argument("args", nargs="*")
+    a.add_argument("--round", default="1", choices=["1", "2"])
+    a = a.parse_args()
+    {"lock": lambda: lock(a.args[0]), "train": train, "dev": lambda: dev(a.args or list(METHODS)), "exam": exam}[a.cmd]()
