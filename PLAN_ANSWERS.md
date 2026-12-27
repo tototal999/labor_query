@@ -2,7 +2,7 @@
 
 **一句話：常見問題的答案事先寫好並查證，自己訓練的 0.8B 模型只負責聽懂問題、選出題號，不寫答案。**
 
-- 狀態：大綱 Jim 已同意（2026-12-26 17:43「同意，給 agy review」）。S1 完成；S2 完成；S3 的 10 題小試第 1 輪沒通過，Jim 2026-12-27 05:04 決定重練，第 2 輪 09:01 通過（79/80，`outputs/evidence/s3_pilot2_result.md`）；50 題正式訓練 10:12 通過（96/100，硬答 1，`outputs/evidence/s3_full_result.md`）；S4 完成（2026-12-27，雲端 Mac 查詢偏慢，見 `outputs/evidence/s4_result.md`）；S4.1 右下角小幫手完成，v0.2 已放上 GitHub（2026-12-27）；下一步 S5 試用。Windows 測速延後，不擋訓練（Jim 2026-12-27 09:24「win測試先不用管」）。
+- 狀態：大綱 Jim 已同意（2026-12-26 17:43「同意，給 agy review」）。S1 完成；S2 完成；S3 的 10 題小試第 1 輪沒通過，Jim 2026-12-27 05:04 決定重練，第 2 輪 09:01 通過（79/80，`outputs/evidence/s3_pilot2_result.md`）；50 題正式訓練 10:12 通過（96/100，硬答 1，`outputs/evidence/s3_full_result.md`）；S4 完成（2026-12-27，雲端 Mac 查詢偏慢，見 `outputs/evidence/s4_result.md`）；S4.1 右下角小幫手完成，v0.2 已放上 GitHub（2026-12-27）；下一步 S5 試用。家用 Windows 測速 2026-12-27 16:46 通過，最慢 0.52 秒，S3 全部完成。
 - 模型（Jim 2026-12-26 18:00、18:02 決定）：成品必須有模型，而且要自己訓練。訓練 Qwen3.5-0.8B，輸入口語問題，只輸出題號（A01～E11）或「沒收錄」。它不背法規、不寫答案，和 memo 不同。訓練出來的 LoRA 可以放上 repo，原始模型由使用者從官方來源下載。
 - 分享方式（Jim 2026-12-26 17:49、17:50 決定）：在 GitHub 分享原始碼，就用現在的 repo `tototal999/labor_query`，對方下載到自己的電腦安裝使用。不做手機版。
 - 舊計畫 `PLAN.md`（0.8B 記憶模型＋2B）已停止，保留作紀錄。本計畫不使用 memo，也不再訓練它。
@@ -44,7 +44,7 @@
 ### S3 訓練和測配對
 做法見 `docs/S3_DESIGN.md`。
 0.8B 是成品必用的模型。同義詞清單、現成語意模型、沒訓練的 0.8B 只當比較基準，用同一份考題，看得出訓練有沒有用。
-- [ ] **（延後，還沒完成。Jim 2026-12-27 09:24「win測試先不用管」，不擋訓練）** 正式訓練前，先用原始 0.8B 在 Windows 和沒有獨立顯示卡的電腦試跑，2 秒內能回答。不行就先回報 Jim。目前雲端 Windows 1 核心連續查詢 1.62～1.74 秒，剛啟動第一次 2.02 秒，一般家用電腦還沒測，所以還不打勾。證據：`outputs/evidence/s3_speed.md`
+- [x] 正式訓練前，先用原始 0.8B 在 Windows 和沒有獨立顯示卡的電腦試跑，2 秒內能回答。不行就先回報 Jim。Jim 2026-12-27 09:24 決定延後、不擋訓練，所以改在訓練後用訓練好的 0.8B 量。2026-12-27 16:46 在 Jim 的 Windows 11 筆電只用 CPU 查 100 次，最慢 0.52 秒，通過；沒有獨立顯示卡的雲端 Windows 最慢 1.41 秒。證據：`outputs/evidence/s3_speed.md`
 - [x] 先用 10 題小量訓練 0.8B（Jim 2026-12-26 18:36 決定），比較訓練前後，回報 Jim 後再練 50 題。小試用另外出的考題，不動用正式考題；標準在訓練前寫好。2026-12-26 20:03 小考沒通過：對 73 題，但硬答 3 題，超過 2 題。Jim 2026-12-27 決定重練，換新小考，09:01 通過：對 79 題，硬答 1 題。證據：`docs/S3_PILOT.md`、`outputs/evidence/s3_pilot_result.md`、`outputs/evidence/s3_pilot2_result.md`
 - [x] 正式考題 100 題，75 題有收錄、25 題沒收錄，在訓練前鎖定，只跑一次。不由出訓練問法的人出。證據：`data/match/full/lock.json`（2026-12-27 09:37 鎖定，agy 出題），10:12 考一次
 - [x] 訓練檔和練習題都不和正式考題重複或近似。證據：`data/match/full/lock.json`、`outputs/evidence/s3_full_result.md`
@@ -55,7 +55,7 @@
   - 硬答：配到別題，或沒收錄卻給答案。
   - 有收錄卻說沒有，算不正確，但不算硬答。四種結果分開報。
 - [x] 三種比較基準都考同一份題目。證據：`outputs/evidence/s3_full_result.md`
-- [x] 訓練後的模型查一次最多 2 秒。證據：最慢 0.17 秒，Mac M4、16 GB、只用 CPU，`outputs/evidence/s3_full_result.md`。家用 Windows 延後，見上面第一項
+- [x] 訓練後的模型查一次最多 2 秒。證據：最慢 0.17 秒，Mac M4、16 GB、只用 CPU，`outputs/evidence/s3_full_result.md`。家用 Windows 筆電最慢 0.52 秒，`outputs/evidence/s3_speed.md`
 
 ### S4 做網頁
 畫面全部依 Jim 提供的 Ant Design v6 規範做，不偏離（Jim 2026-12-27 09:23「依規範」）：主色 #1677FF、內文 14px、按鈕和輸入框高 32px，手機也一樣。逐項對照見 `docs/UI_DESIGN.md`，正式版照現在的 `src/answers_web/index.html` 做。不加 React 或 antd 套件，安裝才簡單。
