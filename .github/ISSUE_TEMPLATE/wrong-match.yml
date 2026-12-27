@@ -21,3 +21,14 @@ body:
     attributes:
       label: 應該是哪一題
       placeholder: 題號，或「應該要說沒有收錄」
+  - type: dropdown
+    id: installed
+    attributes:
+      label: 是你自己安裝成功的嗎
+      options:
+        - 是，照說明自己裝好的
+        - 自己裝，但中間卡住過
+        - 別人幫我裝的，或用別人的電腦
+        - 沒有裝成功
+    validations:
+      required: true

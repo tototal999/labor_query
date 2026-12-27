@@ -19,7 +19,7 @@
 
 ## 目前狀態
 
-試用版。50 題答案、小模型、網頁和安裝檔都完成，正在找人試用。版本變更見 [CHANGELOG.md](CHANGELOG.md)，計畫和證據見 [PLAN_ANSWERS.md](PLAN_ANSWERS.md)。
+試用版。50 題答案、小模型、網頁和安裝檔都完成，正在公開試用，歡迎[回報試用結果](https://github.com/tototal999/labor_query/issues/new?template=trial.yml)，答對、答錯都有幫助。版本變更見 [CHANGELOG.md](CHANGELOG.md)，計畫和證據見 [PLAN_ANSWERS.md](PLAN_ANSWERS.md)。
 
 答案的資料日期是 2026-12-26。跨到新年度，或超過半年沒有重新核對，畫面會自動提醒可能過期。
 
@@ -72,7 +72,7 @@
 
 ## 一起改進
 
-最需要的是三種回報：**答案錯了或過期、問題配錯題、安裝卡住**。請到 [Issues](https://github.com/tototal999/labor_query/issues) 選對應的範本，不要寫個人資料。想改內容或程式，先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+最需要的是四種回報：**試用結果、答案錯了或過期、問題配錯題、安裝卡住**。請到 [Issues](https://github.com/tototal999/labor_query/issues) 選對應的範本，不要寫個人資料。想改內容或程式，先看 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ## 授權
 

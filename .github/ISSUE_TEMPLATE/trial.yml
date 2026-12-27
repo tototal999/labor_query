@@ -1,0 +1,36 @@
+name: 試用回報
+description: 用過就可以回報，答對、答錯都有幫助
+title: "[試用] "
+body:
+  - type: dropdown
+    id: installed
+    attributes:
+      label: 是你自己安裝成功的嗎
+      options:
+        - 是，照說明自己裝好的
+        - 自己裝，但中間卡住過
+        - 別人幫我裝的，或用別人的電腦
+        - 沒有裝成功
+    validations:
+      required: true
+  - type: textarea
+    id: questions
+    attributes:
+      label: 你問了哪些問題（原句），答得對不對
+      description: 一行一題，錯字請保留。請先拿掉姓名、公司名稱和其他個人資料。
+      placeholder: |
+        （你打的原句）→ 對
+        （你打的原句）→ 不對，它給了 A01
+        （你打的原句）→ 它說沒有收錄
+    validations:
+      required: true
+  - type: textarea
+    id: stuck
+    attributes:
+      label: 安裝或使用時卡在哪裡
+      description: 沒有卡住可以不填。
+  - type: input
+    id: computer
+    attributes:
+      label: 電腦和版本
+      placeholder: 例如 Windows 11、記憶體 16 GB、v0.2.1
