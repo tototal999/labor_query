@@ -2,7 +2,7 @@
 
 **一句話：常見問題的答案事先寫好並查證，自己訓練的 0.8B 模型只負責聽懂問題、選出題號，不寫答案。**
 
-- 狀態：大綱 Jim 已同意（2026-12-26 17:43「同意，給 agy review」）。S1 完成；S2 完成；S3 的 10 題小試第 1 輪沒通過，Jim 2026-12-27 05:04 決定重練，第 2 輪 09:01 通過（79/80，`outputs/evidence/s3_pilot2_result.md`）；50 題正式訓練 10:12 通過（96/100，硬答 1，`outputs/evidence/s3_full_result.md`）；接著做 S4。Windows 測速延後，不擋訓練（Jim 2026-12-27 09:24「win測試先不用管」）。
+- 狀態：大綱 Jim 已同意（2026-12-26 17:43「同意，給 agy review」）。S1 完成；S2 完成；S3 的 10 題小試第 1 輪沒通過，Jim 2026-12-27 05:04 決定重練，第 2 輪 09:01 通過（79/80，`outputs/evidence/s3_pilot2_result.md`）；50 題正式訓練 10:12 通過（96/100，硬答 1，`outputs/evidence/s3_full_result.md`）；S4 完成（2026-12-27，雲端 Mac 查詢偏慢，見 `outputs/evidence/s4_result.md`）；下一步 S5 試用。Windows 測速延後，不擋訓練（Jim 2026-12-27 09:24「win測試先不用管」）。
 - 模型（Jim 2026-12-26 18:00、18:02 決定）：成品必須有模型，而且要自己訓練。訓練 Qwen3.5-0.8B，輸入口語問題，只輸出題號（A01～E11）或「沒收錄」。它不背法規、不寫答案，和 memo 不同。訓練出來的 LoRA 可以放上 repo，原始模型由使用者從官方來源下載。
 - 分享方式（Jim 2026-12-26 17:49、17:50 決定）：在 GitHub 分享原始碼，就用現在的 repo `tototal999/labor_query`，對方下載到自己的電腦安裝使用。不做手機版。
 - 舊計畫 `PLAN.md`（0.8B 記憶模型＋2B）已停止，保留作紀錄。本計畫不使用 memo，也不再訓練它。
@@ -60,11 +60,11 @@
 ### S4 做網頁
 畫面全部依 Jim 提供的 Ant Design v6 規範做，不偏離（Jim 2026-12-27 09:23「依規範」）：主色 #1677FF、內文 14px、按鈕和輸入框高 32px，手機也一樣。逐項對照見 `docs/UI_DESIGN.md`，正式版照現在的 `src/answers_web/index.html` 做。不加 React 或 antd 套件，安裝才簡單。
 - [x] 畫面草稿給 Jim 看過：提問、答案、沒收錄、試算。配對還沒訓練好，草稿由人選題代替。證據：`src/answers_web/index.html`；Jim 2026-12-27 09:18 要求照規範重新設計，重做後 09:23 回「依規範」
-- [ ] 下載後在自己的電腦開網頁使用，Mac 和 Windows 都能照 README 裝好、執行。證據：兩種系統各一份安裝紀錄和截圖；（agy）要在沒裝過本專案的乾淨環境測
-- [ ] 配不到時明說沒有收錄，並附官方管道。證據：截圖
-- [ ] 併入現有試算。證據：和 `src/retire_calc.py` 的結果比對；（agy）負數、非數字等錯誤輸入會被擋下
-- [ ] 每題標「僅供參考，以勞保局核定為準」。證據：逐題檢查結果
-- [ ] （agy）答案超過半年沒核對，或跨到新年度時，畫面自動提醒可能過期。證據：改日期測試的截圖
+- [x] 下載後在自己的電腦開網頁使用，Mac 和 Windows 都能照 README 裝好、執行。證據：`outputs/evidence/s4_result.md`、`outputs/evidence/s4_install/`；（agy）要在沒裝過本專案的乾淨環境測
+- [x] 配不到時明說沒有收錄，並附官方管道。證據：`outputs/evidence/s4_install/*/pc_none.png`
+- [x] 併入現有試算。證據：13 組和 `src/retire_calc.py` 一致，`outputs/evidence/s4_result.md`；（agy）負數、非數字等錯誤輸入會被擋下
+- [x] 每題標「僅供參考，以勞保局核定為準」。證據：50 題逐題檢查，`outputs/evidence/s4_result.md`
+- [x] （agy）答案超過半年沒核對，或跨到新年度時，畫面自動提醒可能過期。證據：`outputs/evidence/s4_install/*/stale_2027-01-01.png`、`outputs/evidence/s4_result.md`
 
 ### S5 試用
 - [ ] 5 位家人朋友實際問過，答不到和配錯的問題都記下來。證據：試用紀錄（不記個人資料）
