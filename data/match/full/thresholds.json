@@ -1,0 +1,82 @@
+{
+ "trained": {
+  "th": [
+   0.0,
+   0.3
+  ],
+  "dev": {
+   "right": 269,
+   "hard": 3,
+   "none_answered": 0,
+   "missed": 6,
+   "n": 278
+  },
+  "dev_no_threshold": {
+   "right": 271,
+   "hard": 5,
+   "none_answered": 1,
+   "missed": 2,
+   "n": 278
+  }
+ },
+ "untrained": {
+  "th": [
+   0.4935,
+   0.3
+  ],
+  "dev": {
+   "right": 86,
+   "hard": 3,
+   "none_answered": 0,
+   "missed": 189,
+   "n": 278
+  },
+  "dev_no_threshold": {
+   "right": 44,
+   "hard": 233,
+   "none_answered": 77,
+   "missed": 1,
+   "n": 278
+  }
+ },
+ "words": {
+  "th": [
+   0.6,
+   0.2
+  ],
+  "dev": {
+   "right": 158,
+   "hard": 3,
+   "none_answered": 0,
+   "missed": 117,
+   "n": 278
+  },
+  "dev_no_threshold": {
+   "right": 141,
+   "hard": 137,
+   "none_answered": 78,
+   "missed": 0,
+   "n": 278
+  }
+ },
+ "bge": {
+  "th": [
+   0.725,
+   0.05
+  ],
+  "dev": {
+   "right": 146,
+   "hard": 2,
+   "none_answered": 0,
+   "missed": 130,
+   "n": 278
+  },
+  "dev_no_threshold": {
+   "right": 138,
+   "hard": 140,
+   "none_answered": 78,
+   "missed": 0,
+   "n": 278
+  }
+ }
+}
