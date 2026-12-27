@@ -28,7 +28,7 @@ outputs/logs/
 outputs/backup/
 outputs/runs/*.log
 
-# 舊 DeepSeek 語料的抽查紀錄，不放 repo（Jim 2026-12-26：舊的不要了）
+# 舊 DeepSeek 語料的抽查紀錄，不放 repo（專案主人 2026-12-26：舊的不要了）
 outputs/runs/manual_spotcheck_50.md
 outputs/runs/roundtrip_check.jsonl
 outputs/runs/smoke/

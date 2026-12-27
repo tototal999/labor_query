@@ -515,7 +515,7 @@ def blocked(scope: str) -> Result | None:
 
 
 def answer_by_search(question: str, retriever: LaborRetriever, as_of: str | None = None) -> Result:
-    """不用模型（Jim 2026-12-26 選定）：照全文搜尋的分數列規定，前三條放最上面，原句照抄。"""
+    """不用模型（專案主人 2026-12-26 選定）：照全文搜尋的分數列規定，前三條放最上面，原句照抄。"""
     if early := precheck(question):
         return early
     ev = gather(retriever, question, as_of)

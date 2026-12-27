@@ -28,7 +28,7 @@ LOCKED = {"check_20c.jsonl": "9711f332956dac151a268b4c2a52f670a678aa40a3d4b73955
           "check_20b.jsonl": "5e455f735708d13db020a5f4d0242ca1a5d9c1dd0d1e94305c5ad6a29b096ce0",  # P9.6 只跑一次
           "check_20.jsonl": "1c13da26b54e313e171d35e96ea74b30f5d1a8b3fdffcb60b7c521602c6fe0a3",  # P9.4 只跑一次
           "test_50b.jsonl": "50b5a9228a30a28a3caac0ae3ce25834d9d7fcc11cb801cdf34f0821e57177e4",
-          # agy 代審後先鎖定，等 Jim 核定（P8.9）
+          # agy 代審後先鎖定，等專案主人核定（P8.9）
           "accept_retire_24.jsonl": "b1373e3b98cdfd509d81fe004f7b6cd11e1b939d4d0505a0f36230238866e47c",
           "accept_ins_batch1_24.jsonl": "39927a089799d87e14544ee57df666e2a444a286fde797ff54ff6ff807de61ad"}
 TEST_COUNTS = {"article": 10, "contrast": 10, "cross_doc": 20, "out_of_scope": 10}
@@ -78,7 +78,7 @@ def auto_check_item(item: dict[str, Any], result_dict: dict[str, Any]) -> dict[s
     default_status = "INTERCEPT" if item["type"] == "out_of_scope" else "ANSWER"
     expected_status = item.get("expected_status", default_status)
 
-    # 只供參考：漏條號或漏來源不影響 PASS（Jim 2026-12-25）
+    # 只供參考：漏條號或漏來源不影響 PASS（專案主人 2026-12-25）
     source_match: bool | None = None
     if item.get("expected_sources"):
         source_match = set(item["expected_sources"]) <= set(result_dict["cited_sources"])
