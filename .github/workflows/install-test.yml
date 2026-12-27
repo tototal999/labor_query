@@ -45,7 +45,8 @@ jobs:
         run: |
           cd "下載 test/app"
           P=.app/venv/bin/python; [ -x "$P" ] || P=.app/venv/Scripts/python.exe
-          "$P" tools/check_app.py 8782 2>&1 | tee ../../check.log
+          (sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize || systeminfo) 2>/dev/null | head -40 > ../../machine.log
+          "$P" tools/check_app.py 8782 --speed-report 2>&1 | tee ../../check.log
           node tools/ui/screens.mjs http://127.0.0.1:8782 ../../shots 2>&1 | tee ../../screens.log
           grep -q 全部通過 ../../check.log && grep -q 全部通過 ../../screens.log
       - uses: actions/upload-artifact@v6
