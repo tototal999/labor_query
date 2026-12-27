@@ -99,6 +99,20 @@ def main():
         add(rows, "NONE", join(rnd.choice(allctx), q), "組合")
     lead(rows)
     out += rows
+    # 審稿後的逐句修正：null 是刪除，其他是 [題號, 改寫後的句子]
+    fix = json.loads((Path(__file__).parent / "review_fixes50.json").read_text())
+    miss = set(fix) - {r["q"] for r in out}
+    assert not miss, miss
+    done, seen = [], set()
+    for r in out:
+        if r["q"] in fix:
+            if fix[r["q"]] is None:
+                continue
+            r["id"], r["q"] = fix[r["q"]]
+        if norm(r["q"]) not in seen:
+            seen.add(norm(r["q"]))
+            done.append(r)
+    out = done
     d = ROOT / "data/match/full"
     d.mkdir(parents=True, exist_ok=True)
     (d / "train.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in out))
