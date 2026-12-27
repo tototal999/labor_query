@@ -95,12 +95,21 @@ tbody tr[data-go],tbody tr[data-demo]{cursor:pointer}td.id{width:72px;white-spac
 .lead{font-size:16px;line-height:24px}
 .plain{list-style:none;padding:0}.plain li{margin:0;padding:12px 0;border-bottom:1px solid var(--outline2)}.plain li:first-child{padding-top:0}.plain li:last-child{border:0;padding-bottom:0}
 footer.end{color:var(--text2);margin-top:24px}
+/* 右下角小幫手：淡黃底，陰影用 Ant Design 的浮層陰影 */
+.fab,.bot{position:fixed;right:24px;z-index:5;background:var(--warning-bg);border:1px solid var(--warning-border);box-shadow:0 6px 16px 0 rgba(0,0,0,.08),0 3px 6px -4px rgba(0,0,0,.12),0 9px 28px 8px rgba(0,0,0,.05)}
+.fab{bottom:24px;width:48px;height:48px;padding:0;display:grid;place-items:center}.fab:hover{background:var(--warning-bg);border-color:var(--warning)}
+.bot{bottom:88px;width:376px;height:560px;max-height:calc(100vh - 112px);display:flex;flex-direction:column;border-radius:8px}
+.bot>header{display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--warning-border)}.bot>header button{margin-left:auto;width:32px;padding:0;border:0;background:none;color:var(--text2)}
+.log{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:16px}
+.me{align-self:flex-end;max-width:85%;background:var(--primary-bg);border-radius:8px;padding:8px 12px}
+.it{align-self:flex-start;max-width:92%;background:var(--surface);border:1px solid var(--warning-border);border-radius:8px;padding:8px 12px}.it p{margin:4px 0 8px}
+.say{padding:12px 16px;border-top:1px solid var(--warning-border)}.say p{margin-top:8px;font-size:12px;line-height:20px}
 @media(max-width:991px){.cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:767px){
 .head{position:static;height:48px;padding:0 16px}.head .sub{display:none}
 .shell{display:block}.sider{top:0;z-index:2;height:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border:0;border-bottom:1px solid var(--outline2)}
 .sider button{justify-content:center;margin:0;padding:0 8px}.sider .cat{display:none}
-main{padding:16px}
+main{padding:16px 16px 88px}.bot{left:16px;right:16px;width:auto;height:520px}.fab{right:16px}
 .wide{display:none}.tools{grid-template-columns:minmax(0,1fr)}.pages{justify-content:center;gap:4px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -193,6 +202,23 @@ main{padding:16px}
   <footer class="end">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。</footer>
 </main>
 </div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cat" viewBox="0 0 128 128"><g stroke="#5b4a48" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M98 108c20 2 26-16 16-25-5-4-10 0-8 5 3 6-2 11-10 9" fill="#8d8593"/>
+<path d="M40 76c-10 12-14 26-12 38 1 4 4 6 8 6h56c4 0 7-2 8-6 2-12-2-26-12-38z" fill="#fff"/>
+<path d="M22 48C18 30 19 14 24 9c4-3 20 6 27 14 8-2 18-2 26 0 7-8 23-17 27-14 5 5 6 21 2 39 2 26-16 38-42 38S20 74 22 48z" fill="#fff"/>
+<path d="M52 23C45 15 28 6 24 9c-5 5-6 21-2 39 10 0 27-6 30-25z" fill="#8d8593"/><path d="M76 23c7-8 24-17 28-14 5 5 6 21 2 39-10 0-27-6-30-25z" fill="#ffc78a"/>
+<path d="M54 120v-9M74 120v-9" fill="none"/></g>
+<ellipse cx="45" cy="55" rx="6" ry="7.500" fill="#3c3034"/><ellipse cx="83" cy="55" rx="6" ry="7.500" fill="#3c3034"/><circle cx="47" cy="52" r="2.500" fill="#fff"/><circle cx="85" cy="52" r="2.500" fill="#fff"/>
+<ellipse cx="35" cy="67" rx="6.500" ry="4" fill="#ffb3b3"/><ellipse cx="93" cy="67" rx="6.500" ry="4" fill="#ffb3b3"/>
+<path d="M60.500 62h7l-3.500 4z" fill="#ee7f86" stroke="#ee7f86" stroke-width="2" stroke-linejoin="round"/><path d="M64 67c0 4-3 6-6 6s-5-1-5-3M64 67c0 4 3 6 6 6s5-1 5-3" fill="none" stroke="#5b4a48" stroke-width="3" stroke-linecap="round"/>
+<path d="M44 86c12 5 28 5 40 0" fill="none" stroke="#1677ff" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="93" r="5.500" fill="#ffd666" stroke="#5b4a48" stroke-width="2.500"/></symbol></svg>
+<div id="bot" class="bot" role="dialog" aria-label="小幫手" hidden>
+  <header><svg width="40" height="40" aria-hidden="true"><use href="#cat"/></svg><h2>小幫手</h2><button id="botX" aria-label="關閉小幫手">✕</button></header>
+  <div class="log" id="log" role="log" tabindex="0" aria-label="對話"><div class="it">你好，可以直接打問題，我幫你找標準答案。</div></div>
+  <form class="say" id="botForm"><div class="ask"><input id="botQ" autocomplete="off" maxlength="200" aria-label="問題" placeholder="打一句話問問看"><button class="main">送出</button></div>
+  <div class="err" id="botErr" role="alert"></div><p class="sub">僅供參考，以勞保局核定為準。</p></form>
+</div>
+<button id="fab" class="fab" aria-label="小幫手" aria-controls="bot" aria-expanded="false" hidden><svg width="40" height="40" aria-hidden="true"><use href="#cat"/></svg></button>
 
 <script>
 {
@@ -259,14 +285,19 @@ document.addEventListener("click", e => {
   if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; $("q").value = q; $("pick").hidden = true; if (D){ asked = q; go(r.toLowerCase()); } else ask(q); }
   else if (b.dataset.page){ page = +b.dataset.page; list(); $("pages").querySelector("[aria-current]").focus(); }
   else if (b.dataset.calc) calcTab(b.dataset.calc);
+  else if (b.closest("#bot")){ asked = b.dataset.q || ""; botOpen(false); go(b.dataset.go); }
   else { if (/^(list|cat-)/.test(b.dataset.go) || b.closest("#list")) asked = ""; go(b.dataset.go); }
 });
+// 「問問題」頁和小幫手都用這裡問小模型，選到的題目才會一樣
+async function match(q){
+  try { return await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({q})})).json(); } catch { return {error: "連不到小模型，請確認勞保小助手還開著"}; }
+}
 let busy = false;
 async function ask(q){
   if (busy) return;
-  const b = document.querySelector("#askForm .main"); let r;
+  const b = document.querySelector("#askForm .main");
   busy = b.disabled = true; b.textContent = "查詢中"; $("qErr").textContent = "";
-  try { r = await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({q})})).json(); } catch { r = {error: "連不到小模型，請確認勞保小助手還開著"}; }
+  const r = await match(q);
   busy = b.disabled = false; b.textContent = "送出";
   if (r.error){ $("qErr").textContent = r.error; return; }
   asked = q; go(r.id.toLowerCase());
@@ -281,6 +312,25 @@ $("askForm").onsubmit = e => {
 $("pickGo").onclick = () => go($("pickSel").value);
 $("filter").oninput = () => { page = 1; list(); };
 $("catSel").onchange = e => go(e.target.value ? "cat-" + e.target.value.toLowerCase() : "list");
+
+// 右下角小幫手：對話只留在這個網頁裡，重新整理就清掉
+function botOpen(on){ $("bot").hidden = !on; $("fab").setAttribute("aria-expanded", on); if (on) $("botQ").focus(); }
+$("fab").onclick = () => botOpen($("bot").hidden);
+$("botX").onclick = () => { botOpen(false); $("fab").focus(); };
+$("bot").onkeydown = e => { if (e.key === "Escape" && !e.isComposing) $("botX").click(); };
+function say(cls, html){ const d = document.createElement("div"); d.className = cls; d.innerHTML = html; $("log").append(d); $("log").scrollTop = $("log").scrollHeight; return d; }
+$("botForm").onsubmit = async e => {
+  e.preventDefault(); const q = $("botQ").value.trim(), b = $("botForm").querySelector(".main");
+  if (b.disabled) return;
+  $("botErr").textContent = q ? "" : "請先打問題"; $("botQ").setAttribute("aria-invalid", !q); $("botQ").focus();
+  if (!q) return;
+  say("me", esc(q)); $("botQ").value = ""; b.disabled = true;
+  const d = say("it", "查詢中"), r = await match(q), a = ANS.find(x => x.id === r.id), old = a && stale(a.data_date, today());
+  b.disabled = false;
+  d.innerHTML = r.error ? esc(r.error) : a ? `<strong>${esc(a.question)}</strong><p>${refs(a.summary)}</p>${old ? `<p class="sub">資料日期是 ${esc(a.data_date)}，${old}。</p>` : ""}<button class="link" data-go="${a.id.toLowerCase()}" data-q="${esc(q)}">看完整答案和官方來源</button>` :
+    `<strong>這個問題沒有收錄</strong><p>薪水、加班、休假、資遣打 1955。勞保、就保、勞退打勞保局 02-2396-1266。</p><button class="link" data-go="none" data-q="${esc(q)}">看其他聯絡方式</button>`;
+  $("log").scrollTop = d.offsetTop - $("log").offsetTop - 16;
+};
 
 // 試算
 function calcTab(k){
@@ -319,6 +369,7 @@ $("fRetire").onsubmit = e => { e.preventDefault(); calc(e.target, "retire"); };
   $("cats").innerHTML = cats.map(([k, c]) => `<button data-go="cat-${k.toLowerCase()}">${esc(c)}</button>`).join("");
   $("catSel").innerHTML = `<option value="">全部類別</option>` + cats.map(([k, c]) => `<option value="${k}">${esc(c)}</option>`).join("");
   $("pickSel").innerHTML = `<option value="none">沒有收錄</option>` + [...new Set(ANS.map(a => a.category))].map(c => `<optgroup label="${esc(c)}">${ANS.filter(a => a.category === c).map(a => `<option value="${a.id.toLowerCase()}">${a.id} ${esc(a.question)}</option>`).join("")}</optgroup>`).join("");
+  $("fab").hidden = !!D; // 草稿沒有接小模型，不放小幫手
   list(); show(location.hash.slice(1) || "ask");
 })();
 }
