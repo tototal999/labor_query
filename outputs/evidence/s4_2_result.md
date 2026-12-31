@@ -18,3 +18,8 @@
 - 答案：50 題自動檢查沒有沒過的項目，241 個官方連結重新開過（`s2_checks.md`）。
 - 畫面和 100 題選題：Mac mini M4 全部通過（`s4_2/screens_mac.log`、`s4_2/check_app_mac.log`）。包含上一頁、下一頁、重新整理和點相關題號。
 - 資料日期維持 2026-12-26，過期提醒沒有放寬。
+
+## 試裝和發布
+- 全新的 Windows 和 Mac 雲端電腦各裝一次，功能、畫面和 100 題選題全部通過（[Actions 52906408101](https://github.com/tototal999/labor_query/actions/runs/52906408101)，紀錄在 `s4_2/windows`、`s4_2/macos`）。
+- 雲端電腦的速度：Windows 一般 0.70 秒、最慢 0.87 秒；Mac 一般 0.50 秒、最慢 3.56 秒，100 次裡有 3 次超過 2 秒。實機的 Mac mini M4 最慢 0.17 秒。
+- [v0.2.2](https://github.com/tototal999/labor_query/releases/tag/v0.2.2) 對應提交 33f5908，壓縮檔 18 個檔案和提交內容相同。不用登入下載後，SHA-256 相同：`2c59ad96885ce43b644a4daa5e8d2ead47138dbb11443b2c9021f4dcfc1609a3`。
