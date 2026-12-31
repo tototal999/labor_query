@@ -2,6 +2,7 @@
 name: bench-windows
 on:
   push:
+    branches: [main]
     paths: [".github/workflows/bench-windows.yml", "tools/bench/**"]
   workflow_dispatch:
 permissions:

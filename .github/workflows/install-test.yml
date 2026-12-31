@@ -2,6 +2,7 @@
 name: install-test
 on:
   push:
+    branches: [main]
     paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "speed.bat", "tools/pack_app.py", "requirements-app.txt", "src/answers_app.py", "src/matcher.py", "src/retire_calc.py", "src/answers_web/**", "data/answers/answers.json", "models/match50/**"]
   workflow_dispatch:
 permissions:

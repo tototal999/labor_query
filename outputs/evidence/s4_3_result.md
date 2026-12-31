@@ -24,3 +24,9 @@
 | 其他網站送來的提問和試算、換網址名稱連入 | 都回 403 |
 
 畫面和功能檢查全部通過：`s4_3/screens_mac.log`、`s4_3/check_app_mac.log`。
+
+## 試裝和發布
+- 全新的 Windows 和 Mac 雲端電腦各裝一次，全部通過，包含重複開啟（[Actions 52907448554](https://github.com/tototal999/labor_query/actions/runs/52907448554)，紀錄在 `s4_3/windows`、`s4_3/macos`）。
+- 答案、試算和打包的自動檢查通過（[Actions 52907448573](https://github.com/tototal999/labor_query/actions/runs/52907448573)）。
+- [v0.2.3](https://github.com/tototal999/labor_query/releases/tag/v0.2.3) 對應提交 d911257，壓縮檔 18 個檔案和提交內容相同。不用登入下載後，SHA-256 相同：`ce2bd83281bf0391517f35cb63f52b093549e3812520210a4513f50aa05ec261`。
+- Windows 的更新步驟還沒有在實機上做過，只在 Mac 實際更新過一次。
