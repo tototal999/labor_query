@@ -1,0 +1,25 @@
+# 改答案或程式時的快速檢查，不下載模型
+name: checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: 答案的條號、算例、金額，以及自動產生的檔案有沒有手改
+        run: |
+          python tools/answers/build.py
+          git diff --exit-code data/answers/answers.json docs/ANSWERS.md
+      - name: 試算
+        run: python tests/test_calc.py
+      - name: 打包，檢查版本號、金鑰和個人資料
+        run: python tools/pack_app.py

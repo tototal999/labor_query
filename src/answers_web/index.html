@@ -199,7 +199,7 @@ main{padding:16px 16px 88px}.bot{left:16px;right:16px;width:auto;height:520px}.f
     </form>
     <div id="calcOut" class="stack" style="margin-top:16px" aria-live="polite"></div>
   </section>
-  <footer class="end">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。</footer>
+  <footer class="end">僅供參考，以勞保局核定和主管機關的說明為準。個案請問當地勞工局（處）。<br>版本 __VERSION__。答錯、配錯或用起來順利，都歡迎<a href="https://github.com/tototal999/labor_query/issues/new/choose" target="_blank" rel="noopener noreferrer">到 GitHub 回報</a>（會連到網路，請不要寫個人資料）。</footer>
 </main>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="cat" viewBox="0 0 128 128"><g stroke="#5b4a48" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
@@ -214,7 +214,7 @@ main{padding:16px 16px 88px}.bot{left:16px;right:16px;width:auto;height:520px}.f
 <path d="M44 86c12 5 28 5 40 0" fill="none" stroke="#1677ff" stroke-width="6" stroke-linecap="round"/><circle cx="64" cy="93" r="5.500" fill="#ffd666" stroke="#5b4a48" stroke-width="2.500"/></symbol></svg>
 <div id="bot" class="bot" role="dialog" aria-label="小幫手" hidden>
   <header><svg width="40" height="40" aria-hidden="true"><use href="#cat"/></svg><h2>小幫手</h2><button id="botX" aria-label="關閉小幫手">✕</button></header>
-  <div class="log" id="log" role="log" tabindex="0" aria-label="對話"><div class="it">你好，可以直接打問題，我幫你找標準答案。</div></div>
+  <div class="log" id="log" role="log" tabindex="0" aria-label="對話"><div class="it">你好，可以直接打問題，我幫你找標準答案。我一次只看一句，不記得上一句，請把問題打完整。</div></div>
   <form class="say" id="botForm"><div class="ask"><input id="botQ" autocomplete="off" maxlength="200" aria-label="問題" placeholder="打一句話問問看"><button class="main">送出</button></div>
   <div class="err" id="botErr" role="alert"></div><p class="sub">僅供參考，以勞保局核定為準。</p></form>
 </div>
@@ -260,7 +260,9 @@ function answer(id){
   <div class="row" style="margin-top:16px"><button data-go="ask">問別的問題</button><button data-go="list">不是我要問的，看全部題目</button></div>`;
 }
 function list(){
-  const w = $("filter").value.trim(), hit = ANS.filter(a => (!cat || a.id[0] === cat) && (!w || (a.id + a.question + a.category).toLowerCase().includes(w.toLowerCase())));
+  const w = $("filter").value.trim(), has = t => t.toLowerCase().includes(w.toLowerCase()), title = a => has(a.id + a.question + a.category);
+  // 也查答案內容；題目名稱符合的排前面
+  const all = ANS.filter(a => (!cat || a.id[0] === cat) && (title(a) || has([a.summary, ...a.conditions, ...a.changes_2027, ...a.how].join("\n")))), hit = [...all.filter(title), ...all.filter(a => !title(a))];
   const n = Math.max(1, Math.ceil(hit.length / SIZE)); page = Math.min(page, n);
   $("catSel").value = cat; $("count").textContent = `共 ${hit.length} 題`;
   $("listOut").innerHTML = hit.slice((page - 1) * SIZE, page * SIZE).map(a => `<tr data-go="${a.id.toLowerCase()}"><td class="id">${a.id}</td><td><button class="link" data-go="${a.id.toLowerCase()}">${esc(a.question)}</button></td><td class="wide">${tag(a)}</td><td class="wide sub">${esc(a.data_date)}</td></tr>`).join("") || `<tr><td colspan="4" class="sub">沒有題目符合「${esc(w)}」。</td></tr>`;

@@ -2,7 +2,7 @@
 name: install-test
 on:
   push:
-    paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "speed.bat", "tools/pack_app.py", "requirements-app.txt"]
+    paths: [".github/workflows/install-test.yml", "start.bat", "start.command", "speed.bat", "tools/pack_app.py", "requirements-app.txt", "src/answers_app.py", "src/matcher.py", "src/retire_calc.py", "src/answers_web/**", "data/answers/answers.json", "models/match50/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,6 +39,12 @@ jobs:
         run: |
           for i in $(seq 120); do curl -sf http://127.0.0.1:8782/ > /dev/null && break; grep -q -e FAILED -e 沒有完成 install.log && break; sleep 10; done
           cat install.log; curl -sf http://127.0.0.1:8782/ > /dev/null
+      - name: 再開一次，會說已經在執行，不會出錯
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/下載 test/labor_helper"
+          if [ "$RUNNER_OS" = Windows ]; then cmd //c "start.bat --no-browser" | tee "$GITHUB_WORKSPACE/again.log"; else bash start.command --no-browser | tee "$GITHUB_WORKSPACE/again.log"; fi
+          grep -q 已經在執行 "$GITHUB_WORKSPACE/again.log"
       - name: 檢查功能
         shell: bash
         env:

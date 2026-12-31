@@ -7,14 +7,20 @@
 """
 import argparse
 import json
+import os
+import shutil
 import threading
+import urllib.error
+import urllib.request
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 import retire_calc
-from matcher import Matcher
+from matcher import Matcher, download
+
+VERSION = "0.2.3"  # 要和 CHANGELOG.md 最上面一版相同，打包時會檢查
 
 ROOT = Path(__file__).resolve().parent.parent
 FILES = {"/": (ROOT / "src/answers_web/index.html", "text/html; charset=utf-8"),
@@ -42,14 +48,28 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def allowed(self) -> bool:
+        """只接受這個程式自己的網頁。其他網站就算知道網址，也不能叫它做事或讀內容。"""
+        port = self.server.server_address[1]
+        hosts = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        origin = self.headers.get("Origin")
+        ok = self.headers.get("Host") in hosts and (origin is None or origin in {f"http://{h}" for h in hosts})
+        if not ok:
+            self.send(403, b"forbidden", "text/plain")
+        return ok
+
     def do_GET(self) -> None:  # noqa: N802
+        if not self.allowed():
+            return
         path, ctype = FILES.get(urlparse(self.path).path, (None, None))
         if path:
-            self.send(200, path.read_bytes(), ctype)
+            self.send(200, path.read_bytes().replace(b"__VERSION__", f"v{VERSION}".encode()), ctype)
         else:
             self.send(404, b"not found", "text/plain")
 
     def do_POST(self) -> None:  # noqa: N802
+        if not self.allowed():
+            return
         work = {"/api/calc": retire_calc.calculate, "/api/ask": ask}.get(urlparse(self.path).path)
         if not work:
             self.send(404, b"not found", "text/plain")
@@ -72,15 +92,42 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    allow_reuse_address = os.name != "nt"  # Windows 開著這個設定，會讓兩個程式同時占用同一個埠
+
+
+def already_open(url: str) -> str:
+    """埠被占用時，看是不是勞保小助手自己。回傳 yes、starting（還在下載或載入）或 other。"""
+    try:
+        with urllib.request.urlopen(url, timeout=3) as r:
+            return "yes" if "<title>勞保小助手" in r.read().decode("utf-8", "replace") else "other"
+    except TimeoutError:
+        return "starting"
+    except (urllib.error.URLError, OSError) as e:
+        return "starting" if isinstance(getattr(e, "reason", e), TimeoutError) else "other"
+
+
+def prepare() -> None:
+    """第一次使用時下載模型；失敗就用中文說明原因。"""
+    try:
+        download()
+    except Exception as e:  # noqa: BLE001
+        free = shutil.disk_usage(ROOT).free / 1e9
+        why = (f"硬碟只剩 {free:.1f} GB，請先空出 6 GB。" if free < 2.5 else
+               "請確認電腦有連上網路。公司或學校的網路可能會擋，可以換家裡的網路或手機熱點。")
+        print(f"\n模型沒有下載完成。{why}\n之後再開一次就會接著下載。\n（給回報用：{type(e).__name__}）", flush=True)
+        raise SystemExit(1) from None
+
+
 def speed() -> None:
     """量查詢要幾秒，結果存成 speed_result.txt。只量時間，不會上傳任何資料。"""
-    import os
     import platform
     import time
 
     import psutil
     print("測速中，大約 1 到 5 分鐘…", flush=True)
     t = time.perf_counter()
+    prepare()
     m = Matcher()
     load, secs = time.perf_counter() - t, []
     for q in ["老闆叫我明天不用來了，錢怎麼算", "我老公可以請陪產假幾天", "騎車上班被撞算公傷嗎", "房東不退押金怎麼辦",
@@ -119,10 +166,23 @@ if __name__ == "__main__":
     if a.speed:
         speed()
         raise SystemExit
-    server = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
+    url = f"http://127.0.0.1:{a.port}"
+    print(f"勞保小助手 v{VERSION}", flush=True)
+    try:
+        server = Server(("127.0.0.1", a.port), Handler)
+    except OSError:
+        state = already_open(url)
+        if state == "yes":
+            print(f"勞保小助手已經在執行了，直接打開網頁： {url}", flush=True)
+            if not a.no_browser:
+                webbrowser.open(url)
+            raise SystemExit from None
+        print("另一個視窗正在準備勞保小助手，請等那個視窗出現「已經開好」。" if state == "starting" else
+              f"{a.port} 這個埠被別的程式占用了，請先關掉那個程式，或重新開機再試。", flush=True)
+        raise SystemExit(1) from None
+    prepare()
     print("載入模型中，大約需要 10 秒…", flush=True)
     matcher = Matcher()
-    url = f"http://127.0.0.1:{a.port}"
     print(f"勞保小助手已經開好： {url}  （關掉這個視窗就會停止）", flush=True)
     if not a.no_browser:
         threading.Timer(0.5, webbrowser.open, [url]).start()

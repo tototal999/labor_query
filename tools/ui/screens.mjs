@@ -62,6 +62,14 @@ await size(1440, 900, false);
   await check('重新整理後再按上一頁，也不會掛錯問句', `location.hash === "#a06" && !${says}.includes("${N}")`);
   await check('瀏覽紀錄裡沒有問題內容', 'typeof (history.state ?? 0) === "number"');
 }
+// 「全部題目」也查答案內容，題目名稱符合的排前面
+{
+  const find = async w => { await ev(`location.hash="list"`); await sleep(200); await ev(`document.querySelector("#filter").value=${JSON.stringify(w)};document.querySelector("#filter").dispatchEvent(new Event("input"))`); await sleep(100); return await ev('[...document.querySelectorAll("#listOut .id")].map(x => x.textContent).join()'); };
+  for (const [w, want] of [['喪葬', 'B08'], ['例假', 'E04'], ['生育', 'C05'], ['基本工資', 'E08']]){ const got = await find(w); console.log(got.split(',').includes(want) ? '通過' : '沒過', `全部題目搜尋「${w}」找得到 ${want}`, got); if (!got.split(',').includes(want)) bad.push('搜尋 ' + w); }
+  const got = await find('資遣費'), n = await ev('[...document.querySelectorAll("#listOut tr")].map(r => r.cells[1].textContent.includes("資遣費"))'), ok = n[0] && n.lastIndexOf(true) < (n.indexOf(false) + 1 || 99);
+  console.log(ok ? '通過' : '沒過', '題目名稱符合的排前面：資遣費', got); if (!ok) bad.push('搜尋排序'); await shot('pc_list_search');
+  await check('搜尋沒有的字會說沒有', `(async () => { document.querySelector("#filter").value = "強制險"; document.querySelector("#filter").dispatchEvent(new Event("input")); return document.querySelector("#listOut").textContent.includes("沒有題目符合"); })()`);
+}
 await check('6 個範例都找到對的題目', `(async () => { for (const tr of document.querySelectorAll("#demo tr")){ const q = tr.querySelector("button").textContent, want = tr.cells[1].textContent.trim(); const {id} = await (await fetch("/api/ask", {method: "POST", body: JSON.stringify({q})})).json(); const a = (await (await fetch("/api/answers")).json()).find(x => x.id === id); if (!want.endsWith(a ? a.question : "沒有收錄")) return false; } return true; })()`);
 for (const [d, want] of [['2026-12-31', false], ['2027-01-01', true], ['2027-07-01', true]]){
   await open('?today=' + d + '#a01'); await sleep(200);
@@ -72,16 +80,16 @@ for (const [d, want] of [['2026-12-31', false], ['2027-01-01', true], ['2027-07-
 }
 // 每一題都看得到「僅供參考」
 await check('50 題畫面都標僅供參考、以勞保局核定為準', `(async () => { let n = 0; for (const a of await (await fetch("/api/answers")).json()){ location.hash = a.id.toLowerCase(); await new Promise(r => setTimeout(r, 30)); n += document.querySelector("#answer h1").textContent === a.question && document.querySelector("#answer").textContent.includes("僅供參考，以勞保局核定為準"); } return n === 50; })()`);
-// 正式考題 100 題：小幫手、「問問題」頁、考試時選的題目都要一樣（只確認接線，不是重新考試）
+// 100 題：小幫手、「問問題」頁、對照檔選的題目都要一樣（只確認接線，不是重新考試）
 {
-  const items = JSON.parse(fs.readFileSync(new URL('../../outputs/evidence/s3_full_result.json', import.meta.url), 'utf8')).trained.items, diff = [];
+  const items = JSON.parse(fs.readFileSync(new URL('../../outputs/evidence/s4_3/wiring.json', import.meta.url), 'utf8')), diff = [];
   await open();
   for (const {q, pred} of items){
     await ev(`document.querySelector("#botQ").value=${JSON.stringify(q)};document.querySelector("#botForm .main").click()`); await until('!document.querySelector("#botForm .main").disabled');
     const b = await ev('document.querySelector("#log .it:last-child [data-q]")?.dataset.go'); await ask(q); const page = await ev('location.hash.slice(1)');
     if (b !== pred.toLowerCase() || page !== b) diff.push([q, pred, b, page]);
   }
-  console.log(diff.length ? '沒過' : '通過', `小幫手和「問問題」頁 ${items.length} 題選到同一題，也和考試時相同`, JSON.stringify(diff)); if (diff.length) bad.push('100 題不一致');
+  console.log(diff.length ? '沒過' : '通過', `小幫手和「問問題」頁 ${items.length} 題選到同一題，也和對照檔相同`, JSON.stringify(diff)); if (diff.length) bad.push('100 題不一致');
 }
 ws.close(); c.kill();
 console.log(bad.length ? '沒過：' + JSON.stringify(bad) : '全部通過'); process.exit(bad.length ? 1 : 0);
