@@ -14,6 +14,7 @@ import sqlite3
 import sys
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
@@ -74,6 +75,8 @@ def main():
         for ref in re.findall(r"(?<![A-Za-z0-9])[A-E]\d\d(?!\d)", body):
             if ref not in raw or ref == qid:
                 fails.append(f"{qid} 引用不存在或指向自己的題號 {ref}")
+        if re.search("目前|明年|今年", body):
+            fails.append(f"{qid} 用了「目前」「今年」「明年」，跨年就會說錯，要寫日期")
         if re.search("草案", body):
             fails.append(f"{qid} 提到草案")
         for expr, want in a.get("calc", []):
@@ -107,7 +110,7 @@ def main():
         if item.startswith("最低工資-"):
             if v not in text["E08"]:
                 fails.append(f"E08 沒有 {day} 的 {item} {v}")
-    for table, want, qs in (("勞工保險投保薪資分級表", "45,800", ["A09", "C07", "D02", "E02"]),
+    for table, want, qs in (("勞工保險投保薪資分級表", "45,800", ["D02", "E02"]), ("就業保險投保薪資分級表", "50,600", ["A09", "C07", "E02"]),
                             ("勞工職業災害保險投保薪資分級表", "72,800", ["E02"]), ("勞工退休金月提繳分級表", "150,000", ["E02"])):
         top = conn.execute("select max(amount) from grade_table where table_name=? and effective_date=(select max(effective_date) from grade_table where table_name=?)", (table, table)).fetchone()[0]
         if f"{top:,}" != want or any(want not in text[q] for q in qs):
@@ -153,7 +156,7 @@ def main():
 
     (ROOT / "data/answers/answers.json").write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     (ROOT / "docs/ANSWERS.md").write_text(render(out))
-    rep = ["# S2 自動檢查結果", "", f"- 執行日期：{DATE}；{'含' if links else '不含'}連網檢查",
+    rep = ["# S2 自動檢查結果", "", f"- 執行日期：{date.today()}；答案資料日期：{DATE}；{'含' if links else '不含'}連網檢查",
            f"- 題數：{len(out)}；有 2027 新舊制說明：{sum(bool(o['changes_2027']) for o in out)}；條號引用：{sum(len(o['laws']) for o in out)}；官網頁引用：{sum(len(o['links']) for o in out)}",
            f"- 算例重算：{n_calc} 個", *[f"- {n}" for n in notes], "", "## 沒過的項目" if fails else "## 沒過的項目：無", *[f"- {f}" for f in fails]]
     (ROOT / "outputs/evidence/s2_checks.md").write_text("\n".join(rep) + "\n")

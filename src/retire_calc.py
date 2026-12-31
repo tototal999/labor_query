@@ -23,6 +23,7 @@ ANNUITY_RATE = D("0.011473")
 ANNUITY_DATE = "2026-08-07"
 ANNUITY_UNTIL = "2027-02-28"  # 現行值自 2024-03-01 起用，滿 3 年要檢討；之後沒有新公告就不換算
 NEW_SYSTEM = date(2005, 7, 1)  # 勞退新制施行日
+EMPLOYMENT_TABLE_FROM = "2027-01-01"  # 勞動部 2026-12-30 勞動保1字第1150102990號令
 LAST_DATE = "2027-12-31"  # 2028 年的最低工資和分級表還沒公告
 LIFE = dict(zip(range(60, 86), (23, 23, 22, 21, 20, 19, 19, 18, 17, 16, 16, 15, 14, 13, 13, 12, 11, 11, 10, 9, 9, 8, 8, 7, 6, 6)))
 
@@ -88,13 +89,24 @@ def premium(conn: sqlite3.Connection, data: dict) -> dict[str, Any]:
     insured, since, doc = grade(conn, "勞工保險投保薪資分級表", salary, as_of)
     rate, rate_date = ordinary_rate(conn, as_of)
     employment = bool(data.get("employment_insurance", True))
-    out = block("勞保費（每月）", "勞工和雇主各自負擔", "勞工保險條例第 13、15 條；就業保險法第 41 條", max(since, rate_date))
+    out = block("勞保費（每月）", "勞工和雇主各自負擔", "勞工保險條例第 13、15 條；就業保險法第 9-1、41 條", max(since, rate_date))
+    notes = [f"勞保分級表：{doc}，{since} 施行。"]
+    # 就業保險從 2027-01-01 起有自己的分級表，之前準用勞保的
+    ei = insured
+    if employment and as_of >= EMPLOYMENT_TABLE_FROM:
+        ei, ei_since, ei_doc = grade(conn, "就業保險投保薪資分級表", salary, as_of)
+        notes.append(f"就業保險分級表：{ei_doc}，{ei_since} 施行。")
     # 勞保與就保分開四捨五入，再相加
-    parts = [rate] + ([D("0.01")] if employment else [])
-    pay = lambda share: sum(half_up(insured * r * share) for r in parts)
-    how = f"投保薪資 {insured:,} 元 × 費率 {sum(parts) * 100:.1f}%" + ("（勞保加就保 1%）" if employment else "（只有勞保）")
-    out["amounts"] = [money("勞工負擔", pay(D("0.2")), how + " × 20%"), money("雇主負擔", pay(D("0.7")), how + " × 70%")]
-    out["notes"] = [f"分級表：{doc}，{since} 施行。", "一般受僱、整月在保的算法；不含職災保險和健保，也不適用部分工時的較低投保薪資等級。"]
+    parts = [(insured, rate)] + ([(ei, D("0.01"))] if employment else [])
+    pay = lambda share: sum(half_up(base * r * share) for base, r in parts)
+
+    def how(share: str) -> str:
+        if ei != insured:
+            return f"勞保 {insured:,} 元 × {rate * 100:.1f}% × {share} ＋ 就保 {ei:,} 元 × 1.0% × {share}"
+        return f"投保薪資 {insured:,} 元 × 費率 {sum(r for _, r in parts) * 100:.1f}%" + ("（勞保加就保 1%）" if employment else "（只有勞保）") + f" × {share}"
+
+    out["amounts"] = [money("勞工負擔", pay(D("0.2")), how("20%")), money("雇主負擔", pay(D("0.7")), how("70%"))]
+    out["notes"] = notes + ["一般受僱、整月在保的算法；不含職災保險和健保，也不適用部分工時的較低投保薪資等級。"]
     return out
 
 
@@ -114,12 +126,18 @@ def old_age(data: dict) -> dict[str, Any]:
         raise ValueError("60 歲後的年資比滿 60 歲到請領的時間還長，請檢查")
     total, legal = before + after, claim_age(born) * 12
     out = block("勞保老年給付", "勞保局給付", "勞工保險條例第 19、58、58-1、58-2、59 條", "2009-01-01")
-    offset = max(-60, age - legal) if age < legal else min(60, age - legal, max(total - 180, 0))  # 年齡和年資都符合後才算延後
+    # 延後從年齡和年資都符合的次月起算，到申請當月為止，之後有沒有再加保都一樣（勞工保險條例施行細則第 79 條）
+    offset = max(-60, age - legal) if age < legal else min(60, age - legal)
+    late = before < 180 <= total and offset > total - 180  # 60 歲後才滿 15 年，又沒問是哪個月滿的，先用最少的延後月數
+    if late:
+        offset = total - 180
     if total >= 180 and age >= legal - 60:
         factor = 1 + D(offset) / 12 * D("0.04")
         a = half_up((avg60 * total / 12 * D("0.00775") + 3000) * factor)
         b = half_up(avg60 * total / 12 * D("0.0155") * factor)
         adj = "" if not offset else f"，{'提前' if offset < 0 else '延後'} {abs(offset)} 個月，{'減' if offset < 0 else '增'}給 {abs(factor - 1) * 100:.2f}%"
+        if late:
+            out["notes"].append("60 歲後才滿 15 年年資：延後的月數從滿 15 年的次月起算。這裡假設加保到請領前，滿 15 年後有中斷的話，實際可能更多。")
         out["amounts"].append(money("老年年金（每月，兩式擇優）", max(a, b), f"平均投保薪資 {avg60:,} 元、年資 {total // 12} 年 {total % 12} 個月。第一式：平均 × 年資 × 0.775% + 3,000 ＝ {a:,} 元；第二式：平均 × 年資 × 1.55% ＝ {b:,} 元（都已計入增減給）{adj}", "元／月"))
     elif total >= 180:
         out["reasons"].append(f"老年年金：法定請領年齡是 {legal // 12} 歲，最多提前 5 年，要滿 {legal // 12 - 5} 歲才能請領。")

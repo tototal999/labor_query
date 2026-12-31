@@ -351,10 +351,17 @@ check("舊制：14 年 55 歲不符合退休條件", [[], True], lambda: (lambda
 check("舊制：滿半年算 1 年、不滿半年算半年", [160000, 120000], lambda: [A(B(CALC(born_roc=50, age=65, hire_date=h, retire_date="2026-11-30", switch_date="2005-07-01", avg_wage=40000), "勞基法舊制"), "舊制") for h in ("2004-01-01", "2004-01-02")])
 PEN = lambda **d: A(B(CALC(**{"born_roc": 55, "avg60": 40000, "ins_years": 20} | d), "勞保老年"), "老年年金")
 check("老年年金：59 歲太早不給金額，60 歲減 20%，65 歲足額", [None, 9920, 12400], lambda: [PEN(age=a) for a in (59, 60, 65)])
-check("老年年金：延後只從年資滿 15 年起算", 9802, lambda: PEN(age=67, ins_years=15, ins_after_months=6))
+# 勞工保險條例施行細則第 79 條：延後從「符合請領條件」的次月起算，離職退保後沒有繼續加保也一樣
+check("老年年金：60 歲前已滿 15 年，之後沒再加保，延後 5 年增 20%", [9300, 11160], lambda: [PEN(age=a, ins_years=15) for a in (65, 70)])
+check("老年年金：60 歲前已滿 15 年，60 歲後又加保 6 個月，67 歲領延後 2 年", 10379, lambda: PEN(age=67, ins_years=15, ins_after_months=6))
+check("老年年金：60 歲後才滿 15 年，延後最少從滿 15 年起算", 9802, lambda: PEN(age=67, ins_years=14, ins_after_years=1, ins_after_months=6))
 check("老年一次金：年資不到 15 年", [None, 400000], lambda: [PEN(age=65, ins_years=10), A(B(CALC(born_roc=55, age=65, avg60=40000, ins_years=10), "勞保老年"), "老年一次金")])
 check("勞保費：2026 年", [1002, 3509], lambda: [x["amount"] for x in CALC(kind="premium", salary=40000)["blocks"][0]["amounts"]])
 check("勞保費：2027 年用新分級表和新費率", "2027-01-01", lambda: CALC(kind="premium", salary=30000, as_of="2027-01-01")["blocks"][0]["data_date"])
+# 就業保險投保薪資分級表，勞動部 2026-12-30 勞動保1字第1150102990號令，2027-01-01 生效
+PRE = lambda **d: [x["amount"] for x in CALC(kind="premium", **d)["blocks"][0]["amounts"]]
+check("勞保費：2027 年起勞保和就保各用自己的分級表（45,800、47,000、50,000 元）", [[1191, 4168], [1195, 4184], [1200, 4201]], lambda: [PRE(salary=w, as_of="2027-01-01") for w in (45800, 47000, 50000)])
+check("勞保費：2026 年就保上限還是 45,800 元；沒參加就保的不受影響", [True, [1099, 3847]], lambda: [PRE(salary=50000, as_of="2026-12-31") == PRE(salary=45800, as_of="2026-12-31"), PRE(salary=50000, as_of="2027-01-01", employment_insurance=False)])
 check("日期：2028 年沒有官方資料就不算", True, lambda: "不能算" in ERR(kind="premium", salary=30000, as_of="2028-01-01"))
 check("日期：月退休金利率過了檢討日就不沿用", [None, True], lambda: (lambda b: [A(b, "月退休金"), "沒有官方資料" in "".join(b["reasons"])])(
     B(CALC(**ONLY_NEW, as_of="2027-03-01"), "勞退新制")))

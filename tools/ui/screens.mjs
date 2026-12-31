@@ -48,6 +48,20 @@ for (const [k, w, h] of [['pc', 1440, 900], ['phone', 375, 812]]){
   await check(k + ' 沒有左右捲動', 'document.documentElement.scrollWidth <= innerWidth');
 }
 await size(1440, 900, false);
+// 上一頁、下一頁、點相關題號：「你問的是」只能出現在原本的題目
+{
+  const says = `document.querySelector(location.hash === "#none" ? "#none" : "#answer").textContent`, A = '公司欠薪可以馬上走嗎', N = '機車強制險怎麼理賠';
+  await open(); await ask(A); await ask(N);
+  await ev('history.back()'); await sleep(300); await ev('history.back()'); await sleep(300);
+  await check('上一頁回到欠薪那題，問句是原本那句', `location.hash === "#a06" && ${says}.includes("你問的是：${A}") && !${says}.includes("${N}")`);
+  await ev('history.forward()'); await sleep(300); await ev('history.forward()'); await sleep(300);
+  await check('下一頁回到沒收錄，問句是原本那句', `location.hash === "#none" && ${says}.includes("${N}")`);
+  await open(); await ask(A); await ev('document.querySelector("#answer [data-go=a08], #answer [data-go=a01], #answer .card [data-go]").click()'); await sleep(300);
+  await check('點相關題號後，不會帶著原本的問句', `location.hash !== "#a06" && !document.querySelector("#answer").textContent.includes("你問的是")`);
+  await open(); await ask(A); await cmd('Page.reload'); await until('document.querySelector("#answer h1")'); await ask(N); await ev('history.back()'); await sleep(300); await ev('history.back()'); await sleep(300);
+  await check('重新整理後再按上一頁，也不會掛錯問句', `location.hash === "#a06" && !${says}.includes("${N}")`);
+  await check('瀏覽紀錄裡沒有問題內容', 'typeof (history.state ?? 0) === "number"');
+}
 await check('6 個範例都找到對的題目', `(async () => { for (const tr of document.querySelectorAll("#demo tr")){ const q = tr.querySelector("button").textContent, want = tr.cells[1].textContent.trim(); const {id} = await (await fetch("/api/ask", {method: "POST", body: JSON.stringify({q})})).json(); const a = (await (await fetch("/api/answers")).json()).find(x => x.id === id); if (!want.endsWith(a ? a.question : "沒有收錄")) return false; } return true; })()`);
 for (const [d, want] of [['2026-12-31', false], ['2027-01-01', true], ['2027-07-01', true]]){
   await open('?today=' + d + '#a01'); await sleep(200);

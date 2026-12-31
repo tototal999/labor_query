@@ -33,4 +33,4 @@ body:
     id: computer
     attributes:
       label: 電腦和版本
-      placeholder: 例如 Windows 11、記憶體 16 GB、v0.2.1
+      placeholder: 例如 Windows 11、記憶體 16 GB、v0.2.2

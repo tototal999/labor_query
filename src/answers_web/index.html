@@ -226,7 +226,7 @@ const $ = i => document.getElementById(i), D = window.DRAFT;
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
 const VIEWS = ["ask", "answer", "none", "list", "calc"];
 // 草稿的示範問句：結果是人工指定的，不是模型選的
-const DEMO = [["老闆叫我明天不用來了，可以拿多少錢？", "A01"], ["自己辭職可以領失業補助嗎", "A08"], ["我開刀住院十天，勞保有給付嗎", "B04"], ["禮拜六被叫去上班怎麼算錢", "E04"], ["明年產假變幾天", "C01"], ["機車強制險怎麼理賠", "none"]];
+const DEMO = [["老闆叫我明天不用來了，可以拿多少錢？", "A01"], ["自己辭職可以領失業補助嗎", "A08"], ["我開刀住院十天，勞保有給付嗎", "B04"], ["禮拜六被叫去上班怎麼算錢", "E04"], ["產假可以請幾個星期", "C01"], ["機車強制險怎麼理賠", "none"]];
 let ANS = [], asked = "", cat = "", page = 1;
 const SIZE = 10, tag = a => `<span class="tag t${a.id[0]}">${esc(a.category)}</span>`;
 
@@ -276,23 +276,26 @@ function show(r, focus){
   document.querySelectorAll(".sider button").forEach(b => b.dataset.go === on || (on.startsWith("cat-") && b.dataset.go === "list" && matchMedia("(max-width:767px)").matches) ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
   if (focus){ scrollTo(0, 0); $(v).querySelector("h1").focus({preventScroll: true}); }
 }
-function go(r){
-  if (location.hash === "#" + r) show(r, true); else location.hash = r;
+// 每一頁記住自己是從哪個問題來的，按上一頁才不會把問題掛到別題。問題只放在記憶體，瀏覽紀錄裡只有編號
+const ASKED = {};
+function go(r, q = ""){
+  asked = q; const n = q ? Date.now() : 0; ASKED[n] = q;
+  history[location.hash === "#" + r ? "replaceState" : "pushState"](n, "", "#" + r); show(r, true);
 }
-addEventListener("hashchange", () => show(location.hash.slice(1), true));
+addEventListener("hashchange", () => { asked = ASKED[history.state] || ""; show(location.hash.slice(1), true); });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-go],[data-demo],[data-calc],[data-page]"); if (!b) return;
-  if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; $("q").value = q; $("pick").hidden = true; if (D){ asked = q; go(r.toLowerCase()); } else ask(q); }
+  if (b.dataset.demo){ const [q, r] = DEMO[b.dataset.demo]; $("q").value = q; $("pick").hidden = true; if (D) go(r.toLowerCase(), q); else ask(q); }
   else if (b.dataset.page){ page = +b.dataset.page; list(); $("pages").querySelector("[aria-current]").focus(); }
   else if (b.dataset.calc) calcTab(b.dataset.calc);
-  else if (b.closest("#bot")){ asked = b.dataset.q || ""; botOpen(false); go(b.dataset.go); }
-  else { if (/^(list|cat-)/.test(b.dataset.go) || b.closest("#list")) asked = ""; go(b.dataset.go); }
+  else if (b.closest("#bot")){ botOpen(false); go(b.dataset.go, b.dataset.q); }
+  else go(b.dataset.go);
 });
 // 「問問題」頁和小幫手都用這裡問小模型，選到的題目才會一樣
 async function match(q){
   try { return await (await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({q})})).json(); } catch { return {error: "連不到小模型，請確認勞保小助手還開著"}; }
 }
-let busy = false;
+let busy = false, picked = "";
 async function ask(q){
   if (busy) return;
   const b = document.querySelector("#askForm .main");
@@ -300,16 +303,16 @@ async function ask(q){
   const r = await match(q);
   busy = b.disabled = false; b.textContent = "送出";
   if (r.error){ $("qErr").textContent = r.error; return; }
-  asked = q; go(r.id.toLowerCase());
+  go(r.id.toLowerCase(), q);
 }
 $("askForm").onsubmit = e => {
   e.preventDefault(); const q = $("q").value.trim();
   $("qErr").textContent = q ? "" : "請先打問題"; $("q").setAttribute("aria-invalid", !q);
   if (!q){ $("pick").hidden = true; $("q").focus(); return; }
   if (!D) return ask(q);
-  asked = q; $("asked").textContent = q; $("pick").hidden = false; $("pickSel").focus(); $("pick").scrollIntoView({block: "nearest"});
+  picked = q; $("asked").textContent = q; $("pick").hidden = false; $("pickSel").focus(); $("pick").scrollIntoView({block: "nearest"});
 };
-$("pickGo").onclick = () => go($("pickSel").value);
+$("pickGo").onclick = () => go($("pickSel").value, picked);
 $("filter").oninput = () => { page = 1; list(); };
 $("catSel").onchange = e => go(e.target.value ? "cat-" + e.target.value.toLowerCase() : "list");
 

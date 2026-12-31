@@ -1,6 +1,7 @@
 """把使用者需要的檔案打包成 dist/labor_helper.zip。打包前檢查沒有金鑰和個人資料。"""
 import re
 import zipfile
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,7 +16,7 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         data = (ROOT / f).read_bytes()
         hit = BAD.search(data) if not f.endswith(".safetensors") else None
         assert not hit, (f, hit)
-        info = zipfile.ZipInfo("labor_helper/" + f.removeprefix("docs/"), (2026, 12, 27, 0, 0, 0))
+        info = zipfile.ZipInfo("labor_helper/" + f.removeprefix("docs/"), (*date.today().timetuple()[:3], 0, 0, 0))
         info.external_attr = (0o755 if f.endswith(".command") else 0o644) << 16
         info.compress_type = zipfile.ZIP_DEFLATED
         z.writestr(info, data)
